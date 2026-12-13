@@ -2,14 +2,15 @@ package dev.riichicraft.worldgen;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.riichicraft.region.tofu.TofuBlocks;
 import java.awt.image.BufferedImage;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.HexFormat;
 import java.util.HashMap;
+import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -22,9 +23,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -45,6 +46,13 @@ final class TerrainProbe {
     static final List<String> BIOMES = PALETTE.stream().map(row -> row[0]).toList();
     private static final List<Block> MATERIALS = PALETTE.stream().map(row ->
             (Block) Blocks.CONCRETE.pick(DyeColor.valueOf(row[1].toUpperCase(java.util.Locale.ROOT)))).toList();
+    private static Block expectedMaterial(int index, int depth) {
+        String biome = BIOMES.get(index);
+        if (!biome.startsWith("riichicraft:regions/tofu/")) return MATERIALS.get(index);
+        if (depth == 0) return biome.endsWith("/pod_meadow") ? TofuBlocks.GOLDEN : TofuBlocks.SILKEN;
+        return depth <= 5 ? TofuBlocks.LAYERED : TofuBlocks.DENSE;
+    }
+
     private static final int[] COLORS = PALETTE.stream().mapToInt(row -> 0xFF000000 | Integer.parseInt(row[2], 16)).toArray();
     private static final int MAP_MIN = -2048, MAP_STEP = 16, MAP_SIZE = 257;
 
@@ -227,7 +235,7 @@ final class TerrainProbe {
                         // SurfaceSystem uses BiomeManager's fuzzy boundary, not floor-divided quart cells.
                         String actualBiome = biomeId(level.getBiome(cursor));
                         int index = BIOMES.indexOf(actualBiome);
-                        if (index < 0 || !state.is(MATERIALS.get(index))) throw new AssertionError("Solid block/biome mismatch at " + cursor + ": " + actualBiome + " / " + state);
+                        if (index < 0 || !state.is(expectedMaterial(index, top - y))) throw new AssertionError("Solid block/biome mismatch at " + cursor + ": " + actualBiome + " / " + state);
                         mapped++;
                     }
                 }

@@ -52,9 +52,13 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
     public void runTest(ClientGameTestContext context) {
         if (!Boolean.getBoolean("riichicraft.test.terrain")) return;
         context.runOnClient(c -> c.options.cloudStatus().set(CloudStatus.OFF));
-        Path root = projectRoot(context), output = root.resolve(".tmp/regions");
+        Path root = projectRoot(context), output = root.resolve(".tmp/tofu");
         try {
             Files.createDirectories(output);
+            if (Boolean.getBoolean("riichicraft.test.tofuSection")) {
+                tofuSection(context, root, output);
+                return;
+            }
             JsonObject report = new JsonObject();
             report.addProperty("minecraft", "26.2");
             report.addProperty("originOverheadFeetAboveSurface", 40); report.addProperty("boundaryOverheadFeetAboveSurface", 48);
@@ -85,6 +89,37 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
         } catch (IOException failure) {
             throw new AssertionError("Could not write project-local terrain evidence", failure);
         }
+    }
+
+    // A separate, disposable world keeps the excavated face out of the hash and reload checks.
+    private static void tofuSection(ClientGameTestContext context, Path root, Path output) throws IOException {
+        var settings = properties(context, root, "riichicraft-terrain-tofu-section");
+        var shots = new JsonArray();
+        try (var server = context.worldBuilder().adjustSettings(ui -> ui.setSeed("20261020")).createServer(settings);
+             var connection = server.connect()) {
+            connection.waitForChunksRender();
+            observationSettings(context, server);
+            server.runCommand("gamemode spectator @a");
+            server.runCommand("execute as @a run riichicraft terrain enter");
+            sync(context, connection);
+            // First broad White Hills patch in the reference survey (16-block grid).
+            int x = 240, z = -528;
+            var chunk = sample(server, new ChunkPos(x >> 4, z >> 4));
+            int top = chunk.measured().heights()[0];
+            BlockPos surface = new BlockPos(x, top, z);
+            photo(context, server, connection, 0, "interior", surface.above(7), 0, 27, shots);
+            server.runOnServer(s -> TerrainProbe.require(level(s).getBlockState(surface)
+                    .is(dev.riichicraft.region.tofu.TofuBlocks.SILKEN), "Reference section must start in silken rock"));
+            server.runCommand("execute in riichicraft:terrain_test positioned " + x + " " + top + " " + z
+                    + " run fill ~-12 ~-10 ~-12 ~12 ~5 ~-1 minecraft:air");
+            sync(context, connection);
+            context.waitTicks(12);
+            photo(context, server, connection, 0, "section", surface.offset(0, -3, -9), 0, 16, shots);
+            Files.writeString(output.resolve("section.json"), new GsonBuilder().setPrettyPrinting().create().toJson(shots));
+        }
+        context.waitFor(c -> c.level == null && c.player == null);
+        context.setScreen(TitleScreen::new);
+        context.waitForScreen(TitleScreen.class);
     }
 
     private static JsonObject runSeed(ClientGameTestContext context, Path root, Path output, int index, long seed) throws IOException {
@@ -261,9 +296,9 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
             shot.addProperty("selection", "fixed 33x33 height prediction " + field);
             shot.addProperty("actualFullSurfaceY", surfaceY);
         }
-        // Photograph three deterministic examples, with all other identities checked by FULL scans.
-        for (int biome = 0; biome < 3; biome++) {
-            var probe = forecast.regionPoints().get(biome * (forecast.regionPoints().size() - 1) / 2);
+        var tofu = forecast.regionPoints().stream().filter(p -> p.biome().contains("/tofu/")).toList();
+        TerrainProbe.require(tofu.size() == 2, "Both White Hills variants must be available in the reference window");
+        for (var probe : tofu) {
             BlockPos near = probe.position();
             String expected = probe.biome();
             sample(server, TerrainProbe.chunkAt(near));
@@ -278,7 +313,7 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
                 }
                 throw new AssertionError("Predicted region probe must contain a matching actual biome");
             });
-            photo(context, server, connection, index, "region-" + expected.split("/")[1] + "-ground", actual, 35, 9, shots);
+            photo(context, server, connection, index, "region-" + expected.split("/")[2] + "-ground", actual, 35, 9, shots);
             String clientBiome = context.computeOnClient(c -> TerrainProbe.biomeId(c.level.getBiome(c.player.blockPosition())));
             TerrainProbe.require(clientBiome.equals(expected), "Actual TCP client biome lookup must identify the photographed registered region");
             server.runCommand("execute in riichicraft:terrain_test positioned " + actual.getX() + " " + actual.getY() + " " + actual.getZ()
@@ -300,10 +335,28 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
         context.takeScreenshot("riichicraft-terrain-seed-" + index + "-debug-biome");
         context.getInput().pressKey(GLFW.GLFW_KEY_F3);
         context.runOnClient(c -> c.debugEntries.setStatus(DebugScreenEntries.BIOME, previousBiomeStatus));
+        if (index == 0) masonryDisplay(context, server, connection, shots);
         server.runCommand("execute as @a run riichicraft terrain leave"); sync(context, connection);
         server.runCommand("execute as @a run riichicraft terrain enter"); sync(context, connection);
         TerrainProbe.require(context.computeOnClient(c -> c.level.dimension().equals(TerrainTestDimension.LEVEL)),
                 "The player must disconnect inside the test dimension so native restart can verify fallback leave");
+    }
+
+    // Isolated display outside the measured terrain. No changes to any surveyed column.
+    private static void masonryDisplay(ClientGameTestContext context, TestDedicatedServerContext server,
+            TestDedicatedServerConnection connection, JsonArray shots) {
+        BlockPos camera = new BlockPos(3200, 204, 3200);
+        photo(context, server, connection, 0, "display-before", camera, 0, 18, shots);
+        String at = "execute in riichicraft:terrain_test positioned 3200 203 3206 run ";
+        server.runCommand(at + "fill ~-5 ~-1 ~-2 ~5 ~-1 ~2 riichicraft:cut_tofu_bricks");
+        String[] samples = {"silken_tofustone", "golden_tofustone", "layered_tofustone", "dense_tofustone",
+                "tofu_bricks", "cut_tofu_bricks", "tofu_brick_slab", "tofu_brick_stairs[facing=south]"};
+        for (int i = 0; i < samples.length; i++) {
+            server.runCommand(at + "setblock ~" + (4 - i) + " ~ ~ riichicraft:" + samples[i]);
+        }
+        sync(context, connection);
+        context.waitTicks(12);
+        photo(context, server, connection, 0, "masonry", camera, 0, 23, shots);
     }
 
     /** Collects the same native entry called by DebugScreenOverlay, without replacing its text. */

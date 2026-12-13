@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "riichicraft-test",
-  "version": "0.1.2-dev",
+  "version": "0.1.3-dev",
   "name": "Riichicraft Game Tests",
   "environment": "*",
   "entrypoints": {
@@ -30,6 +30,7 @@
       "dev.riichicraft.test.ThreePlayerServiceGameTests",
       "dev.riichicraft.server.ThreePlayerPersistenceGameTests",
       "dev.riichicraft.test.SurvivalRecipeGameTests",
+      "dev.riichicraft.test.TofuMasonryGameTests",
       "dev.riichicraft.server.PlaytestFixGameTests",
       "dev.riichicraft.worldgen.TerrainRegistryGameTests"
     ],
