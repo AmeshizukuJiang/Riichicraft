@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:spline",
+  "spline": {
+    "coordinate": "riichicraft:terrain_test/continentalness",
+    "points": [
+      {
+        "location": -1,
+        "value": 30,
+        "derivative": 0
+      },
+      {
+        "location": -0.5,
+        "value": 41,
+        "derivative": 44
+      },
+      {
+        "location": -0.25,
+        "value": 62,
+        "derivative": 85
+      },
+      {
+        "location": -0.12,
+        "value": 72,
+        "derivative": 40
+      },
+      {
+        "location": 0.08,
+        "value": 80,
+        "derivative": 28
+      },
+      {
+        "location": 0.4,
+        "value": 87,
+        "derivative": 10
+      },
+      {
+        "location": 1,
+        "value": 92,
+        "derivative": 0
+      }
+    ]
+  }
+}

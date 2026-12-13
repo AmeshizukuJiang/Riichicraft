@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:spline",
+  "spline": {
+    "coordinate": "riichicraft:terrain_test/basins",
+    "points": [
+      {
+        "location": -1,
+        "value": 212,
+        "derivative": 0
+      },
+      {
+        "location": 0.18,
+        "value": 202,
+        "derivative": -130
+      },
+      {
+        "location": 0.43,
+        "value": 104,
+        "derivative": -310
+      },
+      {
+        "location": 0.57,
+        "value": 75,
+        "derivative": -130
+      },
+      {
+        "location": 0.72,
+        "value": 57,
+        "derivative": -80
+      },
+      {
+        "location": 1,
+        "value": 49,
+        "derivative": 0
+      }
+    ]
+  }
+}

@@ -37,7 +37,7 @@ final class TerrainProbe {
     private static final int[] COLORS = {0xFF79BD33, 0xFFE98B2C, 0xFF55ADCF};
     private static final int MAP_MIN = -2048, MAP_STEP = 32, MAP_SIZE = 129;
 
-    record Forecast(JsonObject report, List<ChunkPos> chunks, List<BlockPos> regionPoints, BlockPos boundaryPoint, BufferedImage map, BufferedImage heightMap) { }
+    record Forecast(JsonObject report, List<ChunkPos> chunks, List<BlockPos> regionPoints, BlockPos boundaryPoint, BlockPos shore, BufferedImage map, BufferedImage heightMap) { }
     record Measured(ChunkPos pos, String hash, int minHeight, int maxHeight, int[] heights,
             Map<String, Integer> surfaceBiomes, JsonObject report) { }
 
@@ -94,9 +94,33 @@ final class TerrainProbe {
         for (int z = -2; z < 2; z++) for (int x = -2; x < 2; x++) targets.add(new ChunkPos(x, z));
         for (BlockPos pos : nearest) targets.add(chunkAt(pos));
         targets.add(chunkAt(low)); targets.add(chunkAt(high));
+        BlockPos shore = findShore(level, low, high);
+        report.add("shore", point(shore));
+        targets.add(chunkAt(shore));
+        targets.add(chunkAt(shore.east()));
+        targets.add(chunkAt(shore.south()));
         ChunkPos crossing = chunkAt(boundary);
         for (int dz = -1; dz <= 1; dz++) for (int dx = -1; dx <= 1; dx++) targets.add(new ChunkPos(crossing.x() + dx, crossing.z() + dz));
-        return new Forecast(report, List.copyOf(targets), List.of(nearest), boundary, image, heightSurvey.image());
+        return new Forecast(report, List.copyOf(targets), List.of(nearest), boundary, shore, image, heightSurvey.image());
+    }
+
+    // Bisect a wet/dry transect to within one block, without forcing intermediate chunks.
+    private static BlockPos findShore(ServerLevel level, BlockPos wet, BlockPos dry) {
+        require(wet.getY() < level.getSeaLevel() && dry.getY() >= level.getSeaLevel(), "Expected both land and water");
+        while (Math.abs(wet.getX() - dry.getX()) + Math.abs(wet.getZ() - dry.getZ()) > 1) {
+            int x = (wet.getX() + dry.getX()) >> 1;
+            int z = (wet.getZ() + dry.getZ()) >> 1;
+            if (Math.abs(wet.getX() - dry.getX()) == 1 && Math.abs(wet.getZ() - dry.getZ()) == 1) {
+                x = wet.getX();
+                z = dry.getZ();
+            }
+            int y = level.getChunkSource().getGenerator().getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG,
+                    level, level.getChunkSource().randomState());
+            var mid = new BlockPos(x, y, z);
+            if (y < level.getSeaLevel()) wet = mid;
+            else dry = mid;
+        }
+        return new BlockPos(Math.min(wet.getX(), dry.getX()), level.getSeaLevel(), Math.min(wet.getZ(), dry.getZ()));
     }
 
     private record HeightSurvey(JsonObject report, BlockPos low, BlockPos high, BufferedImage image) { }
@@ -111,7 +135,7 @@ final class TerrainProbe {
         BlockPos low = null, high = null;
         for (int z = 0; z < size; z++) for (int x = 0; x < size; x++) {
             int wx = MAP_MIN + x * step, wz = MAP_MIN + z * step;
-            int height = level.getChunkSource().getGenerator().getBaseHeight(wx, wz, Heightmap.Types.WORLD_SURFACE_WG,
+            int height = level.getChunkSource().getGenerator().getBaseHeight(wx, wz, Heightmap.Types.OCEAN_FLOOR_WG,
                     level, level.getChunkSource().randomState());
             grid[z * size + x] = height; sorted.add(height);
             if (low == null || height < low.getY()) low = new BlockPos(wx, height, wz);
@@ -120,13 +144,14 @@ final class TerrainProbe {
             if (z > 0) gradients.add(Math.abs(height - grid[(z - 1) * size + x]) / (double) step);
             // Fixed 0..255 scale across seeds; no per-image contrast stretching.
             int shade = Math.clamp(height, 0, 255);
-            image.setRGB(x, z, 0xFF000000 | (shade << 16) | (shade << 8) | shade);
+            image.setRGB(x, z, height < 72 ? 0xFF105899 : 0xFF000000 | (shade << 16) | (shade << 8) | shade);
         }
         java.util.Collections.sort(sorted); java.util.Collections.sort(gradients);
         JsonObject report = new JsonObject();
-        report.addProperty("kind", "fixed-grid getBaseHeight prediction (first free Y); not actual FULL chunks or game screenshot");
+        report.addProperty("kind", "fixed-grid getBaseHeight prediction (first Y above solid floor); not actual FULL chunks or game screenshot");
         report.addProperty("minimumCoordinate", MAP_MIN); report.addProperty("maximumCoordinate", -MAP_MIN);
         report.addProperty("step", step); report.addProperty("samples", grid.length);
+        report.addProperty("waterFraction", sorted.stream().filter(y -> y < 72).count() / (double) grid.length);
         report.addProperty("minimumPredictedY", sorted.getFirst()); report.addProperty("maximumPredictedY", sorted.getLast());
         report.addProperty("predictedHeightP10", sorted.get(sorted.size() / 10));
         report.addProperty("predictedHeightMedian", sorted.get(sorted.size() / 2));
@@ -152,15 +177,17 @@ final class TerrainProbe {
         ChunkPos cp = chunk.getPos();
         int[] heights = new int[256];
         int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE, maxStep = 0;
-        long solids = 0, air = 0, mapped = 0;
+        long water = 0, solids = 0, air = 0, mapped = 0;
         Map<String, Integer> biomes = new LinkedHashMap<>();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int z = 0; z < 16; z++) for (int x = 0; x < 16; x++) {
             int wx = cp.getMinBlockX() + x, wz = cp.getMinBlockZ() + z;
-            int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+            int top = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
+            int surfaceY = Math.max(top, level.getSeaLevel() - 1);
+            require(chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) == surfaceY, "Unexpected water line");
             heights[z * 16 + x] = top; min = Math.min(min, top); max = Math.max(max, top);
             require(top > level.getMinY() && top < level.getMaxY() - 1, "Terrain must leave floor and sky at " + wx + "," + wz);
-            require(!chunk.getBlockState(cursor.set(wx, top, wz)).isAir() && chunk.getBlockState(cursor.set(wx, top + 1, wz)).isAir(),
+            require(!chunk.getBlockState(cursor.set(wx, top, wz)).isAir() && chunk.getBlockState(cursor.set(wx, surfaceY + 1, wz)).isAir(),
                     "FULL chunk heightmap must point to its actual top block");
             String surface = biomeId(level.getBiome(cursor.set(wx, top, wz)));
             require(BIOMES.contains(surface), "Actual surface has a registered test biome");
@@ -170,11 +197,15 @@ final class TerrainProbe {
                 hash.update(blockEncodings.computeIfAbsent(state.getBlock(), b -> (BuiltInRegistries.BLOCK.getKey(b).toString() + "\0").getBytes(StandardCharsets.UTF_8)));
                 if ((x & 3) == 0 && (z & 3) == 0 && (y & 3) == 0) update(hash,
                         biomeId(chunk.getNoiseBiome(QuartPos.fromBlock(wx), QuartPos.fromBlock(y), QuartPos.fromBlock(wz))));
-                if (state.isAir()) {
-                    air++; require(y > top, "Initial heightfield must not contain caves");
+                if (y > surfaceY) {
+                    require(state.isAir(), "Sky above the surface must be clear");
+                    air++;
+                } else if (y > top) {
+                    require(state.is(Blocks.WATER) && state.getFluidState().isSource(), "Expected uninterrupted source water at " + cursor);
+                    water++;
                 } else {
                     solids++; require(y <= top && state.getFluidState().isEmpty(), "Terrain is solid below its top and contains no fluid");
-                    if (state.is(Blocks.BEDROCK)) require(y < level.getMinY() + 5, "Bedrock is only allowed in the bottom five layers");
+                    if (y == level.getMinY()) require(state.is(Blocks.BEDROCK), "Missing bedrock floor");
                     else {
                         // SurfaceSystem uses BiomeManager's fuzzy boundary, not floor-divided quart cells.
                         String actualBiome = biomeId(level.getBiome(cursor));
@@ -193,7 +224,7 @@ final class TerrainProbe {
         report.addProperty("chunkX", cp.x()); report.addProperty("chunkZ", cp.z());
         report.addProperty("fullBlockAndBiomeSha256", digest); report.addProperty("minimumTopY", min); report.addProperty("maximumTopY", max);
         report.addProperty("maximumInteriorAdjacentStep", maxStep); report.addProperty("solidBlocksChecked", solids);
-        report.addProperty("airBlocksChecked", air); report.addProperty("biomeMappedBlocksChecked", mapped);
+        report.addProperty("waterBlocksChecked", water); report.addProperty("airBlocksChecked", air); report.addProperty("biomeMappedBlocksChecked", mapped);
         JsonObject surfaceCounts = new JsonObject(); biomes.forEach(surfaceCounts::addProperty); report.add("surfaceBiomeColumns", surfaceCounts);
         return new Measured(cp, digest, min, max, heights, Map.copyOf(biomes), report);
     }

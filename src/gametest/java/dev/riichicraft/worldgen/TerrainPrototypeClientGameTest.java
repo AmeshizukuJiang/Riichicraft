@@ -52,7 +52,7 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
     public void runTest(ClientGameTestContext context) {
         if (!Boolean.getBoolean("riichicraft.test.terrain")) return;
         context.runOnClient(c -> c.options.cloudStatus().set(CloudStatus.OFF));
-        Path root = projectRoot(context), output = root.resolve(".tmp/terrain-prototype");
+        Path root = projectRoot(context), output = root.resolve(".tmp/geography");
         try {
             Files.createDirectories(output);
             JsonObject report = new JsonObject();
@@ -111,6 +111,7 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
             int minimum = original.values().stream().mapToInt(TerrainProbe.Measured::minHeight).min().orElseThrow();
             int maximum = original.values().stream().mapToInt(TerrainProbe.Measured::maxHeight).max().orElseThrow();
             TerrainProbe.require(maximum - minimum >= 24, "Actual FULL chunks must include meaningful low/high terrain variation");
+            TerrainProbe.require(minimum < 71 && maximum > 90, "Survey must include water and uplands");
             result.addProperty("measuredMinimumTopY", minimum); result.addProperty("measuredMaximumTopY", maximum);
             Map<String, Integer> seen = new LinkedHashMap<>();
             original.values().forEach(v -> v.surfaceBiomes().forEach((id, count) -> seen.merge(id, count, Integer::sum)));
@@ -229,7 +230,19 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
         BlockPos boundary = forecast.boundaryPoint();
         Sample crossing = sample(server, TerrainProbe.chunkAt(boundary));
         int boundaryY = crossing.measured().heights()[(boundary.getZ() & 15) * 16 + (boundary.getX() & 15)];
-        photo(context, server, connection, index, "boundary-overhead", new BlockPos(boundary.getX(), boundaryY + 48, boundary.getZ()), 0, 90, shots);
+        photo(context, server, connection, index, "boundary-overhead", new BlockPos(boundary.getX(), Math.max(71, boundaryY) + 48, boundary.getZ()), 0, 90, shots);
+        BlockPos shore = forecast.shore();
+        var shoreSample = sample(server, TerrainProbe.chunkAt(shore));
+        int floor = shoreSample.measured().heights()[(shore.getZ() & 15) * 16 + (shore.getX() & 15)];
+        boolean crosses = false;
+        for (BlockPos neighbour : List.of(shore.east(), shore.south())) {
+            var other = sample(server, TerrainProbe.chunkAt(neighbour));
+            int adjacent = other.measured().heights()[(neighbour.getZ() & 15) * 16 + (neighbour.getX() & 15)];
+            crosses |= (floor < 71) != (adjacent < 71);
+        }
+        TerrainProbe.require(crosses, "Actual FULL shoreline must contain adjacent wet and dry columns");
+        photo(context, server, connection, index, "shore-overhead", shore.above(35), 0, 90, shots);
+        photo(context, server, connection, index, "shore-ground", shore.above(4), 35, 12, shots);
         // The fixed height survey selected these two targets; camera Y is measured from native FULL blocks.
         for (String field : List.of("estimatedLow", "estimatedHigh")) {
             JsonObject estimated = forecast.report().getAsJsonObject(field);
@@ -240,7 +253,7 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
             int surfaceY = actualShape.measured().heights()[(target.getZ() & 15) * 16 + (target.getX() & 15)];
             boolean low = field.equals("estimatedLow");
             photo(context, server, connection, index, low ? "lowland-ground" : "highland-ground",
-                    new BlockPos(target.getX(), surfaceY + 2, target.getZ()), low ? -35 : 35, low ? 5 : 12, shots);
+                    new BlockPos(target.getX(), Math.max(71, surfaceY) + 2, target.getZ()), low ? -35 : 35, low ? 5 : 12, shots);
             JsonObject shot = shots.get(shots.size() - 1).getAsJsonObject();
             shot.addProperty("selection", "fixed 33x33 height prediction " + field);
             shot.addProperty("actualFullSurfaceY", surfaceY);

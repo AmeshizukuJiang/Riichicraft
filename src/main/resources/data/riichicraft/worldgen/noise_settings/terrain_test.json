@@ -41,7 +41,7 @@
     "vein_gap": 0
   },
   "ore_veins_enabled": false,
-  "sea_level": 0,
+  "sea_level": 72,
   "spawn_target": [],
   "surface_rule": {
     "type": "minecraft:sequence",

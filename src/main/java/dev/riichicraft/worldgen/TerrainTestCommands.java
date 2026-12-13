@@ -12,7 +12,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -20,14 +19,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Operator-only transport for the prototype; no portals, block edits, or player save fields. */
 public final class TerrainTestCommands {
-    private static final int LANDING_SEARCH_RADIUS = 16;
-
     // Each inner map belongs to that server's command thread. The outer map also supports
     // independent test servers in one JVM, and a stopped server retains no return points.
     private static final Map<MinecraftServer, Map<UUID, ReturnPoint>> RETURN_POINTS = new ConcurrentHashMap<>();
@@ -51,7 +47,7 @@ public final class TerrainTestCommands {
 
         ServerLevel target = source.getServer().getLevel(TerrainTestDimension.LEVEL);
         if (target == null) return fail(source, "missing_dimension");
-        Optional<Vec3> landing = findSurface(target, player, BlockPos.ZERO);
+        Optional<Vec3> landing = TerrainLanding.findEntry(target, player);
         if (landing.isEmpty()) return fail(source, "no_safe_position");
 
         ReturnPoint origin = new ReturnPoint(player.level().dimension(), player.position(), player.getYRot(), player.getXRot());
@@ -78,54 +74,22 @@ public final class TerrainTestCommands {
             // Restore an unobstructed, supported position; only an already flying player
             // may return in midair. A small downward collision check supports slabs/stairs.
             AABB originBody = player.getDimensions(Pose.STANDING).makeBoundingBox(origin.position());
-            landing = isClear(target, player, origin.position())
+            landing = TerrainLanding.isClear(target, player, origin.position())
                             && (player.getAbilities().flying || !target.noCollision(player, originBody.move(0, -0.0625, 0)))
                     ? Optional.of(origin.position())
-                    : findSurface(target, player, BlockPos.containing(origin.position()));
+                    : TerrainLanding.findSurface(target, player, BlockPos.containing(origin.position()));
         } else {
             target = source.getServer().overworld();
             var spawn = target.getRespawnData();
             yaw = spawn.yaw();
             pitch = spawn.pitch();
-            landing = findSurface(target, player, spawn.pos());
+            landing = TerrainLanding.findSurface(target, player, spawn.pos());
         }
         if (landing.isEmpty()) return fail(source, "no_safe_position");
         if (!teleport(player, target, landing.get(), yaw, pitch)) return fail(source, "teleport_failed");
         if (points != null) points.remove(player.getUUID());
         source.sendSuccess(() -> Component.translatable("command.riichicraft.terrain.left"), false);
         return 1;
-    }
-
-    /** Only explicit operator travel may generate these bounded destination chunks. */
-    private static Optional<Vec3> findSurface(ServerLevel level, ServerPlayer player, BlockPos center) {
-        for (int radius = 0; radius <= LANDING_SEARCH_RADIUS; radius++) {
-            for (int dx = -radius; dx <= radius; dx++) {
-                for (int dz = -radius; dz <= radius; dz++) {
-                    if (Math.max(Math.abs(dx), Math.abs(dz)) != radius) continue;
-                    int x = center.getX() + dx;
-                    int z = center.getZ() + dz;
-                    // Level.getHeight returns minY for an unloaded chunk; explicit travel
-                    // must request the destination before reading its highest solid block.
-                    int y = level.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x & 15, z & 15) + 1;
-                    BlockPos floor = new BlockPos(x, y - 1, z);
-                    if (y <= level.getMinY() || y + 2 > level.getMaxY()) continue;
-                    if (!level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP)) continue;
-                    if (!level.getFluidState(floor).isEmpty()) continue;
-                    Vec3 candidate = new Vec3(x + 0.5, y, z + 0.5);
-                    if (isClear(level, player, candidate)) return Optional.of(candidate);
-                }
-            }
-        }
-        return Optional.empty();
-    }
-
-    private static boolean isClear(ServerLevel level, ServerPlayer player, Vec3 position) {
-        AABB body = player.getDimensions(Pose.STANDING).makeBoundingBox(position);
-        return body.minY >= level.getMinY()
-                && body.maxY <= level.getMaxY()
-                && level.getWorldBorder().isWithinBounds(body)
-                && !level.containsAnyLiquid(body)
-                && level.noCollision(player, body);
     }
 
     private static boolean teleport(ServerPlayer player, ServerLevel target, Vec3 position, float yaw, float pitch) {

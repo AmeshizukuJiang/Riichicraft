@@ -44,10 +44,11 @@ public final class TerrainRegistryGameTests {
             helper.assertTrue(!settings.getCarvers().iterator().hasNext() && settings.features().stream().allMatch(stage -> stage.size() == 0),
                     "Prototype biomes have no carvers or placed features");
         }
-        helper.assertTrue(generator.getMinY() == 0 && generator.getGenDepth() == 256 && generator.getSeaLevel() == 0,
-                "The isolated prototype has its own bounded dry terrain settings");
+        helper.assertTrue(generator.getMinY() == 0 && generator.getGenDepth() == 256 && generator.getSeaLevel() == 72,
+                "The isolated prototype has its own bounded terrain and water level");
         helper.assertTrue(definition.type().value().minY() == 0 && definition.type().value().height() == 256,
                 "Dimension bounds match the terrain generator");
+        GeographySurvey.verify(registries);
         helper.succeed();
     }
 }
