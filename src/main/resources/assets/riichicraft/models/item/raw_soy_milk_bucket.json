@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "riichicraft:item/raw_soy_milk_bucket"
+  }
+}

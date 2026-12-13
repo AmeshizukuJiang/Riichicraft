@@ -326,5 +326,21 @@
   "block.riichicraft.wild_soybean": "Wild Soybean",
   "block.riichicraft.silk_blossom": "Silk Blossom",
   "block.riichicraft.ivory_grass": "Ivory Grass",
-  "block.riichicraft.soybean_crop": "Soybean Crop"
+  "block.riichicraft.soybean_crop": "Soybean Crop",
+  "block.riichicraft.soaking_tub": "Soaking Tub",
+  "block.riichicraft.stone_mill": "Hand Mill",
+  "item.riichicraft.soaked_soybeans": "Soaked Soybeans",
+  "item.riichicraft.raw_soy_milk_bucket": "Raw Soy Milk Bucket",
+  "item.riichicraft.okara": "Okara",
+  "message.riichicraft.soy.beans": "Dry soybeans %s/4 · Add beans and a bucket of water",
+  "message.riichicraft.soy.water": "Add a bucket of water",
+  "message.riichicraft.soy.soak": "Soaking · %s s remaining",
+  "message.riichicraft.soy.soaked": "Ready · Use an empty hand to collect",
+  "message.riichicraft.soy.load": "Add a batch of soaked soybeans",
+  "message.riichicraft.soy.turn": "Hold use with an empty hand to grind",
+  "message.riichicraft.soy.busy": "Someone else is grinding",
+  "message.riichicraft.soy.grind": "Grinding %s%%",
+  "message.riichicraft.soy.done": "Done · Bucket for milk, empty hand for okara",
+  "message.riichicraft.soy.bucket": "Collect raw soy milk with a bucket",
+  "message.riichicraft.soy.okara": "Collect okara with an empty hand"
 }

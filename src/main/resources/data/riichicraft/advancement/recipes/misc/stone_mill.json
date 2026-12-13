@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_input": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:andesite"
+          }
+        ]
+      }
+    },
+    "known": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "riichicraft:stone_mill"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_input",
+      "known"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "riichicraft:stone_mill"
+    ]
+  }
+}

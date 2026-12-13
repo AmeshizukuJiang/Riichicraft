@@ -79,7 +79,10 @@ for(const lang of ['en_us','zh_cn']) {
     dict['tag.item.riichicraft.tofustones']=lang==='zh_cn'?'豆凝岩类':'Tofustones';
     save(path,dict);
 }
-save(root+'data/minecraft/tags/block/mineable/pickaxe.json',{values:ids.map(ns)});
+const tagPath=root+'data/minecraft/tags/block/mineable/pickaxe.json';
+const tag=JSON.parse(readFileSync(tagPath,'utf8'));
+tag.values=[...new Set([...tag.values,...ids.map(ns)])];
+save(tagPath,tag);
 save(data+'tags/item/tofustones.json',{values:ids.slice(0,4).map(ns)});
 function recipe(input,output,count,pattern) {
     const name=output+(pattern?'':'_from_stonecutting');

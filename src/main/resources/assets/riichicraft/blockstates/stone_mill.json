@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "milk=false": {
+      "model": "riichicraft:block/stone_mill"
+    },
+    "milk=true": {
+      "model": "riichicraft:block/stone_mill_full"
+    }
+  }
+}

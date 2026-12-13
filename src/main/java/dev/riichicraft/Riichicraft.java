@@ -3,6 +3,7 @@ package dev.riichicraft;
 import dev.riichicraft.block.ModBlocks;
 import dev.riichicraft.region.tofu.TofuBlocks;
 import dev.riichicraft.region.tofu.TofuFarming;
+import dev.riichicraft.region.tofu.SoyStation;
 import dev.riichicraft.item.ModItems;
 import dev.riichicraft.entity.ModEntities;
 import dev.riichicraft.network.LobbyNetworking;
@@ -30,6 +31,7 @@ public final class Riichicraft implements ModInitializer {
         LobbyService.initialize();
         TofuBlocks.initialize();
         TofuFarming.initialize();
+        SoyStation.initialize();
         TerrainTestCommands.initialize();
         LOGGER.info("Riichicraft initialized");
     }

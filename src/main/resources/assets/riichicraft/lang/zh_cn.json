@@ -326,5 +326,21 @@
   "block.riichicraft.wild_soybean": "野生大豆",
   "block.riichicraft.silk_blossom": "绢白花",
   "block.riichicraft.ivory_grass": "浅穗草",
-  "block.riichicraft.soybean_crop": "大豆植株"
+  "block.riichicraft.soybean_crop": "大豆植株",
+  "block.riichicraft.soaking_tub": "浸泡桶",
+  "block.riichicraft.stone_mill": "手摇石磨",
+  "item.riichicraft.soaked_soybeans": "泡发大豆（一份）",
+  "item.riichicraft.raw_soy_milk_bucket": "生豆浆桶",
+  "item.riichicraft.okara": "豆渣",
+  "message.riichicraft.soy.beans": "干大豆 %s/4 · 放入干大豆和一桶水",
+  "message.riichicraft.soy.water": "还需一桶水",
+  "message.riichicraft.soy.soak": "浸泡中 · 还需 %s 秒",
+  "message.riichicraft.soy.soaked": "泡发完成 · 空手右键取出",
+  "message.riichicraft.soy.load": "放入一份泡发大豆",
+  "message.riichicraft.soy.turn": "空手按住右键转动磨盘",
+  "message.riichicraft.soy.busy": "已有其他人在推动石磨",
+  "message.riichicraft.soy.grind": "研磨中 %s%%",
+  "message.riichicraft.soy.done": "研磨完成 · 空桶取浆，空手取豆渣",
+  "message.riichicraft.soy.bucket": "用空桶取生豆浆",
+  "message.riichicraft.soy.okara": "空手取出豆渣"
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  S",
+    "AAA",
+    "PCP"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "A": "minecraft:andesite",
+    "P": "#minecraft:planks",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "riichicraft:stone_mill",
+    "count": 1
+  }
+}

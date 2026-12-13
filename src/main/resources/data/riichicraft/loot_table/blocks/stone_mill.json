@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riichicraft:stone_mill",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "riichicraft:stone_mill",
+              "properties": [
+                "milk"
+              ],
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "riichicraft:stone_mill",
+                  "properties": {
+                    "milk": "true"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
