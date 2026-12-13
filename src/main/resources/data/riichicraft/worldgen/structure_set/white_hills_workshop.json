@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "riichicraft:white_hills_workshop",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 6,
+    "salt": 173845961
+  }
+}
