@@ -197,6 +197,10 @@ final class TerrainProbe {
         report.add("heightBands", bands); report.addProperty("elapsedMilliseconds", (System.nanoTime() - started) / 1_000_000.0);
         return new HeightSurvey(report, low, high, image);
     }
+    private static final Set<Block> LANDSCAPE = Set.of(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES,
+            Blocks.SPRUCE_FENCE, Blocks.SPRUCE_SLAB, Blocks.HAY_BLOCK, Blocks.LANTERN,
+            TofuBlocks.CUT, TofuBlocks.SLAB, TofuBlocks.LAYERED, TofuBlocks.DENSE);
+
     static Measured measure(ServerLevel level, ChunkAccess chunk) {
         MessageDigest hash = sha256();
         Map<Block, byte[]> blockEncodings = new HashMap<>();
@@ -210,17 +214,17 @@ final class TerrainProbe {
         for (int z = 0; z < 16; z++) for (int x = 0; x < 16; x++) {
             int wx = cp.getMinBlockX() + x, wz = cp.getMinBlockZ() + z;
             int top = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
-            int surfaceY = Math.max(top, level.getSeaLevel() - 1);
-            var cover = chunk.getBlockState(cursor.set(wx, surfaceY + 1, wz));
-            if (!cover.isAir()) {
-                require(top == surfaceY && (cover.is(TofuFarming.WILD) || cover.is(TofuFarming.FLOWER)
-                        || cover.is(TofuFarming.GRASS)), "Only local plants may cover dry land");
-                var floor = chunk.getBlockState(cursor.below());
-                require(floor.is(TofuBlocks.SILKEN) || floor.is(TofuBlocks.GOLDEN), "Plant rooted outside the White Hills");
-                plants.merge(BuiltInRegistries.BLOCK.getKey(cover.getBlock()).toString(), 1, Integer::sum);
+            int highest = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+            var cap = chunk.getBlockState(cursor.set(wx,top,wz));
+            if (LANDSCAPE.contains(cap.getBlock())) {
+                // Only decorated columns need a separate noise reference for the original strata.
+                top = level.getChunkSource().getGenerator().getBaseHeight(wx, wz, Heightmap.Types.OCEAN_FLOOR_WG,
+                        level, level.getChunkSource().randomState()) - 1;
             }
-            require(chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) == surfaceY + (cover.isAir() ? 0 : 1),
-                    "Unexpected vegetation or water line");
+            boolean spring = top >= level.getSeaLevel() && chunk.getBlockState(cursor.set(wx,top,wz)).is(Blocks.WATER)
+                    && chunk.getBlockState(cursor.below()).is(TofuBlocks.LAYERED);
+            int surfaceY = Math.max(top, level.getSeaLevel() - 1);
+            require(highest >= surfaceY && highest <= surfaceY + 9, "Unexpected cover height");
             heights[z * 16 + x] = top; min = Math.min(min, top); max = Math.max(max, top);
             require(top > level.getMinY() && top < level.getMaxY() - 1, "Terrain must leave floor and sky");
             String surface = biomeId(level.getBiome(cursor.set(wx, top, wz)));
@@ -231,7 +235,22 @@ final class TerrainProbe {
                 hash.update(blockEncodings.computeIfAbsent(state.getBlock(), b -> (BuiltInRegistries.BLOCK.getKey(b).toString() + "\0").getBytes(StandardCharsets.UTF_8)));
                 if ((x & 3) == 0 && (z & 3) == 0 && (y & 3) == 0) update(hash,
                         biomeId(chunk.getNoiseBiome(QuartPos.fromBlock(wx), QuartPos.fromBlock(y), QuartPos.fromBlock(wz))));
-                if (y == surfaceY + 1 && !cover.isAir()) continue;
+                if (spring && y == top) {
+                    require(state.is(Blocks.WATER) && state.getFluidState().isSource(), "Spring source");
+                    water++;
+                    continue;
+                }
+                if (y > surfaceY && y <= highest && !state.isAir()) {
+                    if (state.is(TofuFarming.WILD) || state.is(TofuFarming.FLOWER) || state.is(TofuFarming.GRASS)) {
+                        var floor = chunk.getBlockState(cursor.below());
+                        require(y == top+1 && (floor.is(TofuBlocks.SILKEN) || floor.is(TofuBlocks.GOLDEN)),
+                                "Plant rooted outside the White Hills");
+                        plants.merge(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(), 1, Integer::sum);
+                    } else {
+                        require(LANDSCAPE.contains(state.getBlock()), "Unexpected landscape at " + cursor);
+                    }
+                    continue;
+                }
                 if (y > surfaceY) {
                     require(state.isAir(), "Sky above the surface must be clear");
                     air++;

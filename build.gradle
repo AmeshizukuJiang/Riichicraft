@@ -85,6 +85,8 @@ tasks.named('runClientGameTest', JavaExec) {
     minHeapSize = '128m'
     maxHeapSize = '2G'
     systemProperty 'riichicraft.test.dedicated', verifyDedicatedServer
+    systemProperty 'riichicraft.test.hills', providers.gradleProperty('riichicraft_hills_test')
+            .map { value -> value.toBoolean() }.getOrElse(false)
     systemProperty 'riichicraft.test.workshop', providers.gradleProperty('riichicraft_workshop_test')
             .map { value -> value.toBoolean() }.getOrElse(false)
     systemProperty 'riichicraft.test.kitchen', providers.gradleProperty('riichicraft_kitchen_test')

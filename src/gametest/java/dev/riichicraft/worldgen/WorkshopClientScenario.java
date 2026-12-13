@@ -143,7 +143,7 @@ final class WorkshopClientScenario {
         return new Site(press, center, Direction.getNearest(tub.subtract(mill), Direction.NORTH), plants);
     }
 
-    private static void shot(ClientGameTestContext context, TestDedicatedServerContext server,
+    static void shot(ClientGameTestContext context, TestDedicatedServerContext server,
                              TestDedicatedServerConnection connection, BlockPos eye, BlockPos focus, String name) {
         server.runCommand("execute in riichicraft:terrain_test run tp @a " + (eye.getX()+0.5) + " "
                 + eye.getY() + " " + (eye.getZ()+0.5));
