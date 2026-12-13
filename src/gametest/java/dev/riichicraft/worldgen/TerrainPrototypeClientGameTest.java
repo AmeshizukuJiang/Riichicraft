@@ -55,6 +55,10 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
         Path root = projectRoot(context), output = root.resolve(".tmp/soy");
         try {
             Files.createDirectories(output);
+            if (Boolean.getBoolean("riichicraft.test.mill")) {
+                MillClientScenario.run(context, root);
+                return;
+            }
             if (Boolean.getBoolean("riichicraft.test.tofuSection")) {
                 tofuSection(context, root, output);
                 return;
@@ -458,7 +462,7 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
         Path client = context.computeOnClient(c -> c.gameDirectory.toPath().toAbsolutePath().normalize());
         TerrainProbe.require(cwd.equals(client) && cwd.startsWith(root) && !cwd.equals(root), "Terrain tests must run in a child run directory of this project"); return root;
     }
-    private static Properties properties(ClientGameTestContext context, Path root, String name) throws IOException {
+    static Properties properties(ClientGameTestContext context, Path root, String name) throws IOException {
         Path cwd = Path.of("").toAbsolutePath().normalize(), world = cwd.resolve(name).normalize();
         TerrainProbe.require(cwd.startsWith(root) && world.getParent().equals(cwd) && !Files.isSymbolicLink(world), "Native test cleanup must stay in its fixed project-local world child");
         Properties eula = new Properties();

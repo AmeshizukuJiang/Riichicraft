@@ -87,6 +87,8 @@ PowerShell 中包含 URL 的 `-P` 参数需要整段加引号。此选项同时�
 
 `riichicraft_terrain_test`默认关闭。启用后按三个固定种子创建项目内独立测试世界`riichicraft-terrain-seed-{0,1,2}-{a,b}`，A正常保存重开，B逆序请求区块；这组固定测试目录会重建，不得改成玩家存档。调查和测量报告保存在`.tmp/soy`，真实客户端截图保存在客户端测试截图目录；预测图与实际截图分别记录。新旧区块、群系与方块对应、命令往返和重载由真实专用服务器验证，是否整套通过以[区域说明](REGIONAL_BIOMES.md)及[验证记录](VALIDATION.md)为准。
 
+在上述地形测试命令中另加 `-Priichicraft_mill_test=true` 可仅运行石磨专项客户端测试。它使用项目内固定测试世界 `riichicraft-mill-test`，启动时会重建该测试世界。
+
 另加 `-Priichicraft_tofu_section=true` 可仅拍摄豆腐白丘剖面。这个选项在地形测试启用时生效，使用项目内独立测试世界 `riichicraft-terrain-tofu-section`。启动下一次客户端测试前先归档所需截图，测试框架会清理截图目录。
 
 原版26.2的`GameTestServer`把FLAT预设与空LEVEL_STEM注册表合并，忽略额外数据包维度。因此原生GameTest只验证真实资源的`LevelStem.CODEC`解析、动态群系及生成配置；它不证明维度已实际加载。正常创建世界与专用服务器会合并数据包维度，地形实测采用该正常启动路径，不覆盖原版预设或伪造ServerLevel。
