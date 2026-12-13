@@ -1,0 +1,3126 @@
+{
+  "minecraft": "26.2",
+  "originOverheadFeetAboveSurface": 40,
+  "boundaryOverheadFeetAboveSurface": 48,
+  "observationConditions": "clouds OFF, time noon, clear weather; identical for all seeds, test worlds only",
+  "dimension": "riichicraft:terrain_test",
+  "method": "independent native server A, graceful reopen A, reverse-order independent native server B",
+  "performanceBoundary": "observed test machine timings, including support generation and tick waits; not a throughput guarantee",
+  "seeds": [
+    {
+      "seed": "20261020",
+      "seedText": "20261020",
+      "worldA": "riichicraft-terrain-seed-0-a",
+      "worldB": "riichicraft-terrain-seed-0-b",
+      "prediction": {
+        "kind": "biome-source prediction; not generated blocks",
+        "minimumCoordinate": -2048,
+        "maximumCoordinate": 2048,
+        "step": 32,
+        "samples": 16641,
+        "differentNeighbourCells": 2714,
+        "regions": [
+          {
+            "biome": "riichicraft:test_region_a",
+            "cells": 4863,
+            "fraction": 0.29223003425274924,
+            "connectedComponents": 24,
+            "largestComponentCells": 907
+          },
+          {
+            "biome": "riichicraft:test_region_b",
+            "cells": 7462,
+            "fraction": 0.4484105522504657,
+            "connectedComponents": 3,
+            "largestComponentCells": 7330
+          },
+          {
+            "biome": "riichicraft:test_region_c",
+            "cells": 4316,
+            "fraction": 0.25935941349678504,
+            "connectedComponents": 19,
+            "largestComponentCells": 747
+          }
+        ],
+        "heightPrediction": {
+          "kind": "fixed-grid getBaseHeight prediction (first Y above solid floor); not actual FULL chunks or game screenshot",
+          "minimumCoordinate": -2048,
+          "maximumCoordinate": 2048,
+          "step": 128,
+          "samples": 1089,
+          "waterFraction": 0.3186409550045914,
+          "minimumPredictedY": 32,
+          "maximumPredictedY": 181,
+          "predictedHeightP10": 51,
+          "predictedHeightMedian": 77,
+          "predictedHeightP90": 101,
+          "neighbourGradients": 2112,
+          "gradientMedian": 0.0390625,
+          "gradientP90": 0.1875,
+          "gradientMaximum": 0.8046875,
+          "gradientAtMost0.02Fraction": 0.30823863636363635,
+          "gradientAtMost0.05Fraction": 0.5696022727272727,
+          "gradientAtMost0.1Fraction": 0.7642045454545454,
+          "heightBands": [
+            {
+              "fromInclusive": 0,
+              "untilExclusive": 32,
+              "fraction": 0.0
+            },
+            {
+              "fromInclusive": 32,
+              "untilExclusive": 64,
+              "fraction": 0.16161616161616163
+            },
+            {
+              "fromInclusive": 64,
+              "untilExclusive": 96,
+              "fraction": 0.7079889807162535
+            },
+            {
+              "fromInclusive": 96,
+              "untilExclusive": 128,
+              "fraction": 0.10284664830119375
+            },
+            {
+              "fromInclusive": 128,
+              "untilExclusive": 160,
+              "fraction": 0.02203856749311295
+            },
+            {
+              "fromInclusive": 160,
+              "untilExclusive": 192,
+              "fraction": 0.005509641873278237
+            },
+            {
+              "fromInclusive": 192,
+              "untilExclusive": 224,
+              "fraction": 0.0
+            },
+            {
+              "fromInclusive": 224,
+              "untilExclusive": 256,
+              "fraction": 0.0
+            }
+          ],
+          "elapsedMilliseconds": 488.2476
+        },
+        "estimatedLow": {
+          "x": -1408,
+          "y": 32,
+          "z": -768
+        },
+        "estimatedHigh": {
+          "x": 1024,
+          "y": 181,
+          "z": -256
+        },
+        "boundaryProbe": {
+          "x": -128,
+          "y": 128,
+          "z": -64
+        },
+        "shore": {
+          "x": -82,
+          "y": 72,
+          "z": -489
+        },
+        "serverThreadForecastWallMilliseconds": 557.8645
+      },
+      "fixedOriginGridChunks": 16,
+      "extraPredictionSelectedChunks": 14,
+      "initialChunks": [
+        {
+          "chunkX": -2,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "ee2e158f17f7b782f459631364c13ff36dfed3b434134f258c28fed1158deb0e",
+          "minimumTopY": 73,
+          "maximumTopY": 74,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19002,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 46534,
+          "biomeMappedBlocksChecked": 18746,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 27.9791,
+          "initialFullRequestMilliseconds": 317.7866
+        },
+        {
+          "chunkX": -1,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "39a5fbaf98982718b0510e0153b79fbbdc1229b7dcfa81af2e86751a3a06756e",
+          "minimumTopY": 74,
+          "maximumTopY": 74,
+          "maximumInteriorAdjacentStep": 0,
+          "solidBlocksChecked": 19200,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 46336,
+          "biomeMappedBlocksChecked": 18944,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.2121,
+          "initialFullRequestMilliseconds": 40.5409
+        },
+        {
+          "chunkX": 0,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "ec1d9d51622070b1df236eb368c5776a0ec5a0b826067c181af257c78144f115",
+          "minimumTopY": 74,
+          "maximumTopY": 75,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19343,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 46193,
+          "biomeMappedBlocksChecked": 19087,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 7.8459,
+          "initialFullRequestMilliseconds": 35.6997
+        },
+        {
+          "chunkX": 1,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "ed884cb7ab0c714907cf854c45002f2a79a7faa99ba9b6f1688509bb139a1b4e",
+          "minimumTopY": 75,
+          "maximumTopY": 76,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19460,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 46076,
+          "biomeMappedBlocksChecked": 19204,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 7.7491,
+          "initialFullRequestMilliseconds": 31.876
+        },
+        {
+          "chunkX": -2,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "6ee26f1ccf8b46d96874d8287f820e20078c3b2a418c9b4ccb78b9e3103585e1",
+          "minimumTopY": 72,
+          "maximumTopY": 74,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19083,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 46453,
+          "biomeMappedBlocksChecked": 18827,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 7.8438,
+          "initialFullRequestMilliseconds": 29.8743
+        },
+        {
+          "chunkX": -1,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "39a5fbaf98982718b0510e0153b79fbbdc1229b7dcfa81af2e86751a3a06756e",
+          "minimumTopY": 74,
+          "maximumTopY": 74,
+          "maximumInteriorAdjacentStep": 0,
+          "solidBlocksChecked": 19200,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 46336,
+          "biomeMappedBlocksChecked": 18944,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 7.8725,
+          "initialFullRequestMilliseconds": 13.4967
+        },
+        {
+          "chunkX": 0,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "abb790f84a18d841543775b5c44d1b5fba68f573338eb1f175d067f8f2995436",
+          "minimumTopY": 74,
+          "maximumTopY": 75,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19315,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 46221,
+          "biomeMappedBlocksChecked": 19059,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 8.4935,
+          "initialFullRequestMilliseconds": 12.0486
+        },
+        {
+          "chunkX": 1,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "eed6a564ef6d630865a40d63aa9a029ba35cea52e948e9ae9c298aad63feaef1",
+          "minimumTopY": 75,
+          "maximumTopY": 76,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19464,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 46072,
+          "biomeMappedBlocksChecked": 19208,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 12.3438,
+          "initialFullRequestMilliseconds": 12.1611
+        },
+        {
+          "chunkX": -2,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "2343a8d7e3318b5e53947ff66069ec6b8e2998b017bd47652b8814e04facbcb1",
+          "minimumTopY": 69,
+          "maximumTopY": 74,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 18891,
+          "waterBlocksChecked": 17,
+          "airBlocksChecked": 46628,
+          "biomeMappedBlocksChecked": 18635,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 8.6881,
+          "initialFullRequestMilliseconds": 38.0397
+        },
+        {
+          "chunkX": -1,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "39a5fbaf98982718b0510e0153b79fbbdc1229b7dcfa81af2e86751a3a06756e",
+          "minimumTopY": 74,
+          "maximumTopY": 74,
+          "maximumInteriorAdjacentStep": 0,
+          "solidBlocksChecked": 19200,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 46336,
+          "biomeMappedBlocksChecked": 18944,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 8.8248,
+          "initialFullRequestMilliseconds": 11.958
+        },
+        {
+          "chunkX": 0,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "73d9921417de244509052e7d85366d4e0d01581f70f72d3b46ae4def3609c41f",
+          "minimumTopY": 74,
+          "maximumTopY": 75,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19305,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 46231,
+          "biomeMappedBlocksChecked": 19049,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 7.4213,
+          "initialFullRequestMilliseconds": 12.34
+        },
+        {
+          "chunkX": 1,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "6a2120350fe7058a2838bfcb578464dfcaa61aa6facde492177330dd1586c1da",
+          "minimumTopY": 75,
+          "maximumTopY": 75,
+          "maximumInteriorAdjacentStep": 0,
+          "solidBlocksChecked": 19456,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 46080,
+          "biomeMappedBlocksChecked": 19200,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 7.3755,
+          "initialFullRequestMilliseconds": 12.9678
+        },
+        {
+          "chunkX": -2,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "6ebb5db39adc39c20d2e127541169611806af33cde87c4438d1e8a1281b3b3f5",
+          "minimumTopY": 66,
+          "maximumTopY": 74,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 18137,
+          "waterBlocksChecked": 363,
+          "airBlocksChecked": 47036,
+          "biomeMappedBlocksChecked": 17881,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 19.8614,
+          "initialFullRequestMilliseconds": 37.6377
+        },
+        {
+          "chunkX": -1,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "92343c5a447a1f46b60e04aba844997b2998113bb0de75e02b7bc74f1f1e45f8",
+          "minimumTopY": 70,
+          "maximumTopY": 74,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19002,
+          "waterBlocksChecked": 1,
+          "airBlocksChecked": 46533,
+          "biomeMappedBlocksChecked": 18746,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 7.8956,
+          "initialFullRequestMilliseconds": 12.7557
+        },
+        {
+          "chunkX": 0,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "8de0562df6d129964f6b7e796a652883a1906e418b9d2e3be7e53a4489fd196a",
+          "minimumTopY": 70,
+          "maximumTopY": 75,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19054,
+          "waterBlocksChecked": 1,
+          "airBlocksChecked": 46481,
+          "biomeMappedBlocksChecked": 18798,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 7.6191,
+          "initialFullRequestMilliseconds": 11.0396
+        },
+        {
+          "chunkX": 1,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "680fca8b7d62caae054aa1de4c692d35de760b469ecc7c394f93f195cea3fdf8",
+          "minimumTopY": 69,
+          "maximumTopY": 75,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 18962,
+          "waterBlocksChecked": 38,
+          "airBlocksChecked": 46536,
+          "biomeMappedBlocksChecked": 18706,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 8.0552,
+          "initialFullRequestMilliseconds": 14.0808
+        },
+        {
+          "chunkX": -8,
+          "chunkZ": 16,
+          "fullBlockAndBiomeSha256": "d642fbc1694bcdff4297f6c3cd12ee615647b649e233493918caf84fc5712603",
+          "minimumTopY": 68,
+          "maximumTopY": 68,
+          "maximumInteriorAdjacentStep": 0,
+          "solidBlocksChecked": 17664,
+          "waterBlocksChecked": 768,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 17408,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 20,
+            "riichicraft:test_region_a": 236
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.9263,
+          "initialFullRequestMilliseconds": 144.0589
+        },
+        {
+          "chunkX": -10,
+          "chunkZ": -4,
+          "fullBlockAndBiomeSha256": "e9d944afd325d2017f7483374b34da0a2e94d839b9e5fdd12b4d14ce2d4e5171",
+          "minimumTopY": 68,
+          "maximumTopY": 69,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 17711,
+          "waterBlocksChecked": 721,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 17455,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 62,
+            "riichicraft:test_region_c": 194
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 7.3641,
+          "initialFullRequestMilliseconds": 120.4012
+        },
+        {
+          "chunkX": -88,
+          "chunkZ": -48,
+          "fullBlockAndBiomeSha256": "6cc4518e11cf64b98237aaac9a7a861d37dff09c7d831c3f65b34927c9d4a359",
+          "minimumTopY": 31,
+          "maximumTopY": 31,
+          "maximumInteriorAdjacentStep": 0,
+          "solidBlocksChecked": 8192,
+          "waterBlocksChecked": 10240,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 7936,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.509,
+          "initialFullRequestMilliseconds": 101.2453
+        },
+        {
+          "chunkX": 64,
+          "chunkZ": -16,
+          "fullBlockAndBiomeSha256": "16a81ae1931801e7ab0571125953c4ba33d5bb55a56b1fe8bbf9a337c39b8769",
+          "minimumTopY": 177,
+          "maximumTopY": 180,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 46072,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 19464,
+          "biomeMappedBlocksChecked": 45816,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.5837,
+          "initialFullRequestMilliseconds": 298.1123
+        },
+        {
+          "chunkX": -6,
+          "chunkZ": -31,
+          "fullBlockAndBiomeSha256": "94ee26675a4f9a17b0f9b3475204c33bed3f8f3f9f6242584b3563545032dc2b",
+          "minimumTopY": 59,
+          "maximumTopY": 71,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 16749,
+          "waterBlocksChecked": 1683,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 16493,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 5.2272,
+          "initialFullRequestMilliseconds": 126.6763
+        },
+        {
+          "chunkX": -9,
+          "chunkZ": -5,
+          "fullBlockAndBiomeSha256": "c1d73d72be428e1171b970a940360901c446bfd1bf5a6f5d8abdbc2029f03ba2",
+          "minimumTopY": 66,
+          "maximumTopY": 69,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 17745,
+          "waterBlocksChecked": 687,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 17489,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 6.3087,
+          "initialFullRequestMilliseconds": 43.9346
+        },
+        {
+          "chunkX": -8,
+          "chunkZ": -5,
+          "fullBlockAndBiomeSha256": "05fb1736edd497d26fef895f7a40986cb2c8f4e4c00f78a4f5c753fb596586aa",
+          "minimumTopY": 67,
+          "maximumTopY": 70,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 17948,
+          "waterBlocksChecked": 484,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 17692,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 5.066,
+          "initialFullRequestMilliseconds": 28.3792
+        },
+        {
+          "chunkX": -7,
+          "chunkZ": -5,
+          "fullBlockAndBiomeSha256": "cde261944cf58e958d9ef8bc86e3581db87e47e9aa44d432da8c61ca2f9ce240",
+          "minimumTopY": 68,
+          "maximumTopY": 71,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 18062,
+          "waterBlocksChecked": 370,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 17806,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 5.6824,
+          "initialFullRequestMilliseconds": 26.429
+        },
+        {
+          "chunkX": -9,
+          "chunkZ": -4,
+          "fullBlockAndBiomeSha256": "1edb061ebcccf4a72e88a1356e4be7b109bdbf3a18b733b35c55391d5226189f",
+          "minimumTopY": 68,
+          "maximumTopY": 70,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 17908,
+          "waterBlocksChecked": 524,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 17652,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 5.1882,
+          "initialFullRequestMilliseconds": 11.93
+        },
+        {
+          "chunkX": -8,
+          "chunkZ": -4,
+          "fullBlockAndBiomeSha256": "cc4b75351c00e7e6e12b76460b5b70b0b8355934ae7e0ff7c75cf0055e6b66bc",
+          "minimumTopY": 69,
+          "maximumTopY": 71,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 18173,
+          "waterBlocksChecked": 259,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 17917,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 5.5273,
+          "initialFullRequestMilliseconds": 10.3517
+        },
+        {
+          "chunkX": -7,
+          "chunkZ": -4,
+          "fullBlockAndBiomeSha256": "43055fc027ae89d65934baa57f761c92d939383a2dbe1f73a96d534f49898f7c",
+          "minimumTopY": 70,
+          "maximumTopY": 71,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 18417,
+          "waterBlocksChecked": 15,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 18161,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 5.1016,
+          "initialFullRequestMilliseconds": 9.6823
+        },
+        {
+          "chunkX": -9,
+          "chunkZ": -3,
+          "fullBlockAndBiomeSha256": "7614ebdb72d59ef80cedcd46d572ac8f228586e74452b41b543f2e2a7ab7eac4",
+          "minimumTopY": 62,
+          "maximumTopY": 68,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 16739,
+          "waterBlocksChecked": 1693,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 16483,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 7.3716,
+          "initialFullRequestMilliseconds": 24.8671
+        },
+        {
+          "chunkX": -8,
+          "chunkZ": -3,
+          "fullBlockAndBiomeSha256": "164ec5ff5325909a8c557c9ec5fe85f0dd31a822cf52b7945fc6debc225f4864",
+          "minimumTopY": 62,
+          "maximumTopY": 71,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 17235,
+          "waterBlocksChecked": 1197,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 16979,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 5.4997,
+          "initialFullRequestMilliseconds": 10.2677
+        },
+        {
+          "chunkX": -7,
+          "chunkZ": -3,
+          "fullBlockAndBiomeSha256": "d245427adf3a2733993394953de233b4ad09ab47795b46b759ca0eca83c03a16",
+          "minimumTopY": 65,
+          "maximumTopY": 71,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 18195,
+          "waterBlocksChecked": 237,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 17939,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 5.0614,
+          "initialFullRequestMilliseconds": 10.1134
+        }
+      ],
+      "continuity": {
+        "interiorAdjacentPairs": 14400,
+        "chunkBorderAdjacentPairs": 592,
+        "interiorMeanStep": 0.096875,
+        "chunkBorderMeanStep": 0.04391891891891892,
+        "maximumChunkBorderStep": 1,
+        "heightP10": 66,
+        "heightMedian": 72,
+        "heightP90": 75,
+        "adjacentStepAtMost1Fraction": 1.0,
+        "adjacentStepAtMost2Fraction": 1.0,
+        "adjacentStepAtMost4Fraction": 1.0,
+        "adjacentStepOver4Fraction": 0.0
+      },
+      "measuredMinimumTopY": 31,
+      "measuredMaximumTopY": 180,
+      "actualSurfaceBiomeColumns": {
+        "riichicraft:test_region_c": 6850,
+        "riichicraft:test_region_a": 236,
+        "riichicraft:test_region_b": 594
+      },
+      "survivalTravelPassed": true,
+      "exploration": {
+        "method": "normal player loading after fixed 32-block teleports; no biome forecast or full-column diagnostics in this window",
+        "boundary": "finite local-machine route observation; server tick execution differs from wall interval and does not include all asynchronous generation; not sustained TPS/FPS",
+        "startX": 8192,
+        "startZ": 8192,
+        "cameraFeetY": 220,
+        "stepBlocks": 32,
+        "plannedSteps": 16,
+        "initialRegionFileAbsent": true,
+        "initialLoadMilliseconds": 3948.4974,
+        "segments": [
+          {
+            "step": 1,
+            "x": 8224,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1144.2736
+          },
+          {
+            "step": 2,
+            "x": 8256,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1102.7012
+          },
+          {
+            "step": 3,
+            "x": 8288,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1252.7991
+          },
+          {
+            "step": 4,
+            "x": 8320,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 947.3518
+          },
+          {
+            "step": 5,
+            "x": 8352,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1100.3662
+          },
+          {
+            "step": 6,
+            "x": 8384,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1296.587
+          },
+          {
+            "step": 7,
+            "x": 8416,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 651.422
+          },
+          {
+            "step": 8,
+            "x": 8448,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 950.0596
+          },
+          {
+            "step": 9,
+            "x": 8480,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 601.7894
+          },
+          {
+            "step": 10,
+            "x": 8512,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 951.6782
+          },
+          {
+            "step": 11,
+            "x": 8544,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 851.0835
+          },
+          {
+            "step": 12,
+            "x": 8576,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 743.9147
+          },
+          {
+            "step": 13,
+            "x": 8608,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1003.4971
+          },
+          {
+            "step": 14,
+            "x": 8640,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 901.8251
+          },
+          {
+            "step": 15,
+            "x": 8672,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1346.1381
+          },
+          {
+            "step": 16,
+            "x": 8704,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1250.2046
+          }
+        ],
+        "completedSteps": 16,
+        "segmentTiming": {
+          "count": 16,
+          "medianMilliseconds": 1003.4971,
+          "p95Milliseconds": 1346.1381,
+          "maximumMilliseconds": 1346.1381
+        },
+        "serverTickExecution": {
+          "count": 392,
+          "medianMilliseconds": 0.786,
+          "p95Milliseconds": 2.6259,
+          "maximumMilliseconds": 581.962
+        },
+        "ticksOverTwoSeconds": 0,
+        "segmentsOverTwoSeconds": 0,
+        "severeTickObserved": false,
+        "observationCompleted": true,
+        "assessment": "No server tick over two seconds observed in this fixed finite window"
+      },
+      "generatedAfterReopen": [
+        {
+          "chunkX": 4096,
+          "chunkZ": -4096,
+          "fullBlockAndBiomeSha256": "e1a732ec1477d83e5dfee81ebb1e977088ea3e63af33090e2ec4ef2556b3a043",
+          "minimumTopY": 79,
+          "maximumTopY": 80,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 20690,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 44846,
+          "biomeMappedBlocksChecked": 20434,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.0987,
+          "newFullRequestMilliseconds": 426.964
+        },
+        {
+          "chunkX": -8192,
+          "chunkZ": 6144,
+          "fullBlockAndBiomeSha256": "d07597b992008ac843409648314cc0b1857d5e7441b40658966e9ff307fe13ea",
+          "minimumTopY": 65,
+          "maximumTopY": 72,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 17719,
+          "waterBlocksChecked": 717,
+          "airBlocksChecked": 47100,
+          "biomeMappedBlocksChecked": 17463,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 13.222,
+          "newFullRequestMilliseconds": 305.764
+        }
+      ],
+      "restartWithoutReturnPointFallback": true,
+      "screenshots": [
+        {
+          "x": 8,
+          "y": 114,
+          "z": 8,
+          "yaw": 0.0,
+          "pitch": 90.0,
+          "name": "riichicraft-terrain-seed-0-origin-overhead",
+          "path": "seed-0-origin-overhead.png",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 90.0,
+            "cameraPitch": 90.0,
+            "cameraYaw": 0.0,
+            "forwardY": -1.0,
+            "x": 8.5,
+            "y": 115.61999988555908,
+            "z": 8.5
+          }
+        },
+        {
+          "x": 8,
+          "y": 77,
+          "z": 8,
+          "yaw": -35.0,
+          "pitch": 7.0,
+          "name": "riichicraft-terrain-seed-0-origin-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 7.0,
+            "cameraPitch": 7.0,
+            "cameraYaw": -35.0,
+            "forwardY": -0.12186936,
+            "x": 8.5,
+            "y": 78.61999988555908,
+            "z": 8.5
+          }
+        },
+        {
+          "x": -128,
+          "y": 119,
+          "z": -64,
+          "yaw": 0.0,
+          "pitch": 90.0,
+          "name": "riichicraft-terrain-seed-0-boundary-overhead",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 90.0,
+            "cameraPitch": 90.0,
+            "cameraYaw": 0.0,
+            "forwardY": -1.0,
+            "x": -127.5,
+            "y": 120.61999988555908,
+            "z": -63.5
+          }
+        },
+        {
+          "x": -82,
+          "y": 107,
+          "z": -489,
+          "yaw": 0.0,
+          "pitch": 90.0,
+          "name": "riichicraft-terrain-seed-0-shore-overhead",
+          "path": "seed-0-shore-overhead.png",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 90.0,
+            "cameraPitch": 90.0,
+            "cameraYaw": 0.0,
+            "forwardY": -1.0,
+            "x": -81.5,
+            "y": 108.61999988555908,
+            "z": -488.5
+          }
+        },
+        {
+          "x": -82,
+          "y": 76,
+          "z": -489,
+          "yaw": 35.0,
+          "pitch": 12.0,
+          "name": "riichicraft-terrain-seed-0-shore-ground",
+          "path": "seed-0-shore-ground.png",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 12.0,
+            "cameraPitch": 12.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.2079117,
+            "x": -81.5,
+            "y": 77.61999988555908,
+            "z": -488.5
+          }
+        },
+        {
+          "x": -1408,
+          "y": 73,
+          "z": -768,
+          "yaw": -35.0,
+          "pitch": 5.0,
+          "name": "riichicraft-terrain-seed-0-lowland-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 5.0,
+            "cameraPitch": 5.0,
+            "cameraYaw": -35.0,
+            "forwardY": -0.087155744,
+            "x": -1407.5,
+            "y": 74.61999988555908,
+            "z": -767.5
+          },
+          "selection": "fixed 33x33 height prediction estimatedLow",
+          "actualFullSurfaceY": 31
+        },
+        {
+          "x": 1024,
+          "y": 182,
+          "z": -256,
+          "yaw": 35.0,
+          "pitch": 12.0,
+          "name": "riichicraft-terrain-seed-0-highland-ground",
+          "path": "seed-0-highland-ground.png",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 12.0,
+            "cameraPitch": 12.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.2079117,
+            "x": 1024.5,
+            "y": 183.61999988555908,
+            "z": -255.5
+          },
+          "selection": "fixed 33x33 height prediction estimatedHigh",
+          "actualFullSurfaceY": 180
+        },
+        {
+          "x": -127,
+          "y": 73,
+          "z": 257,
+          "yaw": 35.0,
+          "pitch": 9.0,
+          "name": "riichicraft-terrain-seed-0-region-a-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 9.0,
+            "cameraPitch": 9.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.15643446,
+            "x": -126.5,
+            "y": 74.61999988555908,
+            "z": 257.5
+          }
+        },
+        {
+          "x": -159,
+          "y": 73,
+          "z": -63,
+          "yaw": 35.0,
+          "pitch": 9.0,
+          "name": "riichicraft-terrain-seed-0-region-b-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 9.0,
+            "cameraPitch": 9.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.15643446,
+            "x": -158.5,
+            "y": 74.61999988555908,
+            "z": -62.5
+          }
+        },
+        {
+          "x": 1,
+          "y": 76,
+          "z": 1,
+          "yaw": 35.0,
+          "pitch": 9.0,
+          "name": "riichicraft-terrain-seed-0-region-c-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 9.0,
+            "cameraPitch": 9.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.15643446,
+            "x": 1.5,
+            "y": 77.61999988555908,
+            "z": 1.5
+          }
+        },
+        {
+          "x": 0,
+          "y": -60,
+          "z": 0,
+          "name": "riichicraft-terrain-seed-0-reopened-leave",
+          "yaw": 35,
+          "pitch": 12,
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 12.0,
+            "cameraPitch": 12.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.2079117,
+            "x": 0.5,
+            "y": -58.38000011444092,
+            "z": 0.5
+          }
+        }
+      ],
+      "observedFullRequestTimings": {
+        "requests": 64,
+        "medianMilliseconds": 35.6997,
+        "p95Milliseconds": 324.377,
+        "maximumMilliseconds": 604.9403
+      },
+      "reopenOldChunkHashesEqual": true,
+      "reverseGenerationOrderHashesEqual": true,
+      "comparedFullChunks": 32,
+      "passed": true
+    },
+    {
+      "seed": "42",
+      "seedText": "42",
+      "worldA": "riichicraft-terrain-seed-1-a",
+      "worldB": "riichicraft-terrain-seed-1-b",
+      "prediction": {
+        "kind": "biome-source prediction; not generated blocks",
+        "minimumCoordinate": -2048,
+        "maximumCoordinate": 2048,
+        "step": 32,
+        "samples": 16641,
+        "differentNeighbourCells": 2357,
+        "regions": [
+          {
+            "biome": "riichicraft:test_region_a",
+            "cells": 6043,
+            "fraction": 0.3631392344210084,
+            "connectedComponents": 10,
+            "largestComponentCells": 2516
+          },
+          {
+            "biome": "riichicraft:test_region_b",
+            "cells": 6894,
+            "fraction": 0.4142779881016766,
+            "connectedComponents": 4,
+            "largestComponentCells": 6724
+          },
+          {
+            "biome": "riichicraft:test_region_c",
+            "cells": 3704,
+            "fraction": 0.22258277747731506,
+            "connectedComponents": 25,
+            "largestComponentCells": 486
+          }
+        ],
+        "heightPrediction": {
+          "kind": "fixed-grid getBaseHeight prediction (first Y above solid floor); not actual FULL chunks or game screenshot",
+          "minimumCoordinate": -2048,
+          "maximumCoordinate": 2048,
+          "step": 128,
+          "samples": 1089,
+          "waterFraction": 0.41414141414141414,
+          "minimumPredictedY": 34,
+          "maximumPredictedY": 163,
+          "predictedHeightP10": 41,
+          "predictedHeightMedian": 75,
+          "predictedHeightP90": 98,
+          "neighbourGradients": 2112,
+          "gradientMedian": 0.0390625,
+          "gradientP90": 0.1875,
+          "gradientMaximum": 0.6875,
+          "gradientAtMost0.02Fraction": 0.32575757575757575,
+          "gradientAtMost0.05Fraction": 0.5828598484848485,
+          "gradientAtMost0.1Fraction": 0.7523674242424242,
+          "heightBands": [
+            {
+              "fromInclusive": 0,
+              "untilExclusive": 32,
+              "fraction": 0.0
+            },
+            {
+              "fromInclusive": 32,
+              "untilExclusive": 64,
+              "fraction": 0.2892561983471074
+            },
+            {
+              "fromInclusive": 64,
+              "untilExclusive": 96,
+              "fraction": 0.5922865013774105
+            },
+            {
+              "fromInclusive": 96,
+              "untilExclusive": 128,
+              "fraction": 0.10101010101010101
+            },
+            {
+              "fromInclusive": 128,
+              "untilExclusive": 160,
+              "fraction": 0.01652892561983471
+            },
+            {
+              "fromInclusive": 160,
+              "untilExclusive": 192,
+              "fraction": 0.0009182736455463728
+            },
+            {
+              "fromInclusive": 192,
+              "untilExclusive": 224,
+              "fraction": 0.0
+            },
+            {
+              "fromInclusive": 224,
+              "untilExclusive": 256,
+              "fraction": 0.0
+            }
+          ],
+          "elapsedMilliseconds": 832.6305
+        },
+        "estimatedLow": {
+          "x": -2048,
+          "y": 34,
+          "z": -1280
+        },
+        "estimatedHigh": {
+          "x": 512,
+          "y": 163,
+          "z": 1152
+        },
+        "boundaryProbe": {
+          "x": 96,
+          "y": 128,
+          "z": 0
+        },
+        "shore": {
+          "x": -919,
+          "y": 72,
+          "z": -207
+        },
+        "serverThreadForecastWallMilliseconds": 862.2764
+      },
+      "fixedOriginGridChunks": 16,
+      "extraPredictionSelectedChunks": 13,
+      "initialChunks": [
+        {
+          "chunkX": -2,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "9de800925ecd888bdb9e243d67a38756a857e8bd79ba95dd4acbbeb286362e4e",
+          "minimumTopY": 86,
+          "maximumTopY": 88,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 22674,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 42862,
+          "biomeMappedBlocksChecked": 22418,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.935,
+          "initialFullRequestMilliseconds": 357.1007
+        },
+        {
+          "chunkX": -1,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "3c3949f471ad58dcb2739338e66ec37b12d0dbaa87d8c271f6c25ac92acb401d",
+          "minimumTopY": 83,
+          "maximumTopY": 87,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 21998,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 43538,
+          "biomeMappedBlocksChecked": 21742,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.4575,
+          "initialFullRequestMilliseconds": 57.6014
+        },
+        {
+          "chunkX": 0,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "4e0d14818be41ceccb6cd2f45bc08fb8968125b2a93fc66264ef5069d5ecdcea",
+          "minimumTopY": 82,
+          "maximumTopY": 84,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 21465,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 44071,
+          "biomeMappedBlocksChecked": 21209,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 12.2318,
+          "initialFullRequestMilliseconds": 60.4634
+        },
+        {
+          "chunkX": 1,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "dbf2b433e1cda95fae53a2a5a4ba88583de4cd0fe1a4ada5a86f42213084e104",
+          "minimumTopY": 81,
+          "maximumTopY": 83,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 21323,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 44213,
+          "biomeMappedBlocksChecked": 21067,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.4331,
+          "initialFullRequestMilliseconds": 57.6509
+        },
+        {
+          "chunkX": -2,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "d6c5aa25cfd8ed9a028054461d452bb39529d0633784504bb70b364815f3e222",
+          "minimumTopY": 86,
+          "maximumTopY": 88,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 22488,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 43048,
+          "biomeMappedBlocksChecked": 22232,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.2963,
+          "initialFullRequestMilliseconds": 55.1246
+        },
+        {
+          "chunkX": -1,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "b478c417689f3efd4a01e91f70a495dbfefc341dac3453a07d975f4747f88d8c",
+          "minimumTopY": 83,
+          "maximumTopY": 86,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 21858,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 43678,
+          "biomeMappedBlocksChecked": 21602,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.3783,
+          "initialFullRequestMilliseconds": 18.1192
+        },
+        {
+          "chunkX": 0,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "9a22aad21050a1037e806d0f20c26504fa73559dc14ea2e9090be3d968b937c6",
+          "minimumTopY": 81,
+          "maximumTopY": 83,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 21204,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 44332,
+          "biomeMappedBlocksChecked": 20948,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 12.0104,
+          "initialFullRequestMilliseconds": 19.4609
+        },
+        {
+          "chunkX": 1,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "011d7eb41c7bc8d99275dfbc666a7bd471f6bddf88efffaaf15bbaa174cf4f43",
+          "minimumTopY": 80,
+          "maximumTopY": 82,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 20958,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 44578,
+          "biomeMappedBlocksChecked": 20702,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.0141,
+          "initialFullRequestMilliseconds": 17.5613
+        },
+        {
+          "chunkX": -2,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "76d71babd686925e748c8270a54527d3a2c2a20f97d9cff343d67b6a65afcb73",
+          "minimumTopY": 85,
+          "maximumTopY": 87,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 22316,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 43220,
+          "biomeMappedBlocksChecked": 22060,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.2439,
+          "initialFullRequestMilliseconds": 57.1614
+        },
+        {
+          "chunkX": -1,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "2316d8c586123f28483e9113e27f13a5d0f01324a8116132d0fbf318c04f3e9a",
+          "minimumTopY": 82,
+          "maximumTopY": 86,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 21731,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 43805,
+          "biomeMappedBlocksChecked": 21475,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.632,
+          "initialFullRequestMilliseconds": 17.5305
+        },
+        {
+          "chunkX": 0,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "3d9154affb4f25efc6b3401fcff9654121db2128ddb85172b52de39c0fe2ad44",
+          "minimumTopY": 80,
+          "maximumTopY": 83,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 21036,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 44500,
+          "biomeMappedBlocksChecked": 20780,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 12.2553,
+          "initialFullRequestMilliseconds": 19.2763
+        },
+        {
+          "chunkX": 1,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "45308e0bf5096881e0f3bc0c97c2e2ad711d14cefe35bf8901788b4f94f306cb",
+          "minimumTopY": 79,
+          "maximumTopY": 80,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 20687,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 44849,
+          "biomeMappedBlocksChecked": 20431,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.3555,
+          "initialFullRequestMilliseconds": 18.9102
+        },
+        {
+          "chunkX": -2,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "670bd1787b8ce4e909e3c9521aa1405b19582c118c8c244ab9f1c9b92544148c",
+          "minimumTopY": 78,
+          "maximumTopY": 87,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 21823,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 43713,
+          "biomeMappedBlocksChecked": 21567,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.3632,
+          "initialFullRequestMilliseconds": 57.0089
+        },
+        {
+          "chunkX": -1,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "f1fbcfd91718c9e40415a931fcfcc17eb85de50f31dd0f1e3251978b44bf149a",
+          "minimumTopY": 75,
+          "maximumTopY": 85,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 20843,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 44693,
+          "biomeMappedBlocksChecked": 20587,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.8524,
+          "initialFullRequestMilliseconds": 17.2442
+        },
+        {
+          "chunkX": 0,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "9e2c74d9cb9958432b74ceb4718b03716bcb9df12dc67d3d9b03c65e8aef4186",
+          "minimumTopY": 75,
+          "maximumTopY": 82,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 20484,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 45052,
+          "biomeMappedBlocksChecked": 20228,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.2685,
+          "initialFullRequestMilliseconds": 18.1079
+        },
+        {
+          "chunkX": 1,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "7a71929b3e19dd27c34bfb96da7c5b9aff915d88bbf4396292871f5706d2125a",
+          "minimumTopY": 76,
+          "maximumTopY": 80,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 20554,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 44982,
+          "biomeMappedBlocksChecked": 20298,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.1356,
+          "initialFullRequestMilliseconds": 18.7485
+        },
+        {
+          "chunkX": 6,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "366bc91e9bef8edfbf96de4964cad3b4b9917ca222e42c32905db41933c143ec",
+          "minimumTopY": 76,
+          "maximumTopY": 77,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19717,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 45819,
+          "biomeMappedBlocksChecked": 19461,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 254,
+            "riichicraft:test_region_a": 2
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 14.2694,
+          "initialFullRequestMilliseconds": 255.8112
+        },
+        {
+          "chunkX": 12,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "144cff91845de255afa3774a3d5b734343ce2e7b70fb3e9b4497b4ab4f8bccc1",
+          "minimumTopY": 75,
+          "maximumTopY": 75,
+          "maximumInteriorAdjacentStep": 0,
+          "solidBlocksChecked": 19456,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 46080,
+          "biomeMappedBlocksChecked": 19200,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.8478,
+          "initialFullRequestMilliseconds": 270.882
+        },
+        {
+          "chunkX": -128,
+          "chunkZ": -80,
+          "fullBlockAndBiomeSha256": "031653ffe33cc82964d68a05339e91e1d9afc91677dd3297e4240fe9713a7990",
+          "minimumTopY": 33,
+          "maximumTopY": 33,
+          "maximumInteriorAdjacentStep": 0,
+          "solidBlocksChecked": 8704,
+          "waterBlocksChecked": 9728,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 8448,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 8.8015,
+          "initialFullRequestMilliseconds": 169.052
+        },
+        {
+          "chunkX": 32,
+          "chunkZ": 72,
+          "fullBlockAndBiomeSha256": "f72320a125239bf8b372583da1d9bd54420a024dc263a116ac7957f6d62e4d95",
+          "minimumTopY": 158,
+          "maximumTopY": 163,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 41387,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 24149,
+          "biomeMappedBlocksChecked": 41131,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 19.6558,
+          "initialFullRequestMilliseconds": 541.1205
+        },
+        {
+          "chunkX": -58,
+          "chunkZ": -13,
+          "fullBlockAndBiomeSha256": "47202d5d2c325c0b37cef20b53c34c83f0e256f8d7f26e1ab02f8dd2fb1ef788",
+          "minimumTopY": 70,
+          "maximumTopY": 71,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 18272,
+          "waterBlocksChecked": 160,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 18016,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.5151,
+          "initialFullRequestMilliseconds": 289.7964
+        },
+        {
+          "chunkX": 5,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "fa9b6ddd35d5381699615988a0e3f4e5411c2aae1c331d274a5d708653c96d04",
+          "minimumTopY": 76,
+          "maximumTopY": 77,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19962,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 45574,
+          "biomeMappedBlocksChecked": 19706,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 193,
+            "riichicraft:test_region_b": 63
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.5391,
+          "initialFullRequestMilliseconds": 49.1058
+        },
+        {
+          "chunkX": 6,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "fdceccfddf916be429db5b22c64e21c4fe1a99903dca2d7db731fee0c0c483db",
+          "minimumTopY": 76,
+          "maximumTopY": 77,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19952,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 45584,
+          "biomeMappedBlocksChecked": 19696,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.1992,
+          "initialFullRequestMilliseconds": 18.2804
+        },
+        {
+          "chunkX": 7,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "f8b3d393f7baef591c391ad6ad230f439b0a55436669d887c3a532d53d848fc6",
+          "minimumTopY": 71,
+          "maximumTopY": 77,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19703,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 45833,
+          "biomeMappedBlocksChecked": 19447,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.4153,
+          "initialFullRequestMilliseconds": 52.2188
+        },
+        {
+          "chunkX": 5,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "53e19528f43499dae675fcfb4e7333d9a7e89102671a9e3714ae126fbde86de3",
+          "minimumTopY": 76,
+          "maximumTopY": 77,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19845,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 45691,
+          "biomeMappedBlocksChecked": 19589,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 217,
+            "riichicraft:test_region_b": 39
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.7845,
+          "initialFullRequestMilliseconds": 2.3521
+        },
+        {
+          "chunkX": 7,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "c5bfc45376c5d2fcabfd4d71707ab60a14e820d9ca81d4a522616f297eb93656",
+          "minimumTopY": 66,
+          "maximumTopY": 77,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19039,
+          "waterBlocksChecked": 113,
+          "airBlocksChecked": 46384,
+          "biomeMappedBlocksChecked": 18783,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.6075,
+          "initialFullRequestMilliseconds": 18.8325
+        },
+        {
+          "chunkX": 5,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "a69a1b21a76cce381c19d12a41915c77eca3849afe5ce303d4904add9c49f2a5",
+          "minimumTopY": 76,
+          "maximumTopY": 77,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19808,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 45728,
+          "biomeMappedBlocksChecked": 19552,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.6804,
+          "initialFullRequestMilliseconds": 49.3047
+        },
+        {
+          "chunkX": 6,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "c41847dea97ce80317274da277edf306616ca17d5b753ef98d350e05c8727297",
+          "minimumTopY": 74,
+          "maximumTopY": 76,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19677,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 45859,
+          "biomeMappedBlocksChecked": 19421,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 249,
+            "riichicraft:test_region_a": 7
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 13.8076,
+          "initialFullRequestMilliseconds": 18.9671
+        },
+        {
+          "chunkX": 7,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "422838cd85d45c0b8f3b3073cfd77c40768c5fbdcd6ad5a1e83d216a533ec59f",
+          "minimumTopY": 65,
+          "maximumTopY": 76,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 18123,
+          "waterBlocksChecked": 561,
+          "airBlocksChecked": 46852,
+          "biomeMappedBlocksChecked": 17867,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.3476,
+          "initialFullRequestMilliseconds": 19.6625
+        }
+      ],
+      "continuity": {
+        "interiorAdjacentPairs": 13920,
+        "chunkBorderAdjacentPairs": 576,
+        "interiorMeanStep": 0.11594827586206896,
+        "chunkBorderMeanStep": 0.0642361111111111,
+        "maximumChunkBorderStep": 1,
+        "heightP10": 71,
+        "heightMedian": 80,
+        "heightP90": 87,
+        "adjacentStepAtMost1Fraction": 1.0,
+        "adjacentStepAtMost2Fraction": 1.0,
+        "adjacentStepAtMost4Fraction": 1.0,
+        "adjacentStepOver4Fraction": 0.0
+      },
+      "measuredMinimumTopY": 33,
+      "measuredMaximumTopY": 163,
+      "actualSurfaceBiomeColumns": {
+        "riichicraft:test_region_a": 4771,
+        "riichicraft:test_region_b": 2397,
+        "riichicraft:test_region_c": 256
+      },
+      "survivalTravelPassed": true,
+      "exploration": {
+        "method": "normal player loading after fixed 32-block teleports; no biome forecast or full-column diagnostics in this window",
+        "boundary": "finite local-machine route observation; server tick execution differs from wall interval and does not include all asynchronous generation; not sustained TPS/FPS",
+        "startX": 8192,
+        "startZ": 8192,
+        "cameraFeetY": 220,
+        "stepBlocks": 32,
+        "plannedSteps": 16,
+        "initialRegionFileAbsent": true,
+        "initialLoadMilliseconds": 4242.3962,
+        "segments": [
+          {
+            "step": 1,
+            "x": 8224,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 749.6741
+          },
+          {
+            "step": 2,
+            "x": 8256,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 499.4531
+          },
+          {
+            "step": 3,
+            "x": 8288,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 551.7566
+          },
+          {
+            "step": 4,
+            "x": 8320,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 498.3004
+          },
+          {
+            "step": 5,
+            "x": 8352,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 550.2371
+          },
+          {
+            "step": 6,
+            "x": 8384,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 750.0569
+          },
+          {
+            "step": 7,
+            "x": 8416,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 450.4227
+          },
+          {
+            "step": 8,
+            "x": 8448,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 449.6525
+          },
+          {
+            "step": 9,
+            "x": 8480,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 400.3977
+          },
+          {
+            "step": 10,
+            "x": 8512,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 600.2233
+          },
+          {
+            "step": 11,
+            "x": 8544,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 448.9525
+          },
+          {
+            "step": 12,
+            "x": 8576,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 599.9492
+          },
+          {
+            "step": 13,
+            "x": 8608,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 600.8251
+          },
+          {
+            "step": 14,
+            "x": 8640,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 399.1203
+          },
+          {
+            "step": 15,
+            "x": 8672,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 549.9303
+          },
+          {
+            "step": 16,
+            "x": 8704,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 500.1058
+          }
+        ],
+        "completedSteps": 16,
+        "segmentTiming": {
+          "count": 16,
+          "medianMilliseconds": 549.9303,
+          "p95Milliseconds": 750.0569,
+          "maximumMilliseconds": 750.0569
+        },
+        "serverTickExecution": {
+          "count": 231,
+          "medianMilliseconds": 0.7305,
+          "p95Milliseconds": 6.4413,
+          "maximumMilliseconds": 1388.5514
+        },
+        "ticksOverTwoSeconds": 0,
+        "segmentsOverTwoSeconds": 0,
+        "severeTickObserved": false,
+        "observationCompleted": true,
+        "assessment": "No server tick over two seconds observed in this fixed finite window"
+      },
+      "generatedAfterReopen": [
+        {
+          "chunkX": 4096,
+          "chunkZ": -4096,
+          "fullBlockAndBiomeSha256": "10ca91a71415727c65816361c1fa6615c008e5d9d3152c9698dd87d590c1172e",
+          "minimumTopY": 66,
+          "maximumTopY": 84,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19458,
+          "waterBlocksChecked": 119,
+          "airBlocksChecked": 45959,
+          "biomeMappedBlocksChecked": 19202,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 13.7372,
+          "newFullRequestMilliseconds": 363.6128
+        },
+        {
+          "chunkX": -8192,
+          "chunkZ": 6144,
+          "fullBlockAndBiomeSha256": "7e44276becd57107ff3a87fb6a873826308353cdfc4dd7ccb1b14e0a1f0b2267",
+          "minimumTopY": 86,
+          "maximumTopY": 90,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 22804,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 42732,
+          "biomeMappedBlocksChecked": 22548,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.7358,
+          "newFullRequestMilliseconds": 343.4345
+        }
+      ],
+      "restartWithoutReturnPointFallback": true,
+      "screenshots": [
+        {
+          "x": 8,
+          "y": 121,
+          "z": 8,
+          "yaw": 0.0,
+          "pitch": 90.0,
+          "name": "riichicraft-terrain-seed-1-origin-overhead",
+          "path": "seed-1-origin-overhead.png",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 90.0,
+            "cameraPitch": 90.0,
+            "cameraYaw": 0.0,
+            "forwardY": -1.0,
+            "x": 8.5,
+            "y": 122.61999988555908,
+            "z": 8.5
+          }
+        },
+        {
+          "x": 8,
+          "y": 84,
+          "z": 8,
+          "yaw": -35.0,
+          "pitch": 7.0,
+          "name": "riichicraft-terrain-seed-1-origin-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 7.0,
+            "cameraPitch": 7.0,
+            "cameraYaw": -35.0,
+            "forwardY": -0.12186936,
+            "x": 8.5,
+            "y": 85.61999988555908,
+            "z": 8.5
+          }
+        },
+        {
+          "x": 96,
+          "y": 124,
+          "z": 0,
+          "yaw": 0.0,
+          "pitch": 90.0,
+          "name": "riichicraft-terrain-seed-1-boundary-overhead",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 90.0,
+            "cameraPitch": 90.0,
+            "cameraYaw": 0.0,
+            "forwardY": -1.0,
+            "x": 96.5,
+            "y": 125.61999988555908,
+            "z": 0.5
+          }
+        },
+        {
+          "x": -919,
+          "y": 107,
+          "z": -207,
+          "yaw": 0.0,
+          "pitch": 90.0,
+          "name": "riichicraft-terrain-seed-1-shore-overhead",
+          "path": "seed-1-shore-overhead.png",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 90.0,
+            "cameraPitch": 90.0,
+            "cameraYaw": 0.0,
+            "forwardY": -1.0,
+            "x": -918.5,
+            "y": 108.61999988555908,
+            "z": -206.5
+          }
+        },
+        {
+          "x": -919,
+          "y": 76,
+          "z": -207,
+          "yaw": 35.0,
+          "pitch": 12.0,
+          "name": "riichicraft-terrain-seed-1-shore-ground",
+          "path": "seed-1-shore-ground.png",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 12.0,
+            "cameraPitch": 12.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.2079117,
+            "x": -918.5,
+            "y": 77.61999988555908,
+            "z": -206.5
+          }
+        },
+        {
+          "x": -2048,
+          "y": 73,
+          "z": -1280,
+          "yaw": -35.0,
+          "pitch": 5.0,
+          "name": "riichicraft-terrain-seed-1-lowland-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 5.0,
+            "cameraPitch": 5.0,
+            "cameraYaw": -35.0,
+            "forwardY": -0.087155744,
+            "x": -2047.5,
+            "y": 74.61999988555908,
+            "z": -1279.5
+          },
+          "selection": "fixed 33x33 height prediction estimatedLow",
+          "actualFullSurfaceY": 33
+        },
+        {
+          "x": 512,
+          "y": 164,
+          "z": 1152,
+          "yaw": 35.0,
+          "pitch": 12.0,
+          "name": "riichicraft-terrain-seed-1-highland-ground",
+          "path": "seed-1-highland-ground.png",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 12.0,
+            "cameraPitch": 12.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.2079117,
+            "x": 512.5,
+            "y": 165.61999988555908,
+            "z": 1152.5
+          },
+          "selection": "fixed 33x33 height prediction estimatedHigh",
+          "actualFullSurfaceY": 162
+        },
+        {
+          "x": 1,
+          "y": 84,
+          "z": 1,
+          "yaw": 35.0,
+          "pitch": 9.0,
+          "name": "riichicraft-terrain-seed-1-region-a-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 9.0,
+            "cameraPitch": 9.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.15643446,
+            "x": 1.5,
+            "y": 85.61999988555908,
+            "z": 1.5
+          }
+        },
+        {
+          "x": 97,
+          "y": 78,
+          "z": 1,
+          "yaw": 35.0,
+          "pitch": 9.0,
+          "name": "riichicraft-terrain-seed-1-region-b-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 9.0,
+            "cameraPitch": 9.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.15643446,
+            "x": 97.5,
+            "y": 79.61999988555908,
+            "z": 1.5
+          }
+        },
+        {
+          "x": 193,
+          "y": 77,
+          "z": 1,
+          "yaw": 35.0,
+          "pitch": 9.0,
+          "name": "riichicraft-terrain-seed-1-region-c-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 9.0,
+            "cameraPitch": 9.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.15643446,
+            "x": 193.5,
+            "y": 78.61999988555908,
+            "z": 1.5
+          }
+        },
+        {
+          "x": 0,
+          "y": -60,
+          "z": 0,
+          "name": "riichicraft-terrain-seed-1-reopened-leave",
+          "yaw": 35,
+          "pitch": 12,
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 12.0,
+            "cameraPitch": 12.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.2079117,
+            "x": 0.5,
+            "y": -58.38000011444092,
+            "z": 0.5
+          }
+        }
+      ],
+      "observedFullRequestTimings": {
+        "requests": 62,
+        "medianMilliseconds": 52.8163,
+        "p95Milliseconds": 363.6128,
+        "maximumMilliseconds": 594.5988
+      },
+      "reopenOldChunkHashesEqual": true,
+      "reverseGenerationOrderHashesEqual": true,
+      "comparedFullChunks": 31,
+      "passed": true
+    },
+    {
+      "seed": "-7046029254386353131",
+      "seedText": "-7046029254386353131",
+      "worldA": "riichicraft-terrain-seed-2-a",
+      "worldB": "riichicraft-terrain-seed-2-b",
+      "prediction": {
+        "kind": "biome-source prediction; not generated blocks",
+        "minimumCoordinate": -2048,
+        "maximumCoordinate": 2048,
+        "step": 32,
+        "samples": 16641,
+        "differentNeighbourCells": 2646,
+        "regions": [
+          {
+            "biome": "riichicraft:test_region_a",
+            "cells": 5483,
+            "fraction": 0.329487410612343,
+            "connectedComponents": 19,
+            "largestComponentCells": 1416
+          },
+          {
+            "biome": "riichicraft:test_region_b",
+            "cells": 6779,
+            "fraction": 0.4073673457123971,
+            "connectedComponents": 6,
+            "largestComponentCells": 6490
+          },
+          {
+            "biome": "riichicraft:test_region_c",
+            "cells": 4379,
+            "fraction": 0.2631452436752599,
+            "connectedComponents": 20,
+            "largestComponentCells": 1374
+          }
+        ],
+        "heightPrediction": {
+          "kind": "fixed-grid getBaseHeight prediction (first Y above solid floor); not actual FULL chunks or game screenshot",
+          "minimumCoordinate": -2048,
+          "maximumCoordinate": 2048,
+          "step": 128,
+          "samples": 1089,
+          "waterFraction": 0.3884297520661157,
+          "minimumPredictedY": 40,
+          "maximumPredictedY": 153,
+          "predictedHeightP10": 51,
+          "predictedHeightMedian": 75,
+          "predictedHeightP90": 93,
+          "neighbourGradients": 2112,
+          "gradientMedian": 0.03125,
+          "gradientP90": 0.140625,
+          "gradientMaximum": 0.625,
+          "gradientAtMost0.02Fraction": 0.3664772727272727,
+          "gradientAtMost0.05Fraction": 0.6808712121212122,
+          "gradientAtMost0.1Fraction": 0.8432765151515151,
+          "heightBands": [
+            {
+              "fromInclusive": 0,
+              "untilExclusive": 32,
+              "fraction": 0.0
+            },
+            {
+              "fromInclusive": 32,
+              "untilExclusive": 64,
+              "fraction": 0.22130394857667585
+            },
+            {
+              "fromInclusive": 64,
+              "untilExclusive": 96,
+              "fraction": 0.6942148760330579
+            },
+            {
+              "fromInclusive": 96,
+              "untilExclusive": 128,
+              "fraction": 0.07162534435261708
+            },
+            {
+              "fromInclusive": 128,
+              "untilExclusive": 160,
+              "fraction": 0.012855831037649219
+            },
+            {
+              "fromInclusive": 160,
+              "untilExclusive": 192,
+              "fraction": 0.0
+            },
+            {
+              "fromInclusive": 192,
+              "untilExclusive": 224,
+              "fraction": 0.0
+            },
+            {
+              "fromInclusive": 224,
+              "untilExclusive": 256,
+              "fraction": 0.0
+            }
+          ],
+          "elapsedMilliseconds": 827.0358
+        },
+        "estimatedLow": {
+          "x": 256,
+          "y": 40,
+          "z": -256
+        },
+        "estimatedHigh": {
+          "x": -768,
+          "y": 153,
+          "z": -1408
+        },
+        "boundaryProbe": {
+          "x": 64,
+          "y": 128,
+          "z": -64
+        },
+        "shore": {
+          "x": -499,
+          "y": 72,
+          "z": -1107
+        },
+        "serverThreadForecastWallMilliseconds": 856.3275
+      },
+      "fixedOriginGridChunks": 16,
+      "extraPredictionSelectedChunks": 14,
+      "initialChunks": [
+        {
+          "chunkX": -2,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "ed7dbdde98ea9d521302142c2a19db42454561b143c0e03444b72d038b318e47",
+          "minimumTopY": 49,
+          "maximumTopY": 50,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 12954,
+          "waterBlocksChecked": 5478,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 12698,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.6293,
+          "initialFullRequestMilliseconds": 260.6839
+        },
+        {
+          "chunkX": -1,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "09f11a8376141b5a0c321d3837c8f8bff928d6840234a5d6a3f3519333b11bb2",
+          "minimumTopY": 48,
+          "maximumTopY": 50,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 12828,
+          "waterBlocksChecked": 5604,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 12572,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.4885,
+          "initialFullRequestMilliseconds": 47.1116
+        },
+        {
+          "chunkX": 0,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "85a526b767efc3ed272da2d1b673fab4bbf0221f6343caf77dcdd921abfa56e1",
+          "minimumTopY": 48,
+          "maximumTopY": 49,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 12713,
+          "waterBlocksChecked": 5719,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 12457,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.2683,
+          "initialFullRequestMilliseconds": 44.1589
+        },
+        {
+          "chunkX": 1,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "555ba1ffcb29fbf3030e0790d84aad2a4327d8a7ccb6d8799d14baecf0940ddf",
+          "minimumTopY": 48,
+          "maximumTopY": 49,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 12611,
+          "waterBlocksChecked": 5821,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 12355,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.5893,
+          "initialFullRequestMilliseconds": 45.0146
+        },
+        {
+          "chunkX": -2,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "a2440402a6cf94b8ed628bfe1717a2aa7d5e248f410e00b47f784a1f46638980",
+          "minimumTopY": 50,
+          "maximumTopY": 51,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 13176,
+          "waterBlocksChecked": 5256,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 12920,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.5701,
+          "initialFullRequestMilliseconds": 44.6502
+        },
+        {
+          "chunkX": -1,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "844677c4b697413a3cc7076c0ee619ade841dae03bc51f6968bb4d68f757f792",
+          "minimumTopY": 49,
+          "maximumTopY": 51,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 13078,
+          "waterBlocksChecked": 5354,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 12822,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.469,
+          "initialFullRequestMilliseconds": 18.5161
+        },
+        {
+          "chunkX": 0,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "e3ba684002f5621950e5f291e0b304b2ee16def316f940c2593b05b1101c51f5",
+          "minimumTopY": 49,
+          "maximumTopY": 50,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 12968,
+          "waterBlocksChecked": 5464,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 12712,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.7789,
+          "initialFullRequestMilliseconds": 19.2873
+        },
+        {
+          "chunkX": 1,
+          "chunkZ": -1,
+          "fullBlockAndBiomeSha256": "2c68abd7e4c58d11238ade723e9c6b04035bfd8ac95e1c34afe7c45281501338",
+          "minimumTopY": 49,
+          "maximumTopY": 50,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 12866,
+          "waterBlocksChecked": 5566,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 12610,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.5405,
+          "initialFullRequestMilliseconds": 18.349
+        },
+        {
+          "chunkX": -2,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "a14dd52349fa0961e5488fc6eae49d2c22d371bfe06438bca57ec9f4e3f39292",
+          "minimumTopY": 51,
+          "maximumTopY": 52,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 13440,
+          "waterBlocksChecked": 4992,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 13184,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.1793,
+          "initialFullRequestMilliseconds": 49.9938
+        },
+        {
+          "chunkX": -1,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "9970b13625e17efc6ec25cdcebf61a2a326ca88bfccff71fec14d1791209576e",
+          "minimumTopY": 50,
+          "maximumTopY": 52,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 13343,
+          "waterBlocksChecked": 5089,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 13087,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.7468,
+          "initialFullRequestMilliseconds": 18.0411
+        },
+        {
+          "chunkX": 0,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "01c40316dcc1da63193bd25762e700e7008a424daaa77c00f2bc2a720ba5ae6e",
+          "minimumTopY": 50,
+          "maximumTopY": 51,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 13226,
+          "waterBlocksChecked": 5206,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 12970,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.1656,
+          "initialFullRequestMilliseconds": 17.1804
+        },
+        {
+          "chunkX": 1,
+          "chunkZ": 0,
+          "fullBlockAndBiomeSha256": "c0f124d43feaa8d3882b69c80315bb69625d18f95759d185d40fcd309e75a8f5",
+          "minimumTopY": 50,
+          "maximumTopY": 51,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 13116,
+          "waterBlocksChecked": 5316,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 12860,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.2328,
+          "initialFullRequestMilliseconds": 17.1266
+        },
+        {
+          "chunkX": -2,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "5dcf12333c2871a9a311b5e635828ea9649906f96388439020feb47089c16e4d",
+          "minimumTopY": 52,
+          "maximumTopY": 53,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 13726,
+          "waterBlocksChecked": 4706,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 13470,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.4607,
+          "initialFullRequestMilliseconds": 49.2313
+        },
+        {
+          "chunkX": -1,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "7a47c5f061d9f33b7feef6cc9de9509bf4b535776ca15a7bb94c76d5466cb0ba",
+          "minimumTopY": 51,
+          "maximumTopY": 53,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 13622,
+          "waterBlocksChecked": 4810,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 13366,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.9947,
+          "initialFullRequestMilliseconds": 17.1339
+        },
+        {
+          "chunkX": 0,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "d67bbf63dcdc9ebe2d409d5d317f17663d6d32655e4f395c81ee4b691fba4b95",
+          "minimumTopY": 51,
+          "maximumTopY": 52,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 13487,
+          "waterBlocksChecked": 4945,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 13231,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.778,
+          "initialFullRequestMilliseconds": 17.0978
+        },
+        {
+          "chunkX": 1,
+          "chunkZ": 1,
+          "fullBlockAndBiomeSha256": "fff93b5e0195130c4daf6d9d3812568419faae1771a4505ca784b5ff134e7501",
+          "minimumTopY": 51,
+          "maximumTopY": 52,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 13384,
+          "waterBlocksChecked": 5048,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 13128,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.1491,
+          "initialFullRequestMilliseconds": 17.9352
+        },
+        {
+          "chunkX": 6,
+          "chunkZ": 12,
+          "fullBlockAndBiomeSha256": "7c8e637669bd4ee001b9b2d2b55e9b8b34ecdb87d24944ae5e70132893b77a04",
+          "minimumTopY": 63,
+          "maximumTopY": 64,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 16417,
+          "waterBlocksChecked": 2015,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 16161,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 10,
+            "riichicraft:test_region_a": 246
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.9878,
+          "initialFullRequestMilliseconds": 248.6429
+        },
+        {
+          "chunkX": 6,
+          "chunkZ": -2,
+          "fullBlockAndBiomeSha256": "b367b67b8930b22342cdc4f93baa8eed275538cea342ebcfc5590eaf5ac5a4a0",
+          "minimumTopY": 46,
+          "maximumTopY": 47,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 12281,
+          "waterBlocksChecked": 6151,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 12025,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 197,
+            "riichicraft:test_region_b": 59
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.5521,
+          "initialFullRequestMilliseconds": 189.0022
+        },
+        {
+          "chunkX": 16,
+          "chunkZ": -16,
+          "fullBlockAndBiomeSha256": "465ea710a5ea7ab8dec70b006396baeb3b687a71c947de904ed1589ab369ee52",
+          "minimumTopY": 39,
+          "maximumTopY": 39,
+          "maximumInteriorAdjacentStep": 0,
+          "solidBlocksChecked": 10240,
+          "waterBlocksChecked": 8192,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 9984,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.4903,
+          "initialFullRequestMilliseconds": 181.1906
+        },
+        {
+          "chunkX": -48,
+          "chunkZ": -88,
+          "fullBlockAndBiomeSha256": "007b0b55fa7dd0ff40e1e90682d8554cabcdce455fe074eaffcf4968a4b74400",
+          "minimumTopY": 146,
+          "maximumTopY": 152,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 38573,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 26963,
+          "biomeMappedBlocksChecked": 38317,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 21.3629,
+          "initialFullRequestMilliseconds": 593.7129
+        },
+        {
+          "chunkX": -32,
+          "chunkZ": -70,
+          "fullBlockAndBiomeSha256": "b8ee5fcffa7e580803a6d23c85cb8cf5464b5ae12458d038013f3b2d9ace9545",
+          "minimumTopY": 70,
+          "maximumTopY": 75,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 18913,
+          "waterBlocksChecked": 11,
+          "airBlocksChecked": 46612,
+          "biomeMappedBlocksChecked": 18657,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.6898,
+          "initialFullRequestMilliseconds": 353.8256
+        },
+        {
+          "chunkX": 3,
+          "chunkZ": -5,
+          "fullBlockAndBiomeSha256": "ba37b300478cb53a3372b0d7af98d07f137f035c3db4afce69327ff20568d983",
+          "minimumTopY": 45,
+          "maximumTopY": 46,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 11877,
+          "waterBlocksChecked": 6555,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 11621,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 239,
+            "riichicraft:test_region_c": 17
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.1115,
+          "initialFullRequestMilliseconds": 131.9857
+        },
+        {
+          "chunkX": 4,
+          "chunkZ": -5,
+          "fullBlockAndBiomeSha256": "fe2ba636862fac929ba00a1f0c77586cc317d070a290463f481469a29975cb3a",
+          "minimumTopY": 45,
+          "maximumTopY": 46,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 11797,
+          "waterBlocksChecked": 6635,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 11541,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 241,
+            "riichicraft:test_region_b": 15
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.5595,
+          "initialFullRequestMilliseconds": 29.8241
+        },
+        {
+          "chunkX": 5,
+          "chunkZ": -5,
+          "fullBlockAndBiomeSha256": "6dd4c33efef492e1cbe35220a37d188730fe0c66b76e95b8f7f5c929ee7fdee0",
+          "minimumTopY": 45,
+          "maximumTopY": 45,
+          "maximumInteriorAdjacentStep": 0,
+          "solidBlocksChecked": 11776,
+          "waterBlocksChecked": 6656,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 11520,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.6646,
+          "initialFullRequestMilliseconds": 29.2103
+        },
+        {
+          "chunkX": 3,
+          "chunkZ": -4,
+          "fullBlockAndBiomeSha256": "344839f472c9771203b897aef463ce031fcb3095fe403671101f45fcc2739a99",
+          "minimumTopY": 46,
+          "maximumTopY": 47,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 12040,
+          "waterBlocksChecked": 6392,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 11784,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.0477,
+          "initialFullRequestMilliseconds": 4.9985
+        },
+        {
+          "chunkX": 4,
+          "chunkZ": -4,
+          "fullBlockAndBiomeSha256": "a1b92080bcd922357d83e910ab13f9ea4de2ee1381e00c8278ac9fbeb5b88e12",
+          "minimumTopY": 45,
+          "maximumTopY": 46,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 12026,
+          "waterBlocksChecked": 6406,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 11770,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 165,
+            "riichicraft:test_region_c": 91
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 12.1389,
+          "initialFullRequestMilliseconds": 3.4462
+        },
+        {
+          "chunkX": 5,
+          "chunkZ": -4,
+          "fullBlockAndBiomeSha256": "a0773191d67af7e65f3573460f0f7ec1c287c59d4e9aa7201ef50121a5fec207",
+          "minimumTopY": 45,
+          "maximumTopY": 46,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 11964,
+          "waterBlocksChecked": 6468,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 11708,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_c": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 10.2361,
+          "initialFullRequestMilliseconds": 3.1318
+        },
+        {
+          "chunkX": 3,
+          "chunkZ": -3,
+          "fullBlockAndBiomeSha256": "2ccec329771985795afbc27c26bb273c6b67ec61b7315727934d5b02836ff232",
+          "minimumTopY": 46,
+          "maximumTopY": 47,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 12271,
+          "waterBlocksChecked": 6161,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 12015,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 12.0756,
+          "initialFullRequestMilliseconds": 6.4174
+        },
+        {
+          "chunkX": 4,
+          "chunkZ": -3,
+          "fullBlockAndBiomeSha256": "82cd1221f25a4cdf29e377ec569d2d7f169edcf7c4440fbbe3f6a2baa4eafbe9",
+          "minimumTopY": 46,
+          "maximumTopY": 47,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 12187,
+          "waterBlocksChecked": 6245,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 11931,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 255,
+            "riichicraft:test_region_c": 1
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.5461,
+          "initialFullRequestMilliseconds": 2.4574
+        },
+        {
+          "chunkX": 5,
+          "chunkZ": -3,
+          "fullBlockAndBiomeSha256": "a6ddfb97ad1b694b8aa8fb07bf606d91bdf08f69af981585482992b279e84550",
+          "minimumTopY": 46,
+          "maximumTopY": 47,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 12117,
+          "waterBlocksChecked": 6315,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 11861,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 64,
+            "riichicraft:test_region_c": 192
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.3453,
+          "initialFullRequestMilliseconds": 3.1527
+        }
+      ],
+      "continuity": {
+        "interiorAdjacentPairs": 14400,
+        "chunkBorderAdjacentPairs": 576,
+        "interiorMeanStep": 0.04666666666666667,
+        "chunkBorderMeanStep": 0.03819444444444445,
+        "maximumChunkBorderStep": 1,
+        "heightP10": 45,
+        "heightMedian": 49,
+        "heightP90": 63,
+        "adjacentStepAtMost1Fraction": 1.0,
+        "adjacentStepAtMost2Fraction": 1.0,
+        "adjacentStepAtMost4Fraction": 1.0,
+        "adjacentStepOver4Fraction": 0.0
+      },
+      "measuredMinimumTopY": 39,
+      "measuredMaximumTopY": 152,
+      "actualSurfaceBiomeColumns": {
+        "riichicraft:test_region_b": 5671,
+        "riichicraft:test_region_a": 502,
+        "riichicraft:test_region_c": 1507
+      },
+      "survivalTravelPassed": true,
+      "exploration": {
+        "method": "normal player loading after fixed 32-block teleports; no biome forecast or full-column diagnostics in this window",
+        "boundary": "finite local-machine route observation; server tick execution differs from wall interval and does not include all asynchronous generation; not sustained TPS/FPS",
+        "startX": 8192,
+        "startZ": 8192,
+        "cameraFeetY": 220,
+        "stepBlocks": 32,
+        "plannedSteps": 16,
+        "initialRegionFileAbsent": true,
+        "initialLoadMilliseconds": 6944.0815,
+        "segments": [
+          {
+            "step": 1,
+            "x": 8224,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1307.1353
+          },
+          {
+            "step": 2,
+            "x": 8256,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1250.8489
+          },
+          {
+            "step": 3,
+            "x": 8288,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1295.845
+          },
+          {
+            "step": 4,
+            "x": 8320,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1203.5891
+          },
+          {
+            "step": 5,
+            "x": 8352,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1343.8389
+          },
+          {
+            "step": 6,
+            "x": 8384,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1101.1518
+          },
+          {
+            "step": 7,
+            "x": 8416,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1152.0042
+          },
+          {
+            "step": 8,
+            "x": 8448,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 950.7722
+          },
+          {
+            "step": 9,
+            "x": 8480,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1051.7265
+          },
+          {
+            "step": 10,
+            "x": 8512,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1146.8837
+          },
+          {
+            "step": 11,
+            "x": 8544,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1352.1678
+          },
+          {
+            "step": 12,
+            "x": 8576,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 999.6619
+          },
+          {
+            "step": 13,
+            "x": 8608,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1344.7708
+          },
+          {
+            "step": 14,
+            "x": 8640,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1203.3949
+          },
+          {
+            "step": 15,
+            "x": 8672,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1403.0848
+          },
+          {
+            "step": 16,
+            "x": 8704,
+            "z": 8192,
+            "downloadAndRenderMilliseconds": 1293.9223
+          }
+        ],
+        "completedSteps": 16,
+        "segmentTiming": {
+          "count": 16,
+          "medianMilliseconds": 1250.8489,
+          "p95Milliseconds": 1403.0848,
+          "maximumMilliseconds": 1403.0848
+        },
+        "serverTickExecution": {
+          "count": 503,
+          "medianMilliseconds": 0.6214,
+          "p95Milliseconds": 1.7355,
+          "maximumMilliseconds": 1287.7613
+        },
+        "ticksOverTwoSeconds": 0,
+        "segmentsOverTwoSeconds": 0,
+        "severeTickObserved": false,
+        "observationCompleted": true,
+        "assessment": "No server tick over two seconds observed in this fixed finite window"
+      },
+      "generatedAfterReopen": [
+        {
+          "chunkX": 4096,
+          "chunkZ": -4096,
+          "fullBlockAndBiomeSha256": "c9b46aa3c8cc7228e8ab078aea04c83f8e6d08447eca5ab55004db5a58cd1424",
+          "minimumTopY": 46,
+          "maximumTopY": 46,
+          "maximumInteriorAdjacentStep": 0,
+          "solidBlocksChecked": 12032,
+          "waterBlocksChecked": 6400,
+          "airBlocksChecked": 47104,
+          "biomeMappedBlocksChecked": 11776,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_a": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 9.7982,
+          "newFullRequestMilliseconds": 235.5786
+        },
+        {
+          "chunkX": -8192,
+          "chunkZ": 6144,
+          "fullBlockAndBiomeSha256": "29fee899692df6b442d59b06319b68fd8e8049d8f46daa01b002982c887130f7",
+          "minimumTopY": 72,
+          "maximumTopY": 77,
+          "maximumInteriorAdjacentStep": 1,
+          "solidBlocksChecked": 19651,
+          "waterBlocksChecked": 0,
+          "airBlocksChecked": 45885,
+          "biomeMappedBlocksChecked": 19395,
+          "surfaceBiomeColumns": {
+            "riichicraft:test_region_b": 256
+          },
+          "serverThreadFullColumnDiagnosticMilliseconds": 11.0641,
+          "newFullRequestMilliseconds": 339.5098
+        }
+      ],
+      "restartWithoutReturnPointFallback": true,
+      "screenshots": [
+        {
+          "x": 8,
+          "y": 111,
+          "z": 8,
+          "yaw": 0.0,
+          "pitch": 90.0,
+          "name": "riichicraft-terrain-seed-2-origin-overhead",
+          "path": "seed-2-origin-overhead.png",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 90.0,
+            "cameraPitch": 90.0,
+            "cameraYaw": 0.0,
+            "forwardY": -1.0,
+            "x": 8.5,
+            "y": 112.61999988555908,
+            "z": 8.5
+          }
+        },
+        {
+          "x": 8,
+          "y": 74,
+          "z": 8,
+          "yaw": -35.0,
+          "pitch": 7.0,
+          "name": "riichicraft-terrain-seed-2-origin-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 7.0,
+            "cameraPitch": 7.0,
+            "cameraYaw": -35.0,
+            "forwardY": -0.12186936,
+            "x": 8.5,
+            "y": 75.61999988555908,
+            "z": 8.5
+          }
+        },
+        {
+          "x": 64,
+          "y": 119,
+          "z": -64,
+          "yaw": 0.0,
+          "pitch": 90.0,
+          "name": "riichicraft-terrain-seed-2-boundary-overhead",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 90.0,
+            "cameraPitch": 90.0,
+            "cameraYaw": 0.0,
+            "forwardY": -1.0,
+            "x": 64.5,
+            "y": 120.61999988555908,
+            "z": -63.5
+          }
+        },
+        {
+          "x": -499,
+          "y": 107,
+          "z": -1107,
+          "yaw": 0.0,
+          "pitch": 90.0,
+          "name": "riichicraft-terrain-seed-2-shore-overhead",
+          "path": "seed-2-shore-overhead.png",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 90.0,
+            "cameraPitch": 90.0,
+            "cameraYaw": 0.0,
+            "forwardY": -1.0,
+            "x": -498.5,
+            "y": 108.61999988555908,
+            "z": -1106.5
+          }
+        },
+        {
+          "x": -499,
+          "y": 76,
+          "z": -1107,
+          "yaw": 35.0,
+          "pitch": 12.0,
+          "name": "riichicraft-terrain-seed-2-shore-ground",
+          "path": "seed-2-shore-ground.png",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 12.0,
+            "cameraPitch": 12.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.2079117,
+            "x": -498.5,
+            "y": 77.61999988555908,
+            "z": -1106.5
+          }
+        },
+        {
+          "x": 256,
+          "y": 73,
+          "z": -256,
+          "yaw": -35.0,
+          "pitch": 5.0,
+          "name": "riichicraft-terrain-seed-2-lowland-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 5.0,
+            "cameraPitch": 5.0,
+            "cameraYaw": -35.0,
+            "forwardY": -0.087155744,
+            "x": 256.5,
+            "y": 74.61999988555908,
+            "z": -255.5
+          },
+          "selection": "fixed 33x33 height prediction estimatedLow",
+          "actualFullSurfaceY": 39
+        },
+        {
+          "x": -768,
+          "y": 154,
+          "z": -1408,
+          "yaw": 35.0,
+          "pitch": 12.0,
+          "name": "riichicraft-terrain-seed-2-highland-ground",
+          "path": "seed-2-highland-ground.png",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 12.0,
+            "cameraPitch": 12.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.2079117,
+            "x": -767.5,
+            "y": 155.61999988555908,
+            "z": -1407.5
+          },
+          "selection": "fixed 33x33 height prediction estimatedHigh",
+          "actualFullSurfaceY": 152
+        },
+        {
+          "x": 97,
+          "y": 73,
+          "z": 193,
+          "yaw": 35.0,
+          "pitch": 9.0,
+          "name": "riichicraft-terrain-seed-2-region-a-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 9.0,
+            "cameraPitch": 9.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.15643446,
+            "x": 97.5,
+            "y": 74.61999988555908,
+            "z": 193.5
+          }
+        },
+        {
+          "x": 1,
+          "y": 73,
+          "z": 1,
+          "yaw": 35.0,
+          "pitch": 9.0,
+          "name": "riichicraft-terrain-seed-2-region-b-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 9.0,
+            "cameraPitch": 9.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.15643446,
+            "x": 1.5,
+            "y": 74.61999988555908,
+            "z": 1.5
+          }
+        },
+        {
+          "x": 97,
+          "y": 73,
+          "z": -31,
+          "yaw": 35.0,
+          "pitch": 9.0,
+          "name": "riichicraft-terrain-seed-2-region-c-ground",
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 9.0,
+            "cameraPitch": 9.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.15643446,
+            "x": 97.5,
+            "y": 74.61999988555908,
+            "z": -30.5
+          }
+        },
+        {
+          "x": 0,
+          "y": -60,
+          "z": 0,
+          "name": "riichicraft-terrain-seed-2-reopened-leave",
+          "yaw": 35,
+          "pitch": 12,
+          "actualCamera": {
+            "perspective": "FIRST_PERSON",
+            "playerPitch": 12.0,
+            "cameraPitch": 12.0,
+            "cameraYaw": 35.0,
+            "forwardY": -0.2079117,
+            "x": 0.5,
+            "y": -58.38000011444092,
+            "z": 0.5
+          }
+        }
+      ],
+      "observedFullRequestTimings": {
+        "requests": 64,
+        "medianMilliseconds": 29.8241,
+        "p95Milliseconds": 349.002,
+        "maximumMilliseconds": 593.7129
+      },
+      "reopenOldChunkHashesEqual": true,
+      "reverseGenerationOrderHashesEqual": true,
+      "comparedFullChunks": 32,
+      "passed": true
+    }
+  ],
+  "finishedOnTitleScreen": true,
+  "passed": true
+}

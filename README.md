@@ -6,6 +6,8 @@
 
 ## 当前状态
 
+2026-12-13 · **0.1.1-dev** 加入海陆、山系、河谷与湖盆。请用新的测试世界，开启作弊后输入 `/riichicraft terrain enter`，离开用 `/riichicraft terrain leave`。参见[地理样板](docs/GEOGRAPHY.md)与[十六区工艺路线](docs/REGIONS.md)。
+
 2026-10-20进入 **`0.1.0-dev` 独立地形与群系样板**：新维度 `riichicraft:terrain_test` 使用原版噪声生成，三个真实注册的中性测试群系分别用青柠／橙／淡蓝混凝土标识，群系区域与连续地形独立调节。开启作弊或获得OP2后，用 `/riichicraft terrain enter` 进入、`/riichicraft terrain leave` 返回；请使用独立测试世界。本轮不添加传送门、植物、建筑、NPC或剧情，保留已有麻将玩法。已通过三固定种子正常重开与反序生成、实际生存往返和原有麻将联机回归。参数、截图与边界见[地形样板](docs/TERRAIN_PROTOTYPE.md)。
 
 2026-10-20的 **`0.0.20-dev` 整理存档协调职责**：保存状态、失败处理、损坏保护和停服后写入限制集中维护，大厅服务继续负责运行中的桌子与玩家。开发阶段不以历史测试版存档兼容为目标，不新增迁移逻辑。范围与验证见[存档协调](docs/PERSISTENCE_COORDINATION.md)。
@@ -79,7 +81,7 @@
 - [立直与账本](docs/RIICHI_AND_LEDGER.md)：宣言成立、一发、准确弃牌与小局和牌支付、供托守恒和组件包牌。
 - [杠流程](docs/KAN_FLOW.md)：暗杠／加杠选择、抢杠响应与见逃、翻宝、第四杠和组合验证。
 
-当前优先完成0.1地形样板，在真实游戏中观察后按反馈调整；完整地形客户端验证以[地形说明](docs/TERRAIN_PROTOTYPE.md)与[验证记录](docs/VALIDATION.md)的实际结果为准。此前总体路线保留作后续讨论参考：
+当前优先验证0.1.1水陆地理，在真实游戏中观察后按反馈调整；完整地形客户端验证以[地形说明](docs/TERRAIN_PROTOTYPE.md)与[验证记录](docs/VALIDATION.md)的实际结果为准。此前总体路线保留作后续讨论参考：
 
 **基础桌 → 入座大厅 → 摸打原型 → 四人单局 → 四人东风／半庄 → 牌局存档恢复 → 三麻两种赛制 → 首个玩法发布 → 自动桌与生存体验 → NPC 与结构 → 维度与剧情。**
 
@@ -95,7 +97,7 @@ Windows / PowerShell 7：
 ./tools/Invoke-Gradle.ps1 build
 ```
 
-首次运行会将固定版本 JDK、Gradle 和依赖下载到本项目。后续通过 `Invoke-Gradle.ps1` 使用项目专用环境，避免使用全局 Gradle 缓存。本分支目标产物为 `build/libs/riichicraft-0.1.0-dev.jar`，增加独立地形样板，并保留三麻与四麻、正常存档、实体桌椅及生存合成、牌墙动画和坐席双视角／直接点牌；最终构建与试玩包以验证记录为准，此前检查点保持原位。带 `-sources` 的文件是源码包。v0.0.3历史检查点对应 `riichicraft-0.0.3.jar`。客户端与服务器都需安装同一版本的 Riichicraft 及兼容的 Fabric API；桌面展示需要两端更新到本版本。
+首次运行会将固定版本 JDK、Gradle 和依赖下载到本项目。后续通过 `Invoke-Gradle.ps1` 使用项目专用环境，避免使用全局 Gradle 缓存。本分支目标产物为 `build/libs/riichicraft-0.1.1-dev.jar`，增加独立地形样板，并保留三麻与四麻、正常存档、实体桌椅及生存合成、牌墙动画和坐席双视角／直接点牌；最终构建与试玩包以验证记录为准，此前检查点保持原位。带 `-sources` 的文件是源码包。v0.0.3历史检查点对应 `riichicraft-0.0.3.jar`。客户端与服务器都需安装同一版本的 Riichicraft 及兼容的 Fabric API；桌面展示需要两端更新到本版本。
 
 只验证独立规则，不启动游戏或 Gradle：
 

@@ -1,8 +1,16 @@
 # 开发接续记录
 
-更新日期：2026-10-20（Asia/Shanghai）。继续工作以本文件、根 `AGENTS.md`、Git 和 [验证记录](VALIDATION.md) 为准；不要依赖旧进程或外部记忆。
+更新日期：2026-12-13（Asia/Shanghai）。继续工作以本文件、根 `AGENTS.md`、Git 和 [验证记录](VALIDATION.md) 为准；不要依赖旧进程或外部记忆。
 
-## 当前：v0.1.0 独立地形与群系样板完成
+## 0.1.1-dev 水陆地理 · 2026-12-13
+
+[十六区与地方工艺](REGIONS.md)已定方向。本轮代码只实现[大地理与水陆落点](GEOGRAPHY.md)，没有加入正式主题、生产设备或居民 AI。沿用原版生成和三种颜色，静水共用 Y=71 顶面，存在环形水道。下一步按地貌分配主题与分属群系，先结合试玩反馈判断水系尺度。
+
+离线构建及源码包通过，101 项原生测试 28.68 秒通过。地形 TCP 套件 4 分 17 秒通过，3 个种子共 95 个区块重开及反序校验一致，包含生存往返、岸线、海床、水柱与重启后返回。已查看三组岸线截图和密度预测图。自动化不覆盖真人长期探索。本轮没有重跑麻将专用 TCP 套件，对照上版 JAR 的 328 个非 worldgen 类逐项字节一致。140 JSON 资源检查通过。原始日志在项目 .tmp/geography 下。构建守护进程已停止。
+
+试玩包 build/dist/riichicraft-0.1.1-dev-playtest.zip 已验证内含同一 JAR、说明及 SHA。JAR SHA-256 为 `4432b5d253277d848cca5a65f18d49ce9ea79c9af81385f0972a5a8e9c29cddc`。分支 codex/geography，规划 0cf3603，生产与测试 fa5c24c。
+
+## 历史：v0.1.0 独立地形与群系样板完成
 
 - 从干净`9d72bc3`建立`codex/terrain-prototype`，Minecraft26.2／Fabric／`0.1.0-dev`。完成独立`riichicraft:terrain_test`、三个中性真群系、青柠／橙／淡蓝原版混凝土地表与主要固体；原版noise／multi_noise／SURFACE流程，无自定义生成器、运行时换块或新依赖。没有植物、矿物、建筑、NPC、食品、任务、传送门或解锁，不重复全面审核。
 - 新Java仅worldgen包的稳定键与OP2出入命令；参数分别由区域噪声／区间、height spline／细节噪声、surface规则控制。按`/riichicraft terrain enter`进入、`leave`返回，不换模式，安全支撑／碰撞／流体检查，重启无内存返回点时回主世界出生点。256高度与未来扩展职责见[地形样板](TERRAIN_PROTOTYPE.md)。
