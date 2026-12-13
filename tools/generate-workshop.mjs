@@ -69,11 +69,12 @@ function workshop(name, width, depth, garden, mirror) {
       for (let z=z1;z<=z2;z++) put(x,y,z,...state);
   }
   const right = width-2, end = size[2]-1;
-  fill(1,0,1,right,0,end,'cobbled_deepslate');
+  fill(1,0,0,right,0,end,'cobbled_deepslate');
   fill(1,1,1,right,1,end,trim);
   fill(1,2,1,right,5,end,'air');
   fill(2,1,3,right-1,1,depth-1,boards);
   fill(2,1,4,4,1,depth-1,trim);
+  fill(1,2,0,right,4,0,'air');
   for (let x=1;x<=right;x++) put(x,1,0,'stone_brick_stairs',{facing:'south'});
   for (const x of [1,right]) {
     fill(x,2,2,x,5,depth,brick);
