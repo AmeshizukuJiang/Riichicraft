@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": "riichicraft:silkbirch_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "WWW",
+    "WWW",
+    " S "
+  ],
+  "result": {
+    "id": "riichicraft:silkbirch_sign",
+    "count": 3
+  }
+}

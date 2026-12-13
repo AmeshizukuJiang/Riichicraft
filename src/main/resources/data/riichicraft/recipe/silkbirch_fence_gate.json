@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": "riichicraft:silkbirch_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "SWS",
+    "SWS"
+  ],
+  "result": {
+    "id": "riichicraft:silkbirch_fence_gate",
+    "count": 1
+  }
+}

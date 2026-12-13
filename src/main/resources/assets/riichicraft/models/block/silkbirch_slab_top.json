@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "riichicraft:block/silkbirch_planks",
+    "side": "riichicraft:block/silkbirch_planks",
+    "top": "riichicraft:block/silkbirch_planks"
+  }
+}

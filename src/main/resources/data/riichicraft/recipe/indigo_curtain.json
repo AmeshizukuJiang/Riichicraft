@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": "minecraft:stick",
+    "B": "minecraft:blue_wool"
+  },
+  "pattern": [
+    "SSS",
+    "BBB"
+  ],
+  "result": {
+    "id": "riichicraft:indigo_curtain",
+    "count": 3
+  }
+}

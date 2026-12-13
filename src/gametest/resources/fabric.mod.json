@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "riichicraft-test",
-  "version": "0.1.8-dev",
+  "version": "0.1.9-dev",
   "name": "Riichicraft Game Tests",
   "environment": "*",
   "entrypoints": {

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "T": "riichicraft:firm_tofu",
+    "W": "riichicraft:silkbirch_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "TT",
+    "WW",
+    "SS"
+  ],
+  "result": {
+    "id": "riichicraft:tofu_rack",
+    "count": 1
+  }
+}

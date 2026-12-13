@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riichicraft:block/indigo_curtain"
+    },
+    "facing=east": {
+      "model": "riichicraft:block/indigo_curtain",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riichicraft:block/indigo_curtain",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riichicraft:block/indigo_curtain",
+      "y": 270
+    }
+  }
+}

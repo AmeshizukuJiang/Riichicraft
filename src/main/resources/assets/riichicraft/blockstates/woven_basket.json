@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riichicraft:block/woven_basket"
+    },
+    "facing=east": {
+      "model": "riichicraft:block/woven_basket",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riichicraft:block/woven_basket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riichicraft:block/woven_basket",
+      "y": 270
+    }
+  }
+}

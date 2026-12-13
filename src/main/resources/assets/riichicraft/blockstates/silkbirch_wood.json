@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "riichicraft:block/silkbirch_wood"
+    },
+    "axis=x": {
+      "model": "riichicraft:block/silkbirch_wood_horizontal",
+      "y": 90,
+      "x": 90
+    },
+    "axis=z": {
+      "model": "riichicraft:block/silkbirch_wood_horizontal",
+      "x": 90
+    }
+  }
+}

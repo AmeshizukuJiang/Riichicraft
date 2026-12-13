@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "riichicraft:block/silkbirch_planks"
+  }
+}

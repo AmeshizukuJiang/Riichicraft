@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": "riichicraft:silkbirch_planks"
+  },
+  "pattern": [
+    "WWW",
+    "WWW"
+  ],
+  "result": {
+    "id": "riichicraft:silkbirch_trapdoor",
+    "count": 2
+  }
+}

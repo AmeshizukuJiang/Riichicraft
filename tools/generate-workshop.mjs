@@ -94,7 +94,10 @@ function workshop(name, width, depth, garden, mirror) {
   fill(mid+3,3,2,right-1,4,2,'air');
   fill(mid+3,2,2,right-1,2,2,'dark_oak_planks');
   for (const x of [mid-2,mid+2]) put(x,5,1,'lantern',{hanging:'true'});
-  for (const x of [mid-1,mid+1]) put(x,5,1,'blue_wool');
+  for (const x of [mid-1,mid+1]) put(x,5,1,'riichicraft:indigo_curtain',{facing:'north'});
+  put(mid,5,1,'riichicraft:soy_emblem',{facing:'north'});
+  put(2,2,1,'riichicraft:woven_basket',{facing:'north'});
+  put(right-1,2,1,'riichicraft:tofu_rack',{facing:'north'});
   fill(mid-2,6,1,mid+2,6,1,'dark_oak_planks');
   for (const z of [4,depth-1]) {
     fill(2,5,z,right-1,5,z,beam,{axis:'x'});

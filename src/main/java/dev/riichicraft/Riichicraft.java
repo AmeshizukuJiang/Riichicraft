@@ -3,6 +3,8 @@ package dev.riichicraft;
 import dev.riichicraft.block.ModBlocks;
 import dev.riichicraft.region.tofu.TofuBlocks;
 import dev.riichicraft.region.tofu.WhiteHillsFeature;
+import dev.riichicraft.region.tofu.Silkbirch;
+import dev.riichicraft.region.tofu.WorkshopDetail;
 import dev.riichicraft.region.tofu.TofuFarming;
 import dev.riichicraft.region.tofu.SoyStation;
 import dev.riichicraft.region.tofu.TofuStation;
@@ -33,6 +35,8 @@ public final class Riichicraft implements ModInitializer {
         LobbyService.initialize();
         TofuBlocks.initialize();
         TofuFarming.initialize();
+        Silkbirch.initialize();
+        WorkshopDetail.initialize();
         WhiteHillsFeature.initialize();
         SoyStation.initialize();
         TofuStation.initialize();

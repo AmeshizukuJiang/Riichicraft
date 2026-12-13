@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_2",
+  "textures": {
+    "all": "riichicraft:block/silkbirch_sign",
+    "particle": "riichicraft:block/silkbirch_planks"
+  }
+}

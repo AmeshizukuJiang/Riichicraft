@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "riichicraft:block/silkbirch_pressure_plate"
+    },
+    "powered=true": {
+      "model": "riichicraft:block/silkbirch_pressure_plate_down"
+    }
+  }
+}

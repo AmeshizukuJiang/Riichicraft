@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riichicraft:block/tofu_rack"
+    },
+    "facing=east": {
+      "model": "riichicraft:block/tofu_rack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riichicraft:block/tofu_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riichicraft:block/tofu_rack",
+      "y": 270
+    }
+  }
+}

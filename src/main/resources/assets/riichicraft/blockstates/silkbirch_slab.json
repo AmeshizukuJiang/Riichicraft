@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riichicraft:block/silkbirch_slab"
+    },
+    "type=top": {
+      "model": "riichicraft:block/silkbirch_slab_top"
+    },
+    "type=double": {
+      "model": "riichicraft:block/silkbirch_planks"
+    }
+  }
+}

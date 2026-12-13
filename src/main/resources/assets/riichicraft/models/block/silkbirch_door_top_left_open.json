@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left_open",
+  "textures": {
+    "bottom": "riichicraft:block/silkbirch_door_bottom",
+    "top": "riichicraft:block/silkbirch_door_top"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riichicraft:block/silkbirch_wall_hanging_sign",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "riichicraft:block/silkbirch_wall_hanging_sign",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "riichicraft:block/silkbirch_wall_hanging_sign"
+    },
+    "facing=west": {
+      "model": "riichicraft:block/silkbirch_wall_hanging_sign",
+      "y": 90
+    }
+  }
+}

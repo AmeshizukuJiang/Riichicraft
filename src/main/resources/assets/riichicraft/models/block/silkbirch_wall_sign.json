@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_sign",
+  "textures": {
+    "all": "riichicraft:block/silkbirch_sign",
+    "particle": "riichicraft:block/silkbirch_planks"
+  }
+}

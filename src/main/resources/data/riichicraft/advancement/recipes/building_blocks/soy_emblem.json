@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "input": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "riichicraft:dry_soybean"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "riichicraft:soy_emblem"
+    ]
+  }
+}

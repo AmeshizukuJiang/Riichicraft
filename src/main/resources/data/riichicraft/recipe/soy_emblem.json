@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": "riichicraft:dry_soybean",
+    "W": "riichicraft:silkbirch_planks"
+  },
+  "pattern": [
+    " D ",
+    "WWW"
+  ],
+  "result": {
+    "id": "riichicraft:soy_emblem",
+    "count": 1
+  }
+}

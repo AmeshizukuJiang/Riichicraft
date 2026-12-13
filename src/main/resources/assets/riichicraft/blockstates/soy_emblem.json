@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riichicraft:block/soy_emblem"
+    },
+    "facing=east": {
+      "model": "riichicraft:block/soy_emblem",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riichicraft:block/soy_emblem",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riichicraft:block/soy_emblem",
+      "y": 270
+    }
+  }
+}

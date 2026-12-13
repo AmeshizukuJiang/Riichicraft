@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_pressed",
+  "textures": {
+    "texture": "riichicraft:block/silkbirch_planks"
+  }
+}
