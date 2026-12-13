@@ -5,9 +5,21 @@
   "carvers": [],
   "downfall": 0,
   "effects": {
-    "water_color": "#3f76e4"
+    "water_color": "#559b98"
   },
-  "features": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "riichicraft:rice_channels"
+    ]
+  ],
   "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {},

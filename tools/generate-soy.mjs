@@ -54,7 +54,8 @@ const mature={condition:'minecraft:block_state_property',block:ns(crop),properti
 for(const [id,pools] of [[flower,[pool(flower)]],[grass,[pool(grass)]],[wild,[pool(seed),pool(pod)]],
         [crop,[pool(seed),pool(pod,{type:'minecraft:uniform',min:2,max:4},[mature])]]])
     save(data+'loot_table/blocks/'+id+'.json',{type:'minecraft:block',pools,functions:[{function:'minecraft:explosion_decay'}]});
-save(root+'data/minecraft/tags/block/crops.json',{values:[ns(crop)]});
+const crops=root+'data/minecraft/tags/block/crops.json';
+save(crops,{values:[...new Set([...read(crops).values,ns(crop)])]});
 for(const [id,input,out,recipe] of [
     ['green_soybeans_from_pod',pod,green,{type:'minecraft:crafting_shapeless',ingredients:[ns(pod)],result:{count:2}}],
     ['dry_soybean_from_smelting',green,seed,{type:'minecraft:smelting',ingredient:ns(green),experience:0.1,

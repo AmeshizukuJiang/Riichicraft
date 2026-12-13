@@ -26,6 +26,21 @@ function save(path,value) {
     writeFileSync(path, JSON.stringify(value,null,2)+'\n');
 }
 // Surface rules are generated independently of climate placement.
+function riceStrata() {
+    const block=Name=>({type:'minecraft:block',result_state:{Name}});
+    const when=(if_true,then_run)=>({type:'minecraft:condition',if_true,then_run});
+    const depth=offset=>({type:'minecraft:stone_depth',surface_type:'floor',offset,
+        add_surface_depth:false,secondary_depth_range:0});
+    return {type:'minecraft:sequence',sequence:[
+        when(depth(0),{type:'minecraft:sequence',sequence:[
+            when({type:'minecraft:biome',biome_is:['riichicraft:regions/rice/canal_paddies']},block('riichicraft:paddy_silt')),
+            block('riichicraft:golden_bank')
+        ]}),
+        when(depth(2),block('minecraft:clay')),
+        block('minecraft:stone')
+    ]};
+}
+
 function tofuStrata() {
     const stone=name=>({type:'minecraft:block',result_state:{Name:'riichicraft:'+name+'_tofustone'}});
     const when=(if_true,then_run)=>({type:'minecraft:condition',if_true,then_run});
@@ -94,7 +109,7 @@ for (const [theme,name,dye,colour,...variants] of themes) {
     }
     save(data+'tags/worldgen/biome/regions/'+theme+'.json',{values:ids});
     rules.push({type:'minecraft:condition',if_true:{type:'minecraft:biome',biome_is:ids},
-        then_run:theme==='tofu'?tofuStrata():{type:'minecraft:block',result_state:{Name:'minecraft:'+dye+'_concrete'}}});
+        then_run:theme==='rice'?riceStrata():theme==='tofu'?tofuStrata():{type:'minecraft:block',result_state:{Name:'minecraft:'+dye+'_concrete'}}});
 }
 // Verify the boxes partition the climate grid after Minecraft float quantization.
 // Disjoint boxes covering the full volume leave no ambiguous or missing cells.

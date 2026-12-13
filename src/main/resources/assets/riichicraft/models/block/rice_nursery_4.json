@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "riichicraft:block/rice_nursery_4"
+  }
+}
