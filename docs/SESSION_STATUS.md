@@ -2,6 +2,12 @@
 
 更新日期：2026-12-13（Asia/Shanghai）。继续工作以本文件、根 `AGENTS.md`、Git 和 [验证记录](VALIDATION.md) 为准；不要依赖旧进程或外部记忆。
 
+## 0.1.9-dev 绢桦与白丘精修 · 2026-12-13
+
+[实拍、试玩及维护](WHITE_HILLS_POLISH.md)。分支 codex/white-hills-polish，生产提交 e372cf1。绢桦建筑木制品、四种装饰、连续岩脊与阶梯泉池。首轮实拍发现入口外堵塞，已增加四格缓冲和三格通行检查。暂未加入船、箱船和盆栽。
+
+离线构建、578 JSON、350 引用、89 PNG、108 个服务端测试通过，包括树苗受阻保留、解除后生长和 4 木板配方。种子 42 两个 7×7 窗口实拍，7 个观察点含接缝两侧重启与新世界反向请求摘要一致。另开结构复测三户型、装饰、入口、农田、设备与重启恢复。未逐件验收木制品、多人联机或多种子压力。远传出现约 3 秒落后，外部认证公钥请求超时，离线测试结束正常。日志 .tmp/polish/final.log、guard.log、seams.log。试玩包 build/dist/riichicraft-0.1.9-dev-playtest.zip 内 JAR SHA-256 为 84972e7ce2338a4467ca2fe4041c50b4d0838531e8eb0bb0dacdc7ad20f3acdb。
+
 ## 0.1.8-dev 豆腐白丘景观 · 2026-12-13
 
 [五类局部景观、参数及截图](WHITE_HILLS_LANDSCAPE.md)。分支 codex/white-hills-landscape，生产提交 376c0ae。沿用原版水和白桦材料。未改麻将、主世界或制豆设备。

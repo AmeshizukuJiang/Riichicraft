@@ -31,7 +31,7 @@ final class HillsClientScenario {
             server.runCommand("weather clear");
             server.runCommand("gamemode spectator @a");
             for (var center : new BlockPos[]{new BlockPos(-1080,91,-2819), new BlockPos(-887,80,568)}) {
-                WorkshopClientScenario.shot(context,server,connection,center.above(24),center,"survey-"+center.getX());
+                WorkshopClientScenario.shot(context,server,connection,center.above(46),center,"survey-"+center.getX());
                 for (int dx=-3; dx<=3; dx++) {
                     int x = dx;
                     server.runOnServer(s -> {
@@ -45,9 +45,12 @@ final class HillsClientScenario {
             require(sites.size()==5, "All five landscape features in reference windows");
             for (var entry : sites.entrySet()) {
                 var p = entry.getValue();
-                WorkshopClientScenario.shot(context,server,connection,p.offset(4,entry.getKey().equals("spring") ? 12 : 5,7),p,entry.getKey());
+                WorkshopClientScenario.shot(context,server,connection,p.offset(6,entry.getKey().equals("spring") ? 12 : 6,10),p,entry.getKey());
                 hashes.put(p,server.computeOnServer(s -> hash(s.getLevel(TerrainTestDimension.LEVEL),p)));
             }
+            // Check both sides of the two seams, including the cells that started in the next chunk.
+            for (var p : java.util.List.of(sites.get("spring").east(),sites.get("bluff").south()))
+                hashes.put(p,server.computeOnServer(s -> hash(s.getLevel(TerrainTestDimension.LEVEL),p)));
             server.runCommand("save-all flush");
         }
         try (var server = new TestDedicatedServerContextImpl(context, DedicatedServerImplUtil.start(context, settings));
@@ -56,6 +59,17 @@ final class HillsClientScenario {
             server.runOnServer(s -> hashes.forEach((p,h) ->
                     require(h.equals(hash(s.getLevel(TerrainTestDimension.LEVEL),p)), "Landscape changed on reload " + p)));
             System.out.println("Hills TCP passed " + hashes.size());
+        }
+        context.waitFor(c -> c.level == null && c.player == null);
+        context.setScreen(TitleScreen::new);
+        context.waitForScreen(TitleScreen.class);
+        var reverse = TerrainPrototypeClientGameTest.properties(context,root,"riichicraft-hills-reverse");
+        try (var server = context.worldBuilder().adjustSettings(ui -> ui.setSeed("42")).createServer(reverse)) {
+            for (var p : hashes.sequencedKeySet().reversed()) {
+                server.runOnServer(s -> require(hashes.get(p).equals(hash(s.getLevel(TerrainTestDimension.LEVEL),p)),
+                        "Landscape changed with reversed requests " + p));
+            }
+            System.out.println("Hills reverse passed " + hashes.size());
         }
         context.waitFor(c -> c.level == null && c.player == null);
         context.setScreen(TitleScreen::new);
@@ -81,10 +95,13 @@ final class HillsClientScenario {
                 require(state.getFluidState().isSource(), "Spring water source");
                 for (var side : Direction.Plane.HORIZONTAL)
                     require(!level.isEmptyBlock(p.relative(side)), "Open bank");
-                sites.putIfAbsent("spring",p);
+                if (x==15 && level.getBlockState(p.east()).is(Blocks.WATER)) sites.putIfAbsent("spring",p);
             }
-            if (state.is(Blocks.BIRCH_LEAVES)) sites.putIfAbsent("tree",p.below(3));
-            if (state.is(TofuBlocks.DENSE) || state.is(TofuBlocks.LAYERED)) sites.putIfAbsent("bluff",p);
+            if (state.is(dev.riichicraft.region.tofu.Silkbirch.LEAVES)) sites.putIfAbsent("tree",p.below(3));
+            if (z==15 && (state.is(TofuBlocks.DENSE) || state.is(TofuBlocks.LAYERED))) {
+                var neighbour = level.getBlockState(p.south().below());
+                if (neighbour.is(TofuBlocks.DENSE) || neighbour.is(TofuBlocks.LAYERED)) sites.putIfAbsent("bluff",p);
+            }
             if (state.is(Blocks.SPRUCE_SLAB) || state.is(TofuBlocks.SLAB)) sites.putIfAbsent("corner",p);
             if (state.is(TofuFarming.WILD)) { beans++; patch = p; }
         }

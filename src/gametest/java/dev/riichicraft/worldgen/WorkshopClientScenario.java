@@ -54,6 +54,7 @@ final class WorkshopClientScenario {
             var center = site.center();
             shot(context, server, connection, center.above(21).relative(site.front().getOpposite(), 10), center.above(2), "roof");
             shot(context, server, connection, center.relative(site.front(), 18).above(2).relative(site.front().getClockWise(), 4), center.above(1), "front");
+            shot(context, server, connection, center.relative(site.front(), 11), center.relative(site.front(), 5).above(2), "details");
             shot(context, server, connection, center.relative(site.front(), 3), site.press().relative(site.front(), 2), "interior");
             server.runCommand("gamemode survival @a");
             server.runOnServer(s -> {
@@ -103,6 +104,7 @@ final class WorkshopClientScenario {
 
     private static Site inspect(ServerLevel level, BlockPos location) {
         BlockPos press = null, tub = null, mill = null;
+        int details = 0;
         int stations = 0, plants = 0, stairs = 0;
         var key = ResourceKey.create(Registries.STRUCTURE, Riichicraft.id("white_hills_workshop"));
         var structure = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getValueOrThrow(key);
@@ -114,6 +116,7 @@ final class WorkshopClientScenario {
                 "Workshop center belongs to White Hills");
         for (var p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
             var state = level.getBlockState(p);
+            if (state.getBlock() instanceof dev.riichicraft.region.tofu.WorkshopDetail) details++;
             if (state.is(Blocks.STONE_BRICK_STAIRS)) {
                 require(level.getBlockState(p.below()).is(Blocks.COBBLED_DEEPSLATE)
                         && level.getBlockState(p.above()).isAir(), "Supported clear entrance");
@@ -138,9 +141,18 @@ final class WorkshopClientScenario {
         }
         System.out.println("Workshop stations=" + stations + " plants=" + plants + " press=" + press);
         require(stations == 4 && press != null && tub != null && mill != null && plants >= 22, "Complete workshop");
+        require(details == 5, "Curtains, emblem, basket and rack");
         require(stairs == (plants == 28 ? 13 : 11), "Continuous front steps");
         var center = new BlockPos(box.getCenter().getX(), press.getY(), box.getCenter().getZ());
-        return new Site(press, center, Direction.getNearest(tub.subtract(mill), Direction.NORTH), plants);
+        var front = Direction.getNearest(tub.subtract(mill), Direction.NORTH);
+        var entry = center;
+        while (box.isInside(entry.relative(front))) entry = entry.relative(front);
+        for (int step=1; step<=3; step++) {
+            var p = entry.relative(front,step);
+            require(!level.getBlockState(p).blocksMotion() && !level.getBlockState(p.above()).blocksMotion(),
+                    "Clear approach outside front steps at " + p);
+        }
+        return new Site(press, center, front, plants);
     }
 
     static void shot(ClientGameTestContext context, TestDedicatedServerContext server,

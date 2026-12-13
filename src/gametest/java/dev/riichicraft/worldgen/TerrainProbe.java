@@ -197,7 +197,7 @@ final class TerrainProbe {
         report.add("heightBands", bands); report.addProperty("elapsedMilliseconds", (System.nanoTime() - started) / 1_000_000.0);
         return new HeightSurvey(report, low, high, image);
     }
-    private static final Set<Block> LANDSCAPE = Set.of(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES,
+    private static final Set<Block> LANDSCAPE = Set.of(dev.riichicraft.region.tofu.Silkbirch.LOG, dev.riichicraft.region.tofu.Silkbirch.LEAVES,
             Blocks.SPRUCE_FENCE, Blocks.SPRUCE_SLAB, Blocks.HAY_BLOCK, Blocks.LANTERN,
             TofuBlocks.CUT, TofuBlocks.SLAB, TofuBlocks.LAYERED, TofuBlocks.DENSE);
 
