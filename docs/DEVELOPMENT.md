@@ -85,7 +85,7 @@ PowerShell 中包含 URL 的 `-P` 参数需要整段加引号。此选项同时�
 ./tools/Invoke-Gradle.ps1 '-Priichicraft_accept_eula=true' '-Pverify_dedicated_server=true' '-Priichicraft_terrain_test=true' runClientGameTest
 ```
 
-`riichicraft_terrain_test`默认关闭。启用后按三个固定种子创建项目内独立测试世界`riichicraft-terrain-seed-{0,1,2}-{a,b}`，A正常保存重开，B逆序请求区块；这组固定测试目录会重建，不得改成玩家存档。调查和测量报告保存在`.tmp/geography`，真实客户端截图保存在客户端测试截图目录；预测图与实际截图分别记录。新旧区块、群系与方块对应、命令往返和重载由真实专用服务器验证，是否整套通过以[地理说明](GEOGRAPHY.md)及[验证记录](VALIDATION.md)为准。
+`riichicraft_terrain_test`默认关闭。启用后按三个固定种子创建项目内独立测试世界`riichicraft-terrain-seed-{0,1,2}-{a,b}`，A正常保存重开，B逆序请求区块；这组固定测试目录会重建，不得改成玩家存档。调查和测量报告保存在`.tmp/regions`，真实客户端截图保存在客户端测试截图目录；预测图与实际截图分别记录。新旧区块、群系与方块对应、命令往返和重载由真实专用服务器验证，是否整套通过以[区域说明](REGIONAL_BIOMES.md)及[验证记录](VALIDATION.md)为准。
 
 原版26.2的`GameTestServer`把FLAT预设与空LEVEL_STEM注册表合并，忽略额外数据包维度。因此原生GameTest只验证真实资源的`LevelStem.CODEC`解析、动态群系及生成配置；它不证明维度已实际加载。正常创建世界与专用服务器会合并数据包维度，地形实测采用该正常启动路径，不覆盖原版预设或伪造ServerLevel。
 
