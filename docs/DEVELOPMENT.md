@@ -87,6 +87,8 @@ PowerShell 中包含 URL 的 `-P` 参数需要整段加引号。此选项同时�
 
 `riichicraft_terrain_test`默认关闭。启用后按三个固定种子创建项目内独立测试世界`riichicraft-terrain-seed-{0,1,2}-{a,b}`，A正常保存重开，B逆序请求区块；这组固定测试目录会重建，不得改成玩家存档。调查和测量报告保存在`.tmp/soy`，真实客户端截图保存在客户端测试截图目录；预测图与实际截图分别记录。新旧区块、群系与方块对应、命令往返和重载由真实专用服务器验证，是否整套通过以[区域说明](REGIONAL_BIOMES.md)及[验证记录](VALIDATION.md)为准。
 
+在上述地形测试命令中另加 `-Priichicraft_workshop_test=true` 可单独验证白丘制豆所，重建独立世界 `riichicraft-workshop-test`。Fabric 默认关闭结构生成，这组测试在创建世界时显式开启。模板生成见 [白丘制豆所](WORKSHOP.md)。
+
 在上述地形测试命令中另加 `-Priichicraft_kitchen_test=true` 可只跑煮浆与压制的客户端测试，使用项目内可重建的独立世界 `riichicraft-kitchen-test`。
 
 在上述地形测试命令中另加 `-Priichicraft_mill_test=true` 可仅运行石磨专项客户端测试。它使用项目内固定测试世界 `riichicraft-mill-test`，启动时会重建该测试世界。
