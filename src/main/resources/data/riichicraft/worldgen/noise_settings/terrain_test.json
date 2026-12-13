@@ -20,11 +20,11 @@
     "fluid_level_spread": 0,
     "lava": 0,
     "temperature": "riichicraft:terrain_test/regions",
-    "vegetation": 0,
-    "continents": 0,
-    "erosion": 0,
-    "depth": 0,
-    "ridges": 0,
+    "vegetation": "riichicraft:terrain_test/humidity",
+    "continents": "riichicraft:terrain_test/continentalness",
+    "erosion": "riichicraft:terrain_test/landform",
+    "depth": "riichicraft:terrain_test/elevation",
+    "ridges": "riichicraft:terrain_test/locality",
     "preliminary_surface_level": {
       "type": "minecraft:find_top_surface",
       "density": "riichicraft:terrain_test/base_density",
@@ -69,12 +69,15 @@
         "type": "minecraft:condition",
         "if_true": {
           "type": "minecraft:biome",
-          "biome_is": "riichicraft:test_region_a"
+          "biome_is": [
+            "riichicraft:regions/salt/mirror_lake",
+            "riichicraft:regions/salt/silver_shoals"
+          ]
         },
         "then_run": {
           "type": "minecraft:block",
           "result_state": {
-            "Name": "minecraft:lime_concrete"
+            "Name": "minecraft:light_gray_concrete"
           }
         }
       },
@@ -82,7 +85,106 @@
         "type": "minecraft:condition",
         "if_true": {
           "type": "minecraft:biome",
-          "biome_is": "riichicraft:test_region_b"
+          "biome_is": [
+            "riichicraft:regions/harbour/mist_bay",
+            "riichicraft:regions/harbour/black_reef"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:blue_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/rice/golden_fields",
+            "riichicraft:regions/rice/canal_paddies"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:yellow_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/lotus/lotus_lake",
+            "riichicraft:regions/lotus/reed_marsh"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:pink_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/tofu/silken_hills",
+            "riichicraft:regions/tofu/pod_meadow"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:white_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/porcelain/clay_valley",
+            "riichicraft:regions/porcelain/glaze_bluffs"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:cyan_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/dye/indigo_fields",
+            "riichicraft:regions/dye/madder_slopes"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:magenta_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/amber/honey_grove",
+            "riichicraft:regions/amber/sugar_hills"
+          ]
         },
         "then_run": {
           "type": "minecraft:block",
@@ -95,12 +197,127 @@
         "type": "minecraft:condition",
         "if_true": {
           "type": "minecraft:biome",
-          "biome_is": "riichicraft:test_region_c"
+          "biome_is": [
+            "riichicraft:regions/fungus/parasol_woods",
+            "riichicraft:regions/fungus/spore_hollow"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:purple_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/lacquer/lacquer_woods",
+            "riichicraft:regions/lacquer/resin_valley"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:black_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/maple/maple_hills",
+            "riichicraft:regions/maple/chestnut_hills"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:red_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/tea/bamboo_sea",
+            "riichicraft:regions/tea/cloud_tea_slopes"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:green_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/copper/copper_peak",
+            "riichicraft:regions/copper/basalt_ravine"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:brown_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/wind/wind_meadow",
+            "riichicraft:regions/wind/sky_pasture"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:lime_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/snow/snow_cedars",
+            "riichicraft:regions/snow/spring_basin"
+          ]
         },
         "then_run": {
           "type": "minecraft:block",
           "result_state": {
             "Name": "minecraft:light_blue_concrete"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "riichicraft:regions/star/star_dust_plain",
+            "riichicraft:regions/star/moon_crystals"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "minecraft:gray_concrete"
           }
         }
       },

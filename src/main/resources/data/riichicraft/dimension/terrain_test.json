@@ -7,47 +7,962 @@
       "type": "minecraft:multi_noise",
       "biomes": [
         {
-          "biome": "riichicraft:test_region_a",
+          "biome": "riichicraft:regions/salt/mirror_lake",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              -0.1
+            ],
+            "erosion": [
+              -2,
+              -0.1
+            ],
+            "depth": [
+              -2,
+              2
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/salt/silver_shoals",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              -0.1
+            ],
+            "erosion": [
+              -2,
+              -0.1
+            ],
+            "depth": [
+              -2,
+              2
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/harbour/mist_bay",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              -0.1
+            ],
+            "erosion": [
+              -0.0999,
+              2
+            ],
+            "depth": [
+              -2,
+              2
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/harbour/black_reef",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              -0.1
+            ],
+            "erosion": [
+              -0.0999,
+              2
+            ],
+            "depth": [
+              -2,
+              2
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/rice/golden_fields",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -2,
+              -0.04
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/rice/canal_paddies",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -2,
+              -0.04
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/lotus/lotus_lake",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -2,
+              -0.04
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/lotus/reed_marsh",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -2,
+              -0.04
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/tofu/silken_hills",
           "parameters": {
             "temperature": [
               -2,
               -0.16
             ],
-            "humidity": 0,
-            "continentalness": 0,
-            "erosion": 0,
-            "depth": 0,
-            "weirdness": 0,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "riichicraft:test_region_b",
-          "parameters": {
-            "temperature": [
-              -0.16,
-              0.16
+            "humidity": [
+              -2,
+              0
             ],
-            "humidity": 0,
-            "continentalness": 0,
-            "erosion": 0,
-            "depth": 0,
-            "weirdness": 0,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "riichicraft:test_region_c",
-          "parameters": {
-            "temperature": [
-              0.16,
+            "continentalness": [
+              -0.0999,
               2
             ],
-            "humidity": 0,
-            "continentalness": 0,
-            "erosion": 0,
-            "depth": 0,
-            "weirdness": 0,
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -0.0399,
+              0.22
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/tofu/pod_meadow",
+          "parameters": {
+            "temperature": [
+              -2,
+              -0.16
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -0.0399,
+              0.22
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/porcelain/clay_valley",
+          "parameters": {
+            "temperature": [
+              -0.1599,
+              0.16
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -0.0399,
+              0.22
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/porcelain/glaze_bluffs",
+          "parameters": {
+            "temperature": [
+              -0.1599,
+              0.16
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -0.0399,
+              0.22
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/dye/indigo_fields",
+          "parameters": {
+            "temperature": [
+              0.1601,
+              2
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -0.0399,
+              0.22
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/dye/madder_slopes",
+          "parameters": {
+            "temperature": [
+              0.1601,
+              2
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -0.0399,
+              0.22
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/amber/honey_grove",
+          "parameters": {
+            "temperature": [
+              0.1601,
+              2
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -0.0399,
+              0.22
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/amber/sugar_hills",
+          "parameters": {
+            "temperature": [
+              0.1601,
+              2
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -0.0399,
+              0.22
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/fungus/parasol_woods",
+          "parameters": {
+            "temperature": [
+              -2,
+              -0.16
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -0.0399,
+              0.22
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/fungus/spore_hollow",
+          "parameters": {
+            "temperature": [
+              -2,
+              -0.16
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -0.0399,
+              0.22
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/lacquer/lacquer_woods",
+          "parameters": {
+            "temperature": [
+              -0.1599,
+              0.16
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -0.0399,
+              0.22
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/lacquer/resin_valley",
+          "parameters": {
+            "temperature": [
+              -0.1599,
+              0.16
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              -0.0399,
+              0.22
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/maple/maple_hills",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              0.2201,
+              0.57
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/maple/chestnut_hills",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              0.2201,
+              0.57
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/tea/bamboo_sea",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              0.2201,
+              0.57
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/tea/cloud_tea_slopes",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              0.2201,
+              0.57
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/copper/copper_peak",
+          "parameters": {
+            "temperature": [
+              0.0001,
+              2
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              0.5701,
+              2
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/copper/basalt_ravine",
+          "parameters": {
+            "temperature": [
+              0.0001,
+              2
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              0.5701,
+              2
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/wind/wind_meadow",
+          "parameters": {
+            "temperature": [
+              0.0001,
+              2
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              0.5701,
+              2
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/wind/sky_pasture",
+          "parameters": {
+            "temperature": [
+              0.0001,
+              2
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              0.5701,
+              2
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/snow/snow_cedars",
+          "parameters": {
+            "temperature": [
+              -2,
+              0
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              0.5701,
+              2
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/snow/spring_basin",
+          "parameters": {
+            "temperature": [
+              -2,
+              0
+            ],
+            "humidity": [
+              0.0001,
+              2
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              0.5701,
+              2
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/star/star_dust_plain",
+          "parameters": {
+            "temperature": [
+              -2,
+              0
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              0.5701,
+              2
+            ],
+            "weirdness": [
+              -2,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "riichicraft:regions/star/moon_crystals",
+          "parameters": {
+            "temperature": [
+              -2,
+              0
+            ],
+            "humidity": [
+              -2,
+              0
+            ],
+            "continentalness": [
+              -0.0999,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": [
+              0.5701,
+              2
+            ],
+            "weirdness": [
+              0.0001,
+              2
+            ],
             "offset": 0
           }
         }

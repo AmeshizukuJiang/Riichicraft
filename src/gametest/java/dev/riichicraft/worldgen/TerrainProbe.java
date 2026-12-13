@@ -32,12 +32,24 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 /** Read-only probes. Source predictions are kept separate from measurements of native FULL chunks. */
 final class TerrainProbe {
-    static final List<String> BIOMES = List.of("riichicraft:test_region_a", "riichicraft:test_region_b", "riichicraft:test_region_c");
-    private static final List<Block> MATERIALS = List.of(Blocks.CONCRETE.pick(DyeColor.LIME), Blocks.CONCRETE.pick(DyeColor.ORANGE), Blocks.CONCRETE.pick(DyeColor.LIGHT_BLUE));
-    private static final int[] COLORS = {0xFF79BD33, 0xFFE98B2C, 0xFF55ADCF};
-    private static final int MAP_MIN = -2048, MAP_STEP = 32, MAP_SIZE = 129;
+    private static List<String[]> palette() {
+        try (var stream = TerrainProbe.class.getResourceAsStream("/region-palette.txt")) {
+            return new String(java.util.Objects.requireNonNull(stream).readAllBytes(), StandardCharsets.UTF_8)
+                    .lines().map(line -> line.split(" ")).toList();
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+    }
 
-    record Forecast(JsonObject report, List<ChunkPos> chunks, List<BlockPos> regionPoints, BlockPos boundaryPoint, BlockPos shore, BufferedImage map, BufferedImage heightMap) { }
+    private static final List<String[]> PALETTE = palette();
+    static final List<String> BIOMES = PALETTE.stream().map(row -> row[0]).toList();
+    private static final List<Block> MATERIALS = PALETTE.stream().map(row ->
+            (Block) Blocks.CONCRETE.pick(DyeColor.valueOf(row[1].toUpperCase(java.util.Locale.ROOT)))).toList();
+    private static final int[] COLORS = PALETTE.stream().mapToInt(row -> 0xFF000000 | Integer.parseInt(row[2], 16)).toArray();
+    private static final int MAP_MIN = -2048, MAP_STEP = 16, MAP_SIZE = 257;
+
+    record RegionPoint(String biome, BlockPos position) {}
+    record Forecast(JsonObject report, List<ChunkPos> chunks, List<RegionPoint> regionPoints, BlockPos boundaryPoint, BlockPos shore, BufferedImage map, BufferedImage heightMap) { }
     record Measured(ChunkPos pos, String hash, int minHeight, int maxHeight, int[] heights,
             Map<String, Integer> surfaceBiomes, JsonObject report) { }
 
@@ -46,11 +58,11 @@ final class TerrainProbe {
         var sampler = level.getChunkSource().randomState().sampler();
         Set<String> registered = new LinkedHashSet<>();
         generator.getBiomeSource().possibleBiomes().forEach(b -> registered.add(biomeId(b)));
-        require(registered.equals(new LinkedHashSet<>(BIOMES)), "Biome source must contain exactly the three test biomes");
+        require(registered.equals(new LinkedHashSet<>(BIOMES)), "Biome source must contain all regional biomes");
         for (String id : BIOMES) require(level.registryAccess().lookupOrThrow(Registries.BIOME)
                 .get(net.minecraft.resources.ResourceKey.create(Registries.BIOME, Identifier.parse(id))).isPresent(), "Dynamic biome registry must contain " + id);
-        int[] cells = new int[MAP_SIZE * MAP_SIZE], counts = new int[3];
-        BlockPos[] nearest = new BlockPos[3];
+        int[] cells = new int[MAP_SIZE * MAP_SIZE], counts = new int[BIOMES.size()];
+        RegionPoint[] nearest = new RegionPoint[BIOMES.size()];
         BlockPos boundary = null;
         int edges = 0;
         BufferedImage image = new BufferedImage(MAP_SIZE, MAP_SIZE, BufferedImage.TYPE_INT_ARGB);
@@ -61,7 +73,9 @@ final class TerrainProbe {
             require(biome >= 0, "Predicted biome must belong to registered test regions");
             cells[z * MAP_SIZE + x] = biome; counts[biome]++;
             BlockPos point = new BlockPos(wx, 128, wz);
-            if (nearest[biome] == null || distance(point) < distance(nearest[biome])) nearest[biome] = point;
+            if (nearest[biome] == null || distance(point) < distance(nearest[biome].position())) {
+                nearest[biome] = new RegionPoint(BIOMES.get(biome), point);
+            }
             image.setRGB(x, z, COLORS[biome]);
             if ((x > 0 && cells[z * MAP_SIZE + x - 1] != biome) || (z > 0 && cells[(z - 1) * MAP_SIZE + x] != biome)) {
                 edges++;
@@ -75,10 +89,11 @@ final class TerrainProbe {
         report.addProperty("step", MAP_STEP); report.addProperty("samples", cells.length);
         report.addProperty("differentNeighbourCells", edges);
         JsonArray regions = new JsonArray();
-        for (int i = 0; i < 3; i++) {
-            require(counts[i] > 0, "Each fixed-seed survey must encounter all three biome identities");
+        for (int i = 0; i < BIOMES.size(); i++) {
+            if (counts[i] == 0) continue;
             JsonObject region = new JsonObject();
             region.addProperty("biome", BIOMES.get(i)); region.addProperty("cells", counts[i]);
+            region.add("nearest", point(nearest[i].position()));
             region.addProperty("fraction", (double) counts[i] / cells.length);
             int[] parts = components(cells, i);
             region.addProperty("connectedComponents", parts[0]); region.addProperty("largestComponentCells", parts[1]);
@@ -92,7 +107,9 @@ final class TerrainProbe {
         report.add("estimatedLow", point(low)); report.add("estimatedHigh", point(high)); report.add("boundaryProbe", point(boundary));
         Set<ChunkPos> targets = new LinkedHashSet<>();
         for (int z = -2; z < 2; z++) for (int x = -2; x < 2; x++) targets.add(new ChunkPos(x, z));
-        for (BlockPos pos : nearest) targets.add(chunkAt(pos));
+        List<RegionPoint> present = java.util.Arrays.stream(nearest).filter(java.util.Objects::nonNull).toList();
+        require(present.size() >= 16, "4 km window must include a range of regional biomes");
+        for (RegionPoint probe : present) targets.add(chunkAt(probe.position()));
         targets.add(chunkAt(low)); targets.add(chunkAt(high));
         BlockPos shore = findShore(level, low, high);
         report.add("shore", point(shore));
@@ -101,7 +118,7 @@ final class TerrainProbe {
         targets.add(chunkAt(shore.south()));
         ChunkPos crossing = chunkAt(boundary);
         for (int dz = -1; dz <= 1; dz++) for (int dx = -1; dx <= 1; dx++) targets.add(new ChunkPos(crossing.x() + dx, crossing.z() + dz));
-        return new Forecast(report, List.copyOf(targets), List.of(nearest), boundary, shore, image, heightSurvey.image());
+        return new Forecast(report, List.copyOf(targets), present, boundary, shore, image, heightSurvey.image());
     }
 
     // Bisect a wet/dry transect to within one block, without forcing intermediate chunks.

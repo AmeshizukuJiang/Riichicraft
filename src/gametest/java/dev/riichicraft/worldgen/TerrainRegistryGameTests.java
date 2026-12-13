@@ -4,7 +4,7 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import dev.riichicraft.Riichicraft;
 import java.io.IOException;
-import java.util.Set;
+import net.minecraft.tags.TagKey;
 import java.util.stream.Collectors;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.registries.Registries;
@@ -17,7 +17,7 @@ import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 /** Real data-pack definitions and dynamic biomes, independent of their placeholder colours. */
 public final class TerrainRegistryGameTests {
     @GameTest
-    public void terrainDefinitionUsesThreeRegisteredEmptyBiomes(GameTestHelper helper) throws IOException {
+    public void terrainDefinitionUsesRegionalBiomes(GameTestHelper helper) throws IOException {
         var server = helper.getLevel().getServer();
         var registries = server.registryAccess();
         var resource = server.getResourceManager().getResourceOrThrow(Riichicraft.id("dimension/terrain_test.json"));
@@ -33,13 +33,15 @@ public final class TerrainRegistryGameTests {
         helper.assertTrue(generator instanceof NoiseBasedChunkGenerator, "Terrain uses the native noise chunk generator");
         helper.assertTrue(generator.getBiomeSource() instanceof MultiNoiseBiomeSource, "Regions use the native multi-noise biome source");
         var biomes = generator.getBiomeSource().possibleBiomes();
-        var keys = biomes.stream().map(biome -> biome.unwrapKey().orElseThrow()).collect(Collectors.toSet());
-        helper.assertTrue(keys.equals(Set.of(TerrainTestDimension.REGION_A, TerrainTestDimension.REGION_B, TerrainTestDimension.REGION_C)),
-                "All three region identities are registered and selected, rather than one recoloured biome");
+        var keys = biomes.stream().map(TerrainProbe::biomeId).collect(Collectors.toSet());
+        helper.assertTrue(keys.size() == 32 && keys.containsAll(TerrainProbe.BIOMES), "All regional biomes must be selectable");
         var biomeRegistry = registries.lookupOrThrow(Registries.BIOME);
         for (var biome : biomes) {
             helper.assertTrue(biomeRegistry.getValueOrThrow(biome.unwrapKey().orElseThrow()) == biome.value(),
                     "The dimension references the actual dynamically registered biome");
+            String theme = TerrainProbe.biomeId(biome).split("/")[1];
+            var tag = TagKey.create(Registries.BIOME, Riichicraft.id("regions/" + theme));
+            helper.assertTrue(biome.is(tag) && biomeRegistry.getOrThrow(tag).size() == 2, "Invalid regional tag " + theme);
             var settings = biome.value().getGenerationSettings();
             helper.assertTrue(!settings.getCarvers().iterator().hasNext() && settings.features().stream().allMatch(stage -> stage.size() == 0),
                     "Prototype biomes have no carvers or placed features");
