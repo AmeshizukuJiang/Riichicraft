@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "minecraft:block/spruce_planks",
+    "oak": "minecraft:block/stripped_oak_log",
+    "rim": "minecraft:block/polished_deepslate",
+    "pin": "minecraft:block/copper_block",
+    "coal": "minecraft:block/blackstone",
+    "white": "minecraft:block/white_concrete",
+    "milk": "minecraft:block/sandstone_top",
+    "cloth": "minecraft:block/white_wool",
+    "gold": "minecraft:block/gold_block",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        6,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#white"
+        },
+        "down": {
+          "texture": "#white"
+        },
+        "east": {
+          "texture": "#white"
+        },
+        "west": {
+          "texture": "#white"
+        },
+        "north": {
+          "texture": "#white"
+        },
+        "south": {
+          "texture": "#white"
+        }
+      }
+    }
+  ]
+}

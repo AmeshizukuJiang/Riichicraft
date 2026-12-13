@@ -6,6 +6,7 @@ public final class RiichicraftClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         SoyStationRenderer.initialize();
+        TofuStationRenderer.initialize();
         SeatRenderer.initialize();
         TableCamera.initialize();
         TableInteractionClient.initialize();

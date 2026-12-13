@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on_firepit=false": {
+      "model": "riichicraft:block/soy_pot"
+    },
+    "on_firepit=true": {
+      "model": "riichicraft:block/soy_pot_supported"
+    }
+  }
+}

@@ -342,5 +342,22 @@
   "message.riichicraft.soy.grind": "研磨中 %s%%",
   "message.riichicraft.soy.done": "研磨完成 · 空桶取浆，空手取豆渣",
   "message.riichicraft.soy.bucket": "用空桶取生豆浆",
-  "message.riichicraft.soy.okara": "空手取出豆渣"
+  "message.riichicraft.soy.okara": "空手取出豆渣",
+  "block.riichicraft.soy_pot": "煮浆锅",
+  "block.riichicraft.tofu_press": "豆腐压制架",
+  "item.riichicraft.soy_milk_bucket": "熟豆浆桶",
+  "item.riichicraft.sour_starter": "酸浆",
+  "item.riichicraft.soft_tofu": "嫩豆腐",
+  "item.riichicraft.firm_tofu": "硬豆腐",
+  "message.riichicraft.kitchen.pour": "倒入一桶生豆浆或熟豆浆",
+  "message.riichicraft.kitchen.heat": "煮浆中 · 还需 %s 秒",
+  "message.riichicraft.kitchen.cold": "请点燃锅下的营火 · 还需 %s 秒",
+  "message.riichicraft.kitchen.cooked": "豆浆已煮熟 · 空桶取浆或加入酸浆",
+  "message.riichicraft.kitchen.set": "凝固中 · 还需 %s 秒",
+  "message.riichicraft.kitchen.collect": "空手右键取出豆腐",
+  "message.riichicraft.kitchen.load": "放入一份嫩豆腐",
+  "message.riichicraft.kitchen.push": "空手按住右键压制",
+  "message.riichicraft.kitchen.busy": "已有其他人在压制",
+  "message.riichicraft.kitchen.press": "压制中 %s%%",
+  "message.riichicraft.kitchen.done": "压制完成 · 松开后空手右键取出"
 }

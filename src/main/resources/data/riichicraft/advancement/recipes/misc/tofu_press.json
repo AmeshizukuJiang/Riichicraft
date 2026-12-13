@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_input": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:planks"
+          }
+        ]
+      }
+    },
+    "known": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "riichicraft:tofu_press"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_input",
+      "known"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "riichicraft:tofu_press"
+    ]
+  }
+}

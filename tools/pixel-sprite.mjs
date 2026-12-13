@@ -10,7 +10,7 @@ function chunk(tag,data){
     const bytes=Buffer.concat([Buffer.from(tag),data]);
     return Buffer.concat([word(data.length),bytes,word(crc32(bytes))]);
 }
-const palette={k:'342d35',l:'837e84',f:'bbbcc6',a:'365631',b:'588139',c:'89ac49',d:'bada71',e:'e5ef96',
+const palette={r:'de5560',h:'9e314d',k:'342d35',l:'837e84',f:'bbbcc6',a:'365631',b:'588139',c:'89ac49',d:'bada71',e:'e5ef96',
     m:'7f582d',n:'b68441',o:'dfae54',p:'ffdb7c',q:'fff4b9',
     s:'817d49',t:'aaa85e',u:'d1cd83',v:'f6ecab',w:'fffdf1',x:'d2c3d8'};
 export function sprite(path,draw){

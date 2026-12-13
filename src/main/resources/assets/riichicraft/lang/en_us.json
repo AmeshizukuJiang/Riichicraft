@@ -342,5 +342,22 @@
   "message.riichicraft.soy.grind": "Grinding %s%%",
   "message.riichicraft.soy.done": "Done · Bucket for milk, empty hand for okara",
   "message.riichicraft.soy.bucket": "Collect raw soy milk with a bucket",
-  "message.riichicraft.soy.okara": "Collect okara with an empty hand"
+  "message.riichicraft.soy.okara": "Collect okara with an empty hand",
+  "block.riichicraft.soy_pot": "Soy Milk Pot",
+  "block.riichicraft.tofu_press": "Tofu Press",
+  "item.riichicraft.soy_milk_bucket": "Cooked Soy Milk Bucket",
+  "item.riichicraft.sour_starter": "Berry Coagulant",
+  "item.riichicraft.soft_tofu": "Soft Tofu",
+  "item.riichicraft.firm_tofu": "Firm Tofu",
+  "message.riichicraft.kitchen.pour": "Pour in a bucket of raw or cooked soy milk",
+  "message.riichicraft.kitchen.heat": "Cooking · %s s remaining",
+  "message.riichicraft.kitchen.cold": "Light the campfire below · %s s remaining",
+  "message.riichicraft.kitchen.cooked": "Ready · Use a bucket or add berry coagulant",
+  "message.riichicraft.kitchen.set": "Setting · %s s remaining",
+  "message.riichicraft.kitchen.collect": "Collect tofu with an empty hand",
+  "message.riichicraft.kitchen.load": "Insert soft tofu",
+  "message.riichicraft.kitchen.push": "Hold use with an empty hand to press",
+  "message.riichicraft.kitchen.busy": "Someone else is pressing",
+  "message.riichicraft.kitchen.press": "Pressing %s%%",
+  "message.riichicraft.kitchen.done": "Ready · Release and use again to collect"
 }
