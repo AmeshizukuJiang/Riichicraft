@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "top": "riichicraft:block/tofu_bricks",
+    "side": "riichicraft:block/tofu_bricks",
+    "bottom": "riichicraft:block/tofu_bricks"
+  }
+}

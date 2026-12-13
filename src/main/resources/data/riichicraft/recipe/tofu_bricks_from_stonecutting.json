@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#riichicraft:tofustones",
+  "result": {
+    "id": "riichicraft:tofu_bricks",
+    "count": 1
+  }
+}

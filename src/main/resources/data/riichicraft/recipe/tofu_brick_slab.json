@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "riichicraft:tofu_bricks"
+  },
+  "result": {
+    "id": "riichicraft:tofu_brick_slab",
+    "count": 6
+  }
+}

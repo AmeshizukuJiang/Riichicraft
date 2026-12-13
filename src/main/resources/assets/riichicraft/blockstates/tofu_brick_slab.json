@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riichicraft:block/tofu_brick_slab"
+    },
+    "type=top": {
+      "model": "riichicraft:block/tofu_brick_slab_top"
+    },
+    "type=double": {
+      "model": "riichicraft:block/tofu_bricks"
+    }
+  }
+}
