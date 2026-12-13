@@ -44,8 +44,8 @@ public final class TerrainRegistryGameTests {
             helper.assertTrue(biome.is(tag) && biomeRegistry.getOrThrow(tag).size() == 2, "Invalid regional tag " + theme);
             var settings = biome.value().getGenerationSettings();
             int features = settings.features().stream().mapToInt(stage -> stage.size()).sum();
-            helper.assertTrue(!settings.getCarvers().iterator().hasNext() && features == (theme.equals("tofu") ? 3 : 0),
-                    "Only the two White Hills biomes receive vegetation");
+            helper.assertTrue(!settings.getCarvers().iterator().hasNext() && features == (theme.equals("tofu") ? 8 : 0),
+                    "Only the two White Hills biomes receive local landscape and vegetation features");
         }
         helper.assertTrue(generator.getMinY() == 0 && generator.getGenDepth() == 256 && generator.getSeaLevel() == 72,
                 "The isolated prototype has its own bounded terrain and water level");

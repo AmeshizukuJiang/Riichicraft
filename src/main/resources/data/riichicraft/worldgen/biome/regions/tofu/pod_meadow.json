@@ -5,7 +5,7 @@
   "carvers": [],
   "downfall": 0,
   "effects": {
-    "water_color": "#3f76e4"
+    "water_color": "#bde6dc"
   },
   "features": [
     [],
@@ -16,7 +16,13 @@
     [],
     [],
     [],
-    [],
+    [
+      "riichicraft:silk_spring_pod_meadow",
+      "riichicraft:layered_bluff_pod_meadow",
+      "riichicraft:field_corner_pod_meadow",
+      "riichicraft:pale_tree_pod_meadow",
+      "riichicraft:soy_grove_pod_meadow"
+    ],
     [
       "riichicraft:wild_soybean_pod_meadow",
       "riichicraft:silk_blossom",

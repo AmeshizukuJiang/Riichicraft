@@ -5,7 +5,7 @@
   "carvers": [],
   "downfall": 0,
   "effects": {
-    "water_color": "#3f76e4"
+    "water_color": "#bde6dc"
   },
   "features": [
     [],
@@ -16,7 +16,13 @@
     [],
     [],
     [],
-    [],
+    [
+      "riichicraft:silk_spring_silken_hills",
+      "riichicraft:layered_bluff_silken_hills",
+      "riichicraft:field_corner_silken_hills",
+      "riichicraft:pale_tree_silken_hills",
+      "riichicraft:soy_grove_silken_hills"
+    ],
     [
       "riichicraft:wild_soybean_silken_hills",
       "riichicraft:silk_blossom",
