@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "riichicraft:green_soybean",
+  "experience": 0.1,
+  "cookingtime": 100,
+  "category": "food",
+  "result": {
+    "count": 1,
+    "id": "riichicraft:dry_soybean"
+  }
+}

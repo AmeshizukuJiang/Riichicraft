@@ -7,7 +7,22 @@
   "effects": {
     "water_color": "#3f76e4"
   },
-  "features": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "riichicraft:wild_soybean_silken_hills",
+      "riichicraft:silk_blossom",
+      "riichicraft:ivory_grass"
+    ]
+  ],
   "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {},

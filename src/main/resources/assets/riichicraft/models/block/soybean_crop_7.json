@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "riichicraft:block/soybean_crop_7"
+  }
+}

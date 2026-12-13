@@ -317,5 +317,14 @@
   "biome.riichicraft.regions.snow.snow_cedars": "Snow Cedars",
   "biome.riichicraft.regions.snow.spring_basin": "Spring Basin",
   "biome.riichicraft.regions.star.star_dust_plain": "Star Dust Plain",
-  "biome.riichicraft.regions.star.moon_crystals": "Moon Crystals"
+  "biome.riichicraft.regions.star.moon_crystals": "Moon Crystals",
+  "item.riichicraft.dry_soybean": "Dry Soybean",
+  "item.riichicraft.soybean_pod": "Soybean Pod",
+  "item.riichicraft.green_soybean": "Green Soybean",
+  "item.riichicraft.silk_blossom": "Silk Blossom",
+  "item.riichicraft.ivory_grass": "Ivory Grass",
+  "block.riichicraft.wild_soybean": "Wild Soybean",
+  "block.riichicraft.silk_blossom": "Silk Blossom",
+  "block.riichicraft.ivory_grass": "Ivory Grass",
+  "block.riichicraft.soybean_crop": "Soybean Crop"
 }

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "riichicraft:soybean_pod"
+  ],
+  "result": {
+    "count": 2,
+    "id": "riichicraft:green_soybean"
+  }
+}

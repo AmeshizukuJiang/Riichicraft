@@ -317,5 +317,14 @@
   "biome.riichicraft.regions.snow.snow_cedars": "雪见温泉乡 · 雪松山林",
   "biome.riichicraft.regions.snow.spring_basin": "雪见温泉乡 · 温泉盆地",
   "biome.riichicraft.regions.star.star_dust_plain": "星落晶原 · 星尘原野",
-  "biome.riichicraft.regions.star.moon_crystals": "星落晶原 · 月白晶林"
+  "biome.riichicraft.regions.star.moon_crystals": "星落晶原 · 月白晶林",
+  "item.riichicraft.dry_soybean": "干大豆",
+  "item.riichicraft.soybean_pod": "大豆荚",
+  "item.riichicraft.green_soybean": "青豆",
+  "item.riichicraft.silk_blossom": "绢白花",
+  "item.riichicraft.ivory_grass": "浅穗草",
+  "block.riichicraft.wild_soybean": "野生大豆",
+  "block.riichicraft.silk_blossom": "绢白花",
+  "block.riichicraft.ivory_grass": "浅穗草",
+  "block.riichicraft.soybean_crop": "大豆植株"
 }
