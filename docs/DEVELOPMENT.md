@@ -85,7 +85,7 @@ PowerShell 中包含 URL 的 `-P` 参数需要整段加引号。此选项同时�
 ./tools/Invoke-Gradle.ps1 '-Priichicraft_accept_eula=true' '-Pverify_dedicated_server=true' '-Priichicraft_terrain_test=true' runClientGameTest
 ```
 
-`riichicraft_terrain_test`默认关闭。启用后按三个固定种子创建项目内独立测试世界`riichicraft-terrain-seed-{0,1,2}-{a,b}`，A正常保存重开，B逆序请求区块；这组固定测试目录会重建，不得改成玩家存档。调查和测量报告保存在`.tmp/tofu`，真实客户端截图保存在客户端测试截图目录；预测图与实际截图分别记录。新旧区块、群系与方块对应、命令往返和重载由真实专用服务器验证，是否整套通过以[区域说明](REGIONAL_BIOMES.md)及[验证记录](VALIDATION.md)为准。
+`riichicraft_terrain_test`默认关闭。启用后按三个固定种子创建项目内独立测试世界`riichicraft-terrain-seed-{0,1,2}-{a,b}`，A正常保存重开，B逆序请求区块；这组固定测试目录会重建，不得改成玩家存档。调查和测量报告保存在`.tmp/soy`，真实客户端截图保存在客户端测试截图目录；预测图与实际截图分别记录。新旧区块、群系与方块对应、命令往返和重载由真实专用服务器验证，是否整套通过以[区域说明](REGIONAL_BIOMES.md)及[验证记录](VALIDATION.md)为准。
 
 另加 `-Priichicraft_tofu_section=true` 可仅拍摄豆腐白丘剖面。这个选项在地形测试启用时生效，使用项目内独立测试世界 `riichicraft-terrain-tofu-section`。启动下一次客户端测试前先归档所需截图，测试框架会清理截图目录。
 

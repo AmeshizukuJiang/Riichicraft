@@ -3,6 +3,7 @@ package dev.riichicraft.worldgen;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.riichicraft.region.tofu.TofuBlocks;
+import dev.riichicraft.region.tofu.TofuFarming;
 import java.awt.image.BufferedImage;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -200,6 +201,7 @@ final class TerrainProbe {
         MessageDigest hash = sha256();
         Map<Block, byte[]> blockEncodings = new HashMap<>();
         ChunkPos cp = chunk.getPos();
+        Map<String, Integer> plants = new LinkedHashMap<>();
         int[] heights = new int[256];
         int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE, maxStep = 0;
         long water = 0, solids = 0, air = 0, mapped = 0;
@@ -209,11 +211,18 @@ final class TerrainProbe {
             int wx = cp.getMinBlockX() + x, wz = cp.getMinBlockZ() + z;
             int top = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
             int surfaceY = Math.max(top, level.getSeaLevel() - 1);
-            require(chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) == surfaceY, "Unexpected water line");
+            var cover = chunk.getBlockState(cursor.set(wx, surfaceY + 1, wz));
+            if (!cover.isAir()) {
+                require(top == surfaceY && (cover.is(TofuFarming.WILD) || cover.is(TofuFarming.FLOWER)
+                        || cover.is(TofuFarming.GRASS)), "Only local plants may cover dry land");
+                var floor = chunk.getBlockState(cursor.below());
+                require(floor.is(TofuBlocks.SILKEN) || floor.is(TofuBlocks.GOLDEN), "Plant rooted outside the White Hills");
+                plants.merge(BuiltInRegistries.BLOCK.getKey(cover.getBlock()).toString(), 1, Integer::sum);
+            }
+            require(chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) == surfaceY + (cover.isAir() ? 0 : 1),
+                    "Unexpected vegetation or water line");
             heights[z * 16 + x] = top; min = Math.min(min, top); max = Math.max(max, top);
-            require(top > level.getMinY() && top < level.getMaxY() - 1, "Terrain must leave floor and sky at " + wx + "," + wz);
-            require(!chunk.getBlockState(cursor.set(wx, top, wz)).isAir() && chunk.getBlockState(cursor.set(wx, surfaceY + 1, wz)).isAir(),
-                    "FULL chunk heightmap must point to its actual top block");
+            require(top > level.getMinY() && top < level.getMaxY() - 1, "Terrain must leave floor and sky");
             String surface = biomeId(level.getBiome(cursor.set(wx, top, wz)));
             require(BIOMES.contains(surface), "Actual surface has a registered test biome");
             biomes.merge(surface, 1, Integer::sum);
@@ -222,6 +231,7 @@ final class TerrainProbe {
                 hash.update(blockEncodings.computeIfAbsent(state.getBlock(), b -> (BuiltInRegistries.BLOCK.getKey(b).toString() + "\0").getBytes(StandardCharsets.UTF_8)));
                 if ((x & 3) == 0 && (z & 3) == 0 && (y & 3) == 0) update(hash,
                         biomeId(chunk.getNoiseBiome(QuartPos.fromBlock(wx), QuartPos.fromBlock(y), QuartPos.fromBlock(wz))));
+                if (y == surfaceY + 1 && !cover.isAir()) continue;
                 if (y > surfaceY) {
                     require(state.isAir(), "Sky above the surface must be clear");
                     air++;
@@ -250,6 +260,7 @@ final class TerrainProbe {
         report.addProperty("fullBlockAndBiomeSha256", digest); report.addProperty("minimumTopY", min); report.addProperty("maximumTopY", max);
         report.addProperty("maximumInteriorAdjacentStep", maxStep); report.addProperty("solidBlocksChecked", solids);
         report.addProperty("waterBlocksChecked", water); report.addProperty("airBlocksChecked", air); report.addProperty("biomeMappedBlocksChecked", mapped);
+        JsonObject vegetation = new JsonObject(); plants.forEach(vegetation::addProperty); report.add("plants", vegetation);
         JsonObject surfaceCounts = new JsonObject(); biomes.forEach(surfaceCounts::addProperty); report.add("surfaceBiomeColumns", surfaceCounts);
         return new Measured(cp, digest, min, max, heights, Map.copyOf(biomes), report);
     }

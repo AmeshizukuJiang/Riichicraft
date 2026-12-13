@@ -52,7 +52,7 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
     public void runTest(ClientGameTestContext context) {
         if (!Boolean.getBoolean("riichicraft.test.terrain")) return;
         context.runOnClient(c -> c.options.cloudStatus().set(CloudStatus.OFF));
-        Path root = projectRoot(context), output = root.resolve(".tmp/tofu");
+        Path root = projectRoot(context), output = root.resolve(".tmp/soy");
         try {
             Files.createDirectories(output);
             if (Boolean.getBoolean("riichicraft.test.tofuSection")) {
@@ -81,6 +81,11 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
                     "The terrain suite must finish disconnected on the title screen");
             var covered = new java.util.HashSet<String>();
             for (var entry : results) covered.addAll(entry.getAsJsonObject().getAsJsonObject("actualSurfaceBiomeColumns").keySet());
+            var plants = new java.util.HashSet<String>();
+            for (var seed : results) for (var chunk : seed.getAsJsonObject().getAsJsonArray("initialChunks"))
+                plants.addAll(chunk.getAsJsonObject().getAsJsonObject("plants").keySet());
+            TerrainProbe.require(plants.containsAll(List.of("riichicraft:wild_soybean", "riichicraft:silk_blossom",
+                    "riichicraft:ivory_grass")), "All three wild plants must generate in surveyed FULL chunks");
             TerrainProbe.require(covered.containsAll(TerrainProbe.BIOMES), "Three seeds must cover all 32 real biomes: " + covered);
             report.addProperty("finishedOnTitleScreen", true);
             report.addProperty("passed", true);
@@ -313,7 +318,7 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
                 }
                 throw new AssertionError("Predicted region probe must contain a matching actual biome");
             });
-            photo(context, server, connection, index, "region-" + expected.split("/")[2] + "-ground", actual, 35, 9, shots);
+            photo(context, server, connection, index, "region-" + expected.split("/")[2] + "-ground", actual, 35, 20, shots);
             String clientBiome = context.computeOnClient(c -> TerrainProbe.biomeId(c.level.getBiome(c.player.blockPosition())));
             TerrainProbe.require(clientBiome.equals(expected), "Actual TCP client biome lookup must identify the photographed registered region");
             server.runCommand("execute in riichicraft:terrain_test positioned " + actual.getX() + " " + actual.getY() + " " + actual.getZ()
@@ -335,28 +340,29 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
         context.takeScreenshot("riichicraft-terrain-seed-" + index + "-debug-biome");
         context.getInput().pressKey(GLFW.GLFW_KEY_F3);
         context.runOnClient(c -> c.debugEntries.setStatus(DebugScreenEntries.BIOME, previousBiomeStatus));
-        if (index == 0) masonryDisplay(context, server, connection, shots);
+        if (index == 0) farmingDisplay(context, server, connection, shots);
         server.runCommand("execute as @a run riichicraft terrain leave"); sync(context, connection);
         server.runCommand("execute as @a run riichicraft terrain enter"); sync(context, connection);
         TerrainProbe.require(context.computeOnClient(c -> c.level.dimension().equals(TerrainTestDimension.LEVEL)),
                 "The player must disconnect inside the test dimension so native restart can verify fallback leave");
     }
 
-    // Isolated display outside the measured terrain. No changes to any surveyed column.
-    private static void masonryDisplay(ClientGameTestContext context, TestDedicatedServerContext server,
+    // Outside all measured chunks. Display the eight growth stages for visual comparison.
+    private static void farmingDisplay(ClientGameTestContext context, TestDedicatedServerContext server,
             TestDedicatedServerConnection connection, JsonArray shots) {
         BlockPos camera = new BlockPos(3200, 204, 3200);
         photo(context, server, connection, 0, "display-before", camera, 0, 18, shots);
-        String at = "execute in riichicraft:terrain_test positioned 3200 203 3206 run ";
-        server.runCommand(at + "fill ~-5 ~-1 ~-2 ~5 ~-1 ~2 riichicraft:cut_tofu_bricks");
-        String[] samples = {"silken_tofustone", "golden_tofustone", "layered_tofustone", "dense_tofustone",
-                "tofu_bricks", "cut_tofu_bricks", "tofu_brick_slab", "tofu_brick_stairs[facing=south]"};
-        for (int i = 0; i < samples.length; i++) {
-            server.runCommand(at + "setblock ~" + (4 - i) + " ~ ~ riichicraft:" + samples[i]);
-        }
+        String at = "execute in riichicraft:terrain_test positioned 3200 203 3205 run ";
+        server.runCommand(at + "fill ~-5 ~-1 ~-2 ~5 ~-1 ~3 riichicraft:silken_tofustone");
+        server.runCommand(at + "fill ~-3 ~-1 ~ ~4 ~-1 ~ minecraft:farmland[moisture=7]");
+        for (int age = 0; age <= 7; age++)
+            server.runCommand(at + "setblock ~" + (4 - age) + " ~ ~ riichicraft:soybean_crop[age=" + age + "]");
+        server.runCommand(at + "setblock ~2 ~ ~2 riichicraft:wild_soybean");
+        server.runCommand(at + "setblock ~ ~ ~2 riichicraft:silk_blossom");
+        server.runCommand(at + "setblock ~-2 ~ ~2 riichicraft:ivory_grass");
         sync(context, connection);
-        context.waitTicks(12);
-        photo(context, server, connection, 0, "masonry", camera, 0, 23, shots);
+        context.waitTicks(8);
+        photo(context, server, connection, 0, "farming", camera, 0, 25, shots);
     }
 
     /** Collects the same native entry called by DebugScreenOverlay, without replacing its text. */

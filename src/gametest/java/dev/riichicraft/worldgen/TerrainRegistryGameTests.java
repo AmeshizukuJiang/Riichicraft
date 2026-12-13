@@ -43,8 +43,9 @@ public final class TerrainRegistryGameTests {
             var tag = TagKey.create(Registries.BIOME, Riichicraft.id("regions/" + theme));
             helper.assertTrue(biome.is(tag) && biomeRegistry.getOrThrow(tag).size() == 2, "Invalid regional tag " + theme);
             var settings = biome.value().getGenerationSettings();
-            helper.assertTrue(!settings.getCarvers().iterator().hasNext() && settings.features().stream().allMatch(stage -> stage.size() == 0),
-                    "Prototype biomes have no carvers or placed features");
+            int features = settings.features().stream().mapToInt(stage -> stage.size()).sum();
+            helper.assertTrue(!settings.getCarvers().iterator().hasNext() && features == (theme.equals("tofu") ? 3 : 0),
+                    "Only the two White Hills biomes receive vegetation");
         }
         helper.assertTrue(generator.getMinY() == 0 && generator.getGenDepth() == 256 && generator.getSeaLevel() == 72,
                 "The isolated prototype has its own bounded terrain and water level");
