@@ -55,6 +55,10 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
         Path root = projectRoot(context), output = root.resolve(".tmp/soy");
         try {
             Files.createDirectories(output);
+            if (Boolean.getBoolean("riichicraft.test.rice")) {
+                RiceClientScenario.run(context, root);
+                return;
+            }
             if (Boolean.getBoolean("riichicraft.test.hills")) {
                 HillsClientScenario.run(context, root);
                 return;

@@ -2,6 +2,7 @@ package dev.riichicraft.worldgen;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.riichicraft.region.rice.RiceFarming;
 import dev.riichicraft.region.tofu.TofuBlocks;
 import dev.riichicraft.region.tofu.TofuFarming;
 import java.awt.image.BufferedImage;
@@ -49,6 +50,10 @@ final class TerrainProbe {
             (Block) Blocks.CONCRETE.pick(DyeColor.valueOf(row[1].toUpperCase(java.util.Locale.ROOT)))).toList();
     private static Block expectedMaterial(int index, int depth) {
         String biome = BIOMES.get(index);
+        if (biome.startsWith("riichicraft:regions/rice/")) {
+            if (depth == 0) return biome.endsWith("/canal_paddies") ? RiceFarming.SILT : RiceFarming.BANK;
+            return depth <= 2 ? Blocks.CLAY : Blocks.STONE;
+        }
         if (!biome.startsWith("riichicraft:regions/tofu/")) return MATERIALS.get(index);
         if (depth == 0) return biome.endsWith("/pod_meadow") ? TofuBlocks.GOLDEN : TofuBlocks.SILKEN;
         return depth <= 5 ? TofuBlocks.LAYERED : TofuBlocks.DENSE;
@@ -221,8 +226,9 @@ final class TerrainProbe {
                 top = level.getChunkSource().getGenerator().getBaseHeight(wx, wz, Heightmap.Types.OCEAN_FLOOR_WG,
                         level, level.getChunkSource().randomState()) - 1;
             }
-            boolean spring = top >= level.getSeaLevel() && chunk.getBlockState(cursor.set(wx,top,wz)).is(Blocks.WATER)
-                    && chunk.getBlockState(cursor.below()).is(TofuBlocks.LAYERED);
+            if (cap.is(Blocks.CLAY) && chunk.getBlockState(cursor.above()).is(Blocks.WATER)) top++;
+            boolean spring = chunk.getBlockState(cursor.set(wx,top,wz)).is(Blocks.WATER)
+                    && (chunk.getBlockState(cursor.below()).is(TofuBlocks.LAYERED) || chunk.getBlockState(cursor.below()).is(Blocks.CLAY));
             int surfaceY = Math.max(top, level.getSeaLevel() - 1);
             require(highest >= surfaceY && highest <= surfaceY + 9, "Unexpected cover height");
             heights[z * 16 + x] = top; min = Math.min(min, top); max = Math.max(max, top);
@@ -241,7 +247,11 @@ final class TerrainProbe {
                     continue;
                 }
                 if (y > surfaceY && y <= highest && !state.isAir()) {
-                    if (state.is(TofuFarming.WILD) || state.is(TofuFarming.FLOWER) || state.is(TofuFarming.GRASS)) {
+                    if (state.is(RiceFarming.WILD) || state.is(RiceFarming.SEDGE) || state.is(RiceFarming.IRIS)) {
+                        var floor = chunk.getBlockState(cursor.below());
+                        require(y == top+1 && (floor.is(RiceFarming.BANK) || floor.is(RiceFarming.SILT)), "Waterland plant soil");
+                        plants.merge(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(),1,Integer::sum);
+                    } else if (state.is(TofuFarming.WILD) || state.is(TofuFarming.FLOWER) || state.is(TofuFarming.GRASS)) {
                         var floor = chunk.getBlockState(cursor.below());
                         require(y == top+1 && (floor.is(TofuBlocks.SILKEN) || floor.is(TofuBlocks.GOLDEN)),
                                 "Plant rooted outside the White Hills");
@@ -264,7 +274,7 @@ final class TerrainProbe {
                         // SurfaceSystem uses BiomeManager's fuzzy boundary, not floor-divided quart cells.
                         String actualBiome = biomeId(level.getBiome(cursor));
                         int index = BIOMES.indexOf(actualBiome);
-                        if (index < 0 || !state.is(expectedMaterial(index, top - y))) throw new AssertionError("Solid block/biome mismatch at " + cursor + ": " + actualBiome + " / " + state);
+                        if (index < 0 || !state.is(expectedMaterial(index, top - y))) throw new AssertionError("Solid block/biome mismatch at " + cursor + ": " + actualBiome + " / " + state + " top=" + top + " cap=" + cap + " expected=" + expectedMaterial(index,top-y));
                         mapped++;
                     }
                 }
