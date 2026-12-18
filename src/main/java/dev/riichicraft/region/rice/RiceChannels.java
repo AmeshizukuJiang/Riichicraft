@@ -55,7 +55,7 @@ final class RiceChannels extends Feature<NoneFeatureConfiguration> {
                 changed = true;
             }
         }
-        return changed;
+        return RiceSpillways.connect(level,origin) || changed;
     }
 
     private static boolean enclosed(WorldGenLevel level, BlockPos floor) {
