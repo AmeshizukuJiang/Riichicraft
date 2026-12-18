@@ -2,6 +2,7 @@ package dev.riichicraft.region.tofu;
 
 import dev.riichicraft.test.ConnectedTestPlayer;
 import java.util.List;
+import dev.riichicraft.region.rice.RiceMachine;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,6 +30,34 @@ public final class KitchenGameTests {
         var batch = (TofuBatch) level.getBlockEntity(pos);
         for (int i = 0; i < ticks; i++) TofuBatch.tick(level, pos, batch.getBlockState(), batch);
         return batch;
+    }
+
+    @GameTest
+    public void cookBothRiceGrades(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(1,2,1));
+        level.setBlockAndUpdate(pos,TofuStation.POT.defaultBlockState());
+        try (var cook = new ConnectedTestPlayer(level.getServer(),level,pos,"RiceCook")) {
+            var player = cook.player();
+            player.setGameMode(GameType.SURVIVAL);
+            for (var rice : List.of(RiceMachine.BROWN,RiceMachine.WHITE)) {
+                level.setBlockAndUpdate(pos.below(),Blocks.STONE.defaultBlockState());
+                use(player,pos,new ItemStack(rice));
+                use(player,pos,new ItemStack(Items.WATER_BUCKET));
+                h.assertTrue(player.getMainHandItem().is(Items.BUCKET),"Water bucket returned");
+                h.assertTrue(advance(level,pos,500).elapsed()==0,"No heat");
+                level.setBlockAndUpdate(pos.below(),Blocks.CAMPFIRE.defaultBlockState());
+                h.assertTrue(advance(level,pos,399).stage()==STEAMING,"Not ready yet");
+                h.assertTrue(advance(level,pos,1).stage()==RICE,"Cooked");
+                use(player,pos,ItemStack.EMPTY);
+                h.assertTrue(player.getInventory().contains(new ItemStack(RiceMachine.RICE)),"Collect cooked rice");
+            }
+            var input = CraftingInput.of(2,1,List.of(new ItemStack(RiceMachine.RICE),new ItemStack(RiceMachine.RICE)));
+            var result = level.getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING,input,level)
+                    .orElseThrow().value().assemble(input);
+            h.assertTrue(result.is(RiceMachine.BALL),"Two servings make a rice ball");
+        }
+        h.succeed();
     }
 
     @GameTest

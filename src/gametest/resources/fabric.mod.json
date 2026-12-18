@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "riichicraft-test",
-  "version": "0.1.11-dev",
+  "version": "0.1.12-dev",
   "name": "Riichicraft Game Tests",
   "environment": "*",
   "entrypoints": {
@@ -32,6 +32,7 @@
       "dev.riichicraft.test.SurvivalRecipeGameTests",
       "dev.riichicraft.region.rice.RiceGameTests",
       "dev.riichicraft.region.tofu.KitchenGameTests",
+      "dev.riichicraft.region.rice.RiceDriveTests",
       "dev.riichicraft.region.tofu.SoyStationGameTests",
       "dev.riichicraft.test.SoybeanGameTests",
       "dev.riichicraft.test.TofuMasonryGameTests",

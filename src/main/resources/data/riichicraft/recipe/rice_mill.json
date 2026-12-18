@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "ACA",
+    "PPP"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "A": "minecraft:andesite",
+    "C": "minecraft:copper_ingot",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "riichicraft:rice_mill",
+    "count": 1
+  }
+}

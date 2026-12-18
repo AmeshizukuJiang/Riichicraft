@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "riichicraft:cooked_rice",
+    "riichicraft:cooked_rice"
+  ],
+  "result": {
+    "id": "riichicraft:rice_ball",
+    "count": 1
+  }
+}

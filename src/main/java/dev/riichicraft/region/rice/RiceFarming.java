@@ -56,6 +56,7 @@ public final class RiceFarming {
             out.accept(SEEDLING);
         });
         RiceChannels.initialize();
+        RiceMachine.initialize();
     }
 
     private static Block soil(String name) {

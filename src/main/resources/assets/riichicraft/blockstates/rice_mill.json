@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "riichicraft:block/rice_mill",
+      "y": 90
+    },
+    "axis=z": {
+      "model": "riichicraft:block/rice_mill"
+    }
+  }
+}

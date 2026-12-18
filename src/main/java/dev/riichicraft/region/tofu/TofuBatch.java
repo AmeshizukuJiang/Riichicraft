@@ -1,5 +1,6 @@
 package dev.riichicraft.region.tofu;
 
+import dev.riichicraft.region.rice.RiceMachine;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -29,7 +30,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 public final class TofuBatch extends BlockEntity {
     public enum Stage {
-        EMPTY(0), HEATING(400), COOKED(0), SETTING(200), CURDS(0), PRESSING(100), FIRM(0);
+        EMPTY(0), HEATING(400), COOKED(0), SETTING(200), CURDS(0), PRESSING(100), FIRM(0),
+        BROWN(0), WHITE(0), STEAMING(400), RICE(0);
         final int ticks;
         Stage(int ticks) { this.ticks = ticks; }
     }
@@ -74,6 +76,12 @@ public final class TofuBatch extends BlockEntity {
     private void usePot(Player player, ItemStack hand) {
         switch (stage) {
             case EMPTY -> {
+                if (hand.is(RiceMachine.BROWN) || hand.is(RiceMachine.WHITE)) {
+                    enter(hand.is(RiceMachine.BROWN) ? Stage.BROWN : Stage.WHITE);
+                    hand.consume(1, player);
+                    hint(player, "water");
+                    return;
+                }
                 if (!hand.is(SoyStation.RAW_MILK) && !hand.is(TofuStation.MILK)) {
                     hint(player, "pour");
                     return;
@@ -83,6 +91,24 @@ public final class TofuBatch extends BlockEntity {
                 level.playSound(null, worldPosition, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.6F, 1);
                 if (stage == Stage.COOKED) hint(player, "cooked");
                 else hint(player, heated() ? "heat" : "cold", 20);
+            }
+            case BROWN, WHITE -> {
+                if (hand.is(Items.WATER_BUCKET)) {
+                    enter(Stage.STEAMING);
+                    exchange(player, new ItemStack(Items.BUCKET));
+                    hint(player, heated() ? "steam" : "cold", secondsLeft());
+                } else if (hand.isEmpty()) {
+                    give(player, new ItemStack(stage == Stage.BROWN ? RiceMachine.BROWN : RiceMachine.WHITE));
+                    enter(Stage.EMPTY);
+                } else hint(player, "water");
+            }
+            case STEAMING -> hint(player, heated() ? "steam" : "cold", secondsLeft());
+            case RICE -> {
+                if (!hand.isEmpty()) hint(player, "rice");
+                else {
+                    enter(Stage.EMPTY);
+                    give(player, new ItemStack(RiceMachine.RICE));
+                }
             }
             case HEATING -> hint(player, heated() ? "heat" : "cold", secondsLeft());
             case COOKED -> {
@@ -148,7 +174,7 @@ public final class TofuBatch extends BlockEntity {
 
     static void tick(Level level, BlockPos pos, BlockState state, TofuBatch batch) {
         if (batch.stage == Stage.PRESSING && batch.remaining > 0) batch.press((ServerLevel) level);
-        else if (batch.stage == Stage.SETTING || batch.stage == Stage.HEATING && batch.heated())
+        else if (batch.stage == Stage.SETTING || (batch.stage == Stage.HEATING || batch.stage == Stage.STEAMING) && batch.heated())
             batch.cook((ServerLevel) level);
     }
 
@@ -156,14 +182,19 @@ public final class TofuBatch extends BlockEntity {
         var p = worldPosition;
         elapsed++;
         setChanged();
-        if (stage == Stage.HEATING && elapsed % 10 == 0) {
+        if ((stage == Stage.HEATING || stage == Stage.STEAMING) && elapsed % 10 == 0) {
             server.sendParticles(ParticleTypes.WHITE_SMOKE, p.getX()+0.5, p.getY()+0.72, p.getZ()+0.5,
                     2, 0.18, 0.03, 0.18, 0.015);
             if (elapsed % 40 == 0)
                 server.playSound(null, p, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.BLOCKS, 0.6F, 1);
         }
         if (elapsed == stage.ticks) {
-            enter(stage == Stage.HEATING ? Stage.COOKED : Stage.CURDS);
+            enter(switch (stage) {
+                case HEATING -> Stage.COOKED;
+                case STEAMING -> Stage.RICE;
+                case SETTING -> Stage.CURDS;
+                default -> throw new IllegalStateException("Unexpected cooking stage " + stage);
+            });
             server.playSound(null, p, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.55F, 1.3F);
         }
     }
