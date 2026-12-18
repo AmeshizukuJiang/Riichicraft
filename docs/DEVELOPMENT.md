@@ -87,7 +87,7 @@ PowerShell 中包含 URL 的 `-P` 参数需要整段加引号。此选项同时�
 
 `riichicraft_terrain_test`默认关闭。启用后按三个固定种子创建项目内独立测试世界`riichicraft-terrain-seed-{0,1,2}-{a,b}`，A正常保存重开，B逆序请求区块；这组固定测试目录会重建，不得改成玩家存档。调查和测量报告保存在`.tmp/soy`，真实客户端截图保存在客户端测试截图目录；预测图与实际截图分别记录。新旧区块、群系与方块对应、命令往返和重载由真实专用服务器验证，是否整套通过以[区域说明](REGIONAL_BIOMES.md)及[验证记录](VALIDATION.md)为准。
 
-在上述地形测试命令中另加 `-Priichicraft_rice_test=true` 可验证[水乡](RICE_COUNTRY.md)，重建项目内 `riichicraft-rice-test-42`、`riichicraft-rice-test-20261020` 两个专用测试世界。
+在上述地形测试命令中另加 `-Priichicraft_rice_test=true` 可验证[水乡](RICE_COUNTRY.md)，重建项目内 `riichicraft-rice-test-42`、`riichicraft-rice-test-20261020` 以及对应的 `riichicraft-rice-reverse-{42,20261020}` 逆序测试世界。见[跌水验证](SPILLWAYS.md)。
 
 在上述地形测试命令中另加 `-Priichicraft_hills_test=true` 可验证[白丘景观与跨区块接缝](WHITE_HILLS_POLISH.md)，使用独立可重建世界 `riichicraft-hills-test` 和 `riichicraft-hills-reverse`，默认关闭结构。不要同时开启其他专项。
 

@@ -13,6 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.QuartPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import static dev.riichicraft.worldgen.TerrainProbe.require;
@@ -26,6 +27,7 @@ final class RiceClientScenario {
     private static void runSeed(ClientGameTestContext context, Path root, String seed) throws IOException {
         var settings = TerrainPrototypeClientGameTest.properties(context,root,"riichicraft-rice-test-"+seed);
         var hashes = new LinkedHashMap<BlockPos,String>();
+        var drops = new LinkedHashMap<BlockPos,Direction>();
         var farm = new BlockPos(0,130,0);
         try (var server = context.worldBuilder().adjustSettings(ui -> ui.setSeed(seed)).createServer(settings);
              var connection = server.connect()) {
@@ -47,12 +49,50 @@ final class RiceClientScenario {
                 }
                 System.out.println("Rice survey " + seed + " " + biome + " " + center + " " + counts);
                 require(counts.soil>300 && counts.wild>0 && counts.sedge>0 && counts.iris>0 && counts.water>0,"Complete rice habitat");
+                drops.putAll(counts.drops);
+                if (!counts.drops.isEmpty()) {
+                    var site = counts.drops.firstEntry();
+                    var lip = site.getKey();
+                    var down = site.getValue();
+                    hashes.put(lip,server.computeOnServer(s -> hash(s.getLevel(TerrainTestDimension.LEVEL),lip)));
+                    WorkshopClientScenario.shot(context,server,connection,
+                            lip.relative(down,3).relative(down.getClockWise()).above(),lip,seed+"-"+biome+"-drop");
+                    context.waitTicks(60);
+                    server.runOnServer(s -> {
+                        var level = s.getLevel(TerrainTestDimension.LEVEL);
+                        counts.drops.forEach((p,d) -> {
+                            require(drop(level,p)==d,"Unstable flow " + p);
+                            require(level.getChunkAt(p).getFluidTicks().count()==0,"Pending water ticks " + p);
+                        });
+                        require(hashes.get(lip).equals(hash(level,lip)),"Water changed after settling");
+                    });
+                    // Remove and restore the actual source with neighbour updates, like a player edit.
+                    var inlet = lip.relative(down.getOpposite());
+                    server.runOnServer(s -> s.getLevel(TerrainTestDimension.LEVEL)
+                            .setBlockAndUpdate(inlet,Blocks.CLAY.defaultBlockState()));
+                    context.waitTicks(30);
+                    server.runOnServer(s -> {
+                        var level = s.getLevel(TerrainTestDimension.LEVEL);
+                        require(level.getFluidState(lip).isEmpty(),"Water suspended after closure "+lip);
+                        require(level.getFluidState(lip.relative(down).below()).isSource(),"Drained lower channel");
+                        level.setBlockAndUpdate(inlet,Blocks.WATER.defaultBlockState());
+                    });
+                    context.waitTicks(40);
+                    server.runOnServer(s -> {
+                        var level = s.getLevel(TerrainTestDimension.LEVEL);
+                        require(drop(level,lip)==down && hashes.get(lip).equals(hash(level,lip)),
+                                "Reopened chute differs "+lip);
+                        require(level.getChunkAt(lip).getFluidTicks().count()==0,"Flow did not settle after reopening");
+                    });
+                    System.out.println("Rice restored "+seed+" "+lip);
+                }
                 var shore = counts.shore;
                 require(shore != null,"Irrigation channel spans a chunk boundary");
                 WorkshopClientScenario.shot(context,server,connection,shore.offset(5,3,7),shore,seed+"-"+biome+"-bank");
                 for (var p : new BlockPos[]{center,shore,shore.east()})
                     hashes.put(p,server.computeOnServer(s -> hash(s.getLevel(TerrainTestDimension.LEVEL),p)));
             }
+            require(!drops.isEmpty(),"No spillway in either survey "+seed);
             // Isolated display plot away from the measured terrain. Also exercise crop state persistence.
             WorkshopClientScenario.shot(context,server,connection,farm.above(12),farm,seed+"-plot-before");
             server.runOnServer(s -> {
@@ -81,6 +121,7 @@ final class RiceClientScenario {
             connection.waitForChunksRender();
             server.runOnServer(s -> {
                 var level = s.getLevel(TerrainTestDimension.LEVEL);
+                drops.forEach((p,d) -> require(drop(level,p)==d,"Reloaded flow "+p));
                 hashes.forEach((p,h) -> require(h.equals(hash(level,p)),"Changed on reload " + p));
                 require(level.getBlockState(farm.west().above())==RiceFarming.RICE.getStateForAge(3),"Dry crop retains age");
             });
@@ -90,6 +131,38 @@ final class RiceClientScenario {
         context.setScreen(TitleScreen::new);
         context.waitForScreen(TitleScreen.class);
         context.waitTick();
+        var reverse = TerrainPrototypeClientGameTest.properties(context,root,"riichicraft-rice-reverse-"+seed);
+        try (var server = context.worldBuilder().adjustSettings(ui -> ui.setSeed(seed)).createServer(reverse)) {
+            for (var p : hashes.sequencedKeySet().reversed()) {
+                server.runOnServer(s -> require(hashes.get(p).equals(hash(s.getLevel(TerrainTestDimension.LEVEL),p)),
+                        "Mismatch in reversed requests " + p));
+            }
+            System.out.println("Rice reverse passed " + seed + " " + hashes.size());
+        }
+        context.waitFor(c -> c.level==null && c.player==null);
+        context.setScreen(TitleScreen::new);
+        context.waitForScreen(TitleScreen.class);
+        context.waitTick();
+    }
+
+    private static Direction drop(ServerLevel level, BlockPos p) {
+        var lip = level.getBlockState(p);
+        var foot = level.getBlockState(p.below());
+        require(lip.is(Blocks.WATER) && lip.getValue(LiquidBlock.LEVEL)==1 &&
+                foot.is(Blocks.WATER) && foot.getValue(LiquidBlock.LEVEL)==8 &&
+                level.getBlockState(p.below(2)).is(Blocks.CLAY),"Broken chute "+p+" "+lip+" "+foot);
+        for (var d : Direction.Plane.HORIZONTAL) {
+            if (!level.getFluidState(p.relative(d.getOpposite())).isSource()
+                    || !level.isEmptyBlock(p.relative(d))
+                    || !level.getFluidState(p.relative(d).below()).isSource()) continue;
+            for (var side : new Direction[]{d.getClockWise(),d.getCounterClockWise()}) {
+                var wall = p.relative(side);
+                require(level.getBlockState(wall).isSolidRender() && level.getBlockState(wall.below()).is(Blocks.CLAY),
+                        "Open side "+wall);
+            }
+            return d;
+        }
+        throw new AssertionError("No outlet "+p);
     }
 
     private static String hash(ServerLevel level, BlockPos p) {
@@ -120,6 +193,7 @@ final class RiceClientScenario {
     private static final class Survey {
         int soil,water,wild,sedge,iris;
         BlockPos shore;
+        final LinkedHashMap<BlockPos,Direction> drops = new LinkedHashMap<>();
         void scan(ServerLevel level,BlockPos center,String biome) {
             var chunk=level.getChunkAt(center);
             for (int x=0;x<16;x++) for (int z=0;z<16;z++) {
@@ -130,7 +204,9 @@ final class RiceClientScenario {
                 boolean channel=state.is(Blocks.WATER);
                 var ground=state.is(RiceFarming.WILD)||state.is(RiceFarming.SEDGE)||state.is(RiceFarming.IRIS)?p.below():p;
                 if (!TerrainProbe.biomeId(level.getBiome(ground)).endsWith("/"+biome)) continue;
-                if (channel) {
+                if (channel && !state.getFluidState().isSource()) {
+                    drops.put(p,drop(level,p));
+                } else if (channel) {
                     require(state.getFluidState().isSource() && chunk.getBlockState(p.below()).is(Blocks.CLAY),"Lined channel");
                     for (var side:Direction.Plane.HORIZONTAL) require(!level.isEmptyBlock(p.relative(side)),"Leaking bank");
                     water++;
@@ -146,7 +222,7 @@ final class RiceClientScenario {
         }
 
         @Override public String toString() {
-            return "soil="+soil+" water="+water+" wild="+wild+" sedge="+sedge+" iris="+iris+" seam="+shore;
+            return "soil="+soil+" water="+water+" wild="+wild+" sedge="+sedge+" iris="+iris+" seam="+shore+" drops="+drops.size()+" first="+drops.firstEntry();
         }
     }
 }

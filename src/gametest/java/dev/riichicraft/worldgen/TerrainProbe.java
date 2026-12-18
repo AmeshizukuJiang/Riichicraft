@@ -226,7 +226,9 @@ final class TerrainProbe {
                 top = level.getChunkSource().getGenerator().getBaseHeight(wx, wz, Heightmap.Types.OCEAN_FLOOR_WG,
                         level, level.getChunkSource().randomState()) - 1;
             }
-            if (cap.is(Blocks.CLAY) && chunk.getBlockState(cursor.above()).is(Blocks.WATER)) top++;
+            boolean chute = cap.is(Blocks.CLAY) && chunk.getBlockState(cursor.above()).is(Blocks.WATER)
+                    && chunk.getBlockState(cursor.above(2)).is(Blocks.WATER);
+            if (cap.is(Blocks.CLAY) && chunk.getBlockState(cursor.above()).is(Blocks.WATER)) top += chute ? 2 : 1;
             boolean spring = chunk.getBlockState(cursor.set(wx,top,wz)).is(Blocks.WATER)
                     && (chunk.getBlockState(cursor.below()).is(TofuBlocks.LAYERED) || chunk.getBlockState(cursor.below()).is(Blocks.CLAY));
             int surfaceY = Math.max(top, level.getSeaLevel() - 1);
@@ -241,6 +243,15 @@ final class TerrainProbe {
                 hash.update(blockEncodings.computeIfAbsent(state.getBlock(), b -> (BuiltInRegistries.BLOCK.getKey(b).toString() + "\0").getBytes(StandardCharsets.UTF_8)));
                 if ((x & 3) == 0 && (z & 3) == 0 && (y & 3) == 0) update(hash,
                         biomeId(chunk.getNoiseBiome(QuartPos.fromBlock(wx), QuartPos.fromBlock(y), QuartPos.fromBlock(wz))));
+                if (chute && (y == top || y == top-1)) {
+                    int expected = y == top ? 1 : 8;
+                    require(surface.contains("/rice/") && state.is(Blocks.WATER)
+                            && state.getValue(net.minecraft.world.level.block.LiquidBlock.LEVEL) == expected,
+                            "Invalid spillway " + cursor + " " + state);
+                    hash.update((byte)expected);
+                    water++;
+                    continue;
+                }
                 if (spring && y == top) {
                     require(state.is(Blocks.WATER) && state.getFluidState().isSource(), "Spring source");
                     water++;
