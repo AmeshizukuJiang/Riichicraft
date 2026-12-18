@@ -1,0 +1,6 @@
+{
+  "type": "riichicraft:riverside_mill",
+  "biomes": "#riichicraft:regions/rice",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

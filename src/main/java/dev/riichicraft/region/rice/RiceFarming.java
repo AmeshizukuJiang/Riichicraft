@@ -57,6 +57,7 @@ public final class RiceFarming {
         });
         RiceChannels.initialize();
         RiceMachine.initialize();
+        RiversideMill.initialize();
     }
 
     private static Block soil(String name) {

@@ -26,6 +26,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -94,6 +95,11 @@ public final class RiceMachine extends BaseEntityBlock {
         var axis = context.getHorizontalDirection().getAxis();
         if (this == WHEEL && !RiceDrive.clear(context.getLevel(), context.getClickedPos(), axis)) return null;
         return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_AXIS, axis);
+    }
+
+    @Override protected BlockState rotate(BlockState state, Rotation rotation) {
+        if (rotation != Rotation.CLOCKWISE_90 && rotation != Rotation.COUNTERCLOCKWISE_90) return state;
+        return state.cycle(BlockStateProperties.HORIZONTAL_AXIS);
     }
 
     @Override protected MapCodec<RiceMachine> codec() { return CODEC; }
