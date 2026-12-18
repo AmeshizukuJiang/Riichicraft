@@ -71,6 +71,10 @@ public final class TerrainPrototypeClientGameTest implements FabricClientGameTes
                 KitchenClientScenario.run(context, root);
                 return;
             }
+            if (Boolean.getBoolean("riichicraft.test.riverside")) {
+                RiversideScenario.run(context, root);
+                return;
+            }
             if (Boolean.getBoolean("riichicraft.test.waterMill")) {
                 WaterMillScenario.run(context, root);
                 return;

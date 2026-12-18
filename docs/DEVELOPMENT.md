@@ -124,3 +124,5 @@ EULA 选项默认为 false，不把当前用户的同意写成所有使用者的
 - 模组原创内容的公开发布许可证尚未选择。发布前再与用户确定；当前不作开源许可承诺。
 
 地形客户端测试另加 `-Priichicraft_water_mill_test=true` 可运行[水车专项](WATER_MILL.md)。仅重建项目内专用测试世界 `riichicraft-water-mill`。不要同时打开其他地形专项。
+
+地形客户端测试另加 `-Priichicraft_riverside_test=true` 运行[河畔水磨坊专项](RIVERSIDE_MILL.md)，重建项目内专用测试世界 `riichicraft-riverside-42` 和 `riichicraft-riverside-20261020`。
