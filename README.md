@@ -6,7 +6,7 @@
 
 ## 当前状态
 
-2026-12-18 · **0.1.11-dev** 加入[一格跌水](docs/SPILLWAYS.md)，连接[稻浪水乡](docs/RICE_COUNTRY.md)的部分高低水渠，保留[绢桦木制品、跨区块岩脊和制豆所装饰](docs/WHITE_HILLS_POLISH.md)，完善[豆乳泉、千层岩台与田野景观](docs/WHITE_HILLS_LANDSCAPE.md)。自然生成的[白丘制豆所](docs/WORKSHOP.md)内设[煮浆锅和豆腐压制架](docs/TOFU_KITCHEN.md)，配合[浸泡桶与手摇石磨](docs/SOY_MILL.md)，可加工[大豆](docs/SOYBEANS.md)，保留[豆腐白丘地层与建材](docs/TOFU_HILLS.md)。[十六个主题](docs/REGIONAL_BIOMES.md)中其余十四区暂用混凝土标色。请用新的测试世界，开启作弊后输入 `/riichicraft terrain enter`，离开用 `/riichicraft terrain leave`。参见[地理样板](docs/GEOGRAPHY.md)与[十六区工艺路线](docs/REGIONS.md)。
+2026-12-18 · **0.1.12-dev** 加入[木水轮、碾米机与米食](docs/WATER_MILL.md)，利用[一格跌水](docs/SPILLWAYS.md)，连接[稻浪水乡](docs/RICE_COUNTRY.md)的部分高低水渠，保留[绢桦木制品、跨区块岩脊和制豆所装饰](docs/WHITE_HILLS_POLISH.md)，完善[豆乳泉、千层岩台与田野景观](docs/WHITE_HILLS_LANDSCAPE.md)。自然生成的[白丘制豆所](docs/WORKSHOP.md)内设[煮浆锅和豆腐压制架](docs/TOFU_KITCHEN.md)，配合[浸泡桶与手摇石磨](docs/SOY_MILL.md)，可加工[大豆](docs/SOYBEANS.md)，保留[豆腐白丘地层与建材](docs/TOFU_HILLS.md)。[十六个主题](docs/REGIONAL_BIOMES.md)中其余十四区暂用混凝土标色。请用新的测试世界，开启作弊后输入 `/riichicraft terrain enter`，离开用 `/riichicraft terrain leave`。参见[地理样板](docs/GEOGRAPHY.md)与[十六区工艺路线](docs/REGIONS.md)。
 
 2026-10-20进入 **`0.1.0-dev` 独立地形与群系样板**：新维度 `riichicraft:terrain_test` 使用原版噪声生成，三个真实注册的中性测试群系分别用青柠／橙／淡蓝混凝土标识，群系区域与连续地形独立调节。开启作弊或获得OP2后，用 `/riichicraft terrain enter` 进入、`/riichicraft terrain leave` 返回；请使用独立测试世界。本轮不添加传送门、植物、建筑、NPC或剧情，保留已有麻将玩法。已通过三固定种子正常重开与反序生成、实际生存往返和原有麻将联机回归。参数、截图与边界见[地形样板](docs/TERRAIN_PROTOTYPE.md)。
 
@@ -97,7 +97,7 @@ Windows / PowerShell 7：
 ./tools/Invoke-Gradle.ps1 build
 ```
 
-首次运行会将固定版本 JDK、Gradle 和依赖下载到本项目。后续通过 `Invoke-Gradle.ps1` 使用项目专用环境，避免使用全局 Gradle 缓存。本分支目标产物为 `build/libs/riichicraft-0.1.11-dev.jar`，增加独立地形样板，并保留三麻与四麻、正常存档、实体桌椅及生存合成、牌墙动画和坐席双视角／直接点牌；最终构建与试玩包以验证记录为准，此前检查点保持原位。带 `-sources` 的文件是源码包。v0.0.3历史检查点对应 `riichicraft-0.0.3.jar`。客户端与服务器都需安装同一版本的 Riichicraft 及兼容的 Fabric API；桌面展示需要两端更新到本版本。
+首次运行会将固定版本 JDK、Gradle 和依赖下载到本项目。后续通过 `Invoke-Gradle.ps1` 使用项目专用环境，避免使用全局 Gradle 缓存。本分支目标产物为 `build/libs/riichicraft-0.1.12-dev.jar`，增加独立地形样板，并保留三麻与四麻、正常存档、实体桌椅及生存合成、牌墙动画和坐席双视角／直接点牌；最终构建与试玩包以验证记录为准，此前检查点保持原位。带 `-sources` 的文件是源码包。v0.0.3历史检查点对应 `riichicraft-0.0.3.jar`。客户端与服务器都需安装同一版本的 Riichicraft 及兼容的 Fabric API；桌面展示需要两端更新到本版本。
 
 只验证独立规则，不启动游戏或 Gradle：
 

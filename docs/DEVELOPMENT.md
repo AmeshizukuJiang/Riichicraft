@@ -122,3 +122,5 @@ EULA 选项默认为 false，不把当前用户的同意写成所有使用者的
 - JDK 下载来自 [Microsoft OpenJDK 官方下载页](https://learn.microsoft.com/en-us/java/openjdk/download)，仅存于本地忽略目录，不随模组发布。
 - 游戏测试配置参考 [Fabric 26.2 自动测试指南](https://docs.fabricmc.net/develop/automatic-testing)。
 - 模组原创内容的公开发布许可证尚未选择。发布前再与用户确定；当前不作开源许可承诺。
+
+地形客户端测试另加 `-Priichicraft_water_mill_test=true` 可运行[水车专项](WATER_MILL.md)。仅重建项目内专用测试世界 `riichicraft-water-mill`。不要同时打开其他地形专项。

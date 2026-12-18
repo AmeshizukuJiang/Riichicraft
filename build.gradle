@@ -93,6 +93,8 @@ tasks.named('runClientGameTest', JavaExec) {
             .map { value -> value.toBoolean() }.getOrElse(false)
     systemProperty 'riichicraft.test.kitchen', providers.gradleProperty('riichicraft_kitchen_test')
             .map { value -> value.toBoolean() }.getOrElse(false)
+    systemProperty 'riichicraft.test.waterMill', providers.gradleProperty('riichicraft_water_mill_test')
+            .map { value -> value.toBoolean() }.getOrElse(false)
     systemProperty 'riichicraft.test.mill', providers.gradleProperty('riichicraft_mill_test')
             .map { value -> value.toBoolean() }.getOrElse(false)
     systemProperty 'riichicraft.test.tofuSection', providers.gradleProperty('riichicraft_tofu_section')
